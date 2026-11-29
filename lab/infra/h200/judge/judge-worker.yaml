@@ -1,0 +1,58 @@
+# 15장 L1 judge 워커(CPU) — Kafka llm-judge-requests 를 읽어 vLLM judge(train-eval/vllm-judge, 4장 매니페스트)로 채점한다
+#   GPU 는 vLLM 파드 한 장만 쓴다. 워커는 server-0 에 고정하고, 수는 KEDA 가 소비 지연으로 0~4 개로 조절한다
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: l1-judge-worker
+  namespace: train-eval
+  labels: { app: l1-judge-worker }
+spec:
+  replicas: 0
+  selector:
+    matchLabels: { app: l1-judge-worker }
+  template:
+    metadata:
+      labels: { app: l1-judge-worker }
+    spec:
+      nodeSelector:
+        cl-al-ops/role: central
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: worker
+          image: cl-al-ops/judge:0.1.0
+          imagePullPolicy: Never
+          env:
+            - { name: KAFKA_BOOTSTRAP, value: "bus-kafka-bootstrap.data.svc:9092" }
+            - { name: JUDGE_URL, value: "http://vllm-judge.train-eval.svc:8000/v1/chat/completions" }
+            - { name: JUDGE_MODEL, value: judge }
+            - { name: GROUP, value: l1-judge }
+            - { name: BATCH, value: "32" }
+            - { name: CONCURRENCY, value: "16" }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 512Mi }
+---
+# KEDA Kafka 스케일러: 소비자 그룹 l1-judge 의 지연 합계 / lagThreshold(워커당 목표 평균 지연)를 올림한 수만큼 늘린다(파티션 수 상한)
+#   지연이 0 이면 cooldownPeriod 뒤 0 개로 줄인다(GPU 쪽 vLLM 은 그대로 둔다. vllm-scaledobject.yaml 참고)
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: l1-judge-worker
+  namespace: train-eval
+spec:
+  scaleTargetRef:
+    name: l1-judge-worker
+  minReplicaCount: 0
+  maxReplicaCount: 4
+  pollingInterval: 5
+  cooldownPeriod: 120
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: bus-kafka-bootstrap.data.svc:9092
+        consumerGroup: l1-judge
+        topic: llm-judge-requests
+        lagThreshold: "64"
+        activationLagThreshold: "0"
+        offsetResetPolicy: earliest

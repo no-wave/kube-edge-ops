@@ -1,0 +1,54 @@
+# 12장 중앙 Teacher — Triton GPU(26.10, ONNX Runtime 백엔드)가 S3 모델 저장소(datasets/triton)에서 teacher 를 올린다
+#   GPU 노드(gpu-0)에 1장. 저장소를 10초마다 다시 봐서 새 Teacher 를 올리면 바꿔 단다(poll)
+#   S3 키는 Secret s3-credentials(hitl 에 복사)에서 환경 변수로만 받는다
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hitl
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: teacher
+  namespace: hitl
+  labels: { app: teacher }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: teacher }
+  template:
+    metadata:
+      labels: { app: teacher }
+    spec:
+      runtimeClassName: nvidia
+      enableServiceLinks: false
+      tolerations: [{ key: nvidia.com/gpu, operator: Exists, effect: NoSchedule }]
+      containers:
+        - name: triton
+          image: nvcr.io/nvidia/tritonserver:26.10-py3
+          args: [tritonserver, "--model-repository=s3://http://s3.data.svc:8333/datasets/triton",
+                 --model-control-mode=poll, --repository-poll-secs=10, --strict-readiness=true]
+          env:
+            - { name: AWS_DEFAULT_REGION, value: us-east-1 }
+          envFrom: [{ secretRef: { name: s3-credentials } }]
+          ports:
+            - { name: http, containerPort: 8000 }
+            - { name: metrics, containerPort: 8002 }
+          readinessProbe:
+            httpGet: { path: /v2/health/ready, port: 8000 }
+            periodSeconds: 5
+          resources:
+            limits: { nvidia.com/gpu: 1, memory: 16Gi }
+            requests: { cpu: "1", memory: 4Gi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: teacher
+  namespace: hitl
+spec:
+  selector: { app: teacher }
+  ports:
+    - { name: http, port: 8000, targetPort: 8000 }
+    - { name: metrics, port: 8002, targetPort: 8002 }

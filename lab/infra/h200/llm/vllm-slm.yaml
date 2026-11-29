@@ -1,0 +1,64 @@
+# 16·17장 중앙 SLM 평가 서버 — 엣지 SLM 과 같은 모델(Qwen3.5-4B, Apache-2.0)을 GPU 로 띄워 조건 비교를 빠르게 돌린다
+#   엣지는 같은 모델의 GGUF Q4_K_M 을 llama.cpp(CPU)로 돌린다. 수치 비교 실측은 여기서, 운영 경로 실측은 엣지에서 한다
+#   가중치는 서버에 이미 있던 HF 캐시를 GPU 노드 컨테이너의 /var/lib/cl-al-ops/models/qwen3.5-4b 로 복사해 쓴다(새로 받지 않는다)
+#   GPU 노드를 다시 만들면 이 디렉터리가 사라진다. 그때는 CLAUDE.md 5절의 복사 명령을 다시 돈다
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-slm
+  namespace: train-eval
+  labels: { app: vllm-slm }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: vllm-slm }
+  template:
+    metadata:
+      labels: { app: vllm-slm }
+    spec:
+      runtimeClassName: nvidia
+      nodeSelector:
+        cl-al-ops/role: gpu
+      tolerations:
+        - { key: nvidia.com/gpu, operator: Exists, effect: NoSchedule }
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.32.0
+          args:
+            - --model=/models/qwen3.5-4b
+            - --served-model-name=slm
+            - --max-model-len=8192
+            - --gpu-memory-utilization=0.85
+            - --limit-mm-per-prompt={"image":0,"video":0}
+            - --port=8000
+          env:
+            - { name: HF_HUB_OFFLINE, value: "1" }
+          ports:
+            - containerPort: 8000
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+          readinessProbe:
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 5
+            failureThreshold: 360
+          volumeMounts:
+            - { name: models, mountPath: /models, readOnly: true }
+            - { name: dshm, mountPath: /dev/shm }
+      volumes:
+        - name: models
+          hostPath: { path: /var/lib/cl-al-ops/models, type: Directory }
+        - name: dshm
+          emptyDir: { medium: Memory, sizeLimit: 16Gi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-slm
+  namespace: train-eval
+spec:
+  selector: { app: vllm-slm }
+  ports:
+    - port: 8000
+      targetPort: 8000

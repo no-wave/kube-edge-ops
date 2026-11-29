@@ -1,0 +1,112 @@
+{
+  "label": "mac docker --cpus 2 (slim image)",
+  "model": {
+    "name": "student",
+    "versions": [
+      "1"
+    ],
+    "platform": "onnxruntime_onnx",
+    "inputs": [
+      {
+        "name": "image",
+        "datatype": "FP32",
+        "shape": [
+          -1,
+          64,
+          64,
+          3
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "logits",
+        "datatype": "FP32",
+        "shape": [
+          -1,
+          10
+        ]
+      },
+      {
+        "name": "embedding",
+        "datatype": "FP32",
+        "shape": [
+          -1,
+          64
+        ]
+      }
+    ]
+  },
+  "test_rows": 2700,
+  "accuracy_clean": 0.8959,
+  "batches": {
+    "1": {
+      "requests": 1024,
+      "images": 1024,
+      "p50_ms": 13.97,
+      "p99_ms": 103.28,
+      "ms_per_image": 13.97,
+      "images_per_s": 24.2
+    },
+    "8": {
+      "requests": 128,
+      "images": 1024,
+      "p50_ms": 81.55,
+      "p99_ms": 101.38,
+      "ms_per_image": 10.194,
+      "images_per_s": 142.2
+    },
+    "32": {
+      "requests": 32,
+      "images": 1024,
+      "p50_ms": 96.27,
+      "p99_ms": 106.9,
+      "ms_per_image": 3.008,
+      "images_per_s": 380.6
+    },
+    "64": {
+      "requests": 16,
+      "images": 1024,
+      "p50_ms": 101.32,
+      "p99_ms": 186.93,
+      "ms_per_image": 1.583,
+      "images_per_s": 569.9
+    }
+  },
+  "server_stats": {
+    "success": {
+      "count": 1255,
+      "ns": 30347392857
+    },
+    "fail": {
+      "count": 0,
+      "ns": 0
+    },
+    "queue": {
+      "count": 1255,
+      "ns": 19390828132
+    },
+    "compute_input": {
+      "count": 1255,
+      "ns": 50001945
+    },
+    "compute_infer": {
+      "count": 1255,
+      "ns": 9195083327
+    },
+    "compute_output": {
+      "count": 1255,
+      "ns": 168546857
+    },
+    "cache_hit": {
+      "count": 0,
+      "ns": 0
+    },
+    "cache_miss": {
+      "count": 0,
+      "ns": 0
+    }
+  },
+  "client_host": "arm64",
+  "t_ns": 1795703419801718000
+}

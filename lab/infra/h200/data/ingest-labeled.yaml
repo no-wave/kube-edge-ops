@@ -1,0 +1,47 @@
+# 9장 라벨 붙은 표본 적재 — 중앙 MQTT(edge/+/labeled/#) → Kafka sensor-labeled
+#   5장 ingest 와 같은 이미지·같은 전달 보장(PUBACK 은 Kafka 확인 뒤)이고 토픽과 client id 만 다르다
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: sensor-labeled
+  namespace: data
+  labels:
+    strimzi.io/cluster: bus
+spec:
+  partitions: 2
+  replicas: 1
+  config:
+    retention.ms: 2592000000
+    message.timestamp.type: LogAppendTime
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingest-labeled
+  namespace: data
+  labels: { app: ingest-labeled }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: ingest-labeled }
+  template:
+    metadata:
+      labels: { app: ingest-labeled }
+    spec:
+      enableServiceLinks: false
+      nodeSelector:
+        cl-al-ops/role: central
+      containers:
+        - name: ingest
+          image: cl-al-ops/ingest:0.1.0
+          imagePullPolicy: Never
+          env:
+            - { name: MQTT_HOST, value: mqtt.data.svc }
+            - { name: MQTT_TOPIC, value: "edge/+/labeled/#" }
+            - { name: MQTT_CLIENT_ID, value: ingest-labeled-0 }
+            - { name: KAFKA_BOOTSTRAP, value: "bus-kafka-bootstrap.data.svc:9092" }
+            - { name: KAFKA_TOPIC, value: sensor-labeled }
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }

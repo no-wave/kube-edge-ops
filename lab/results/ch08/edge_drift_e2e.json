@@ -1,0 +1,477 @@
+{
+  "measured_at": "2026-11-26T10:54:24+00:00",
+  "path": "엣지 sim → 엣지 NanoMQ → select(psi·ks 창 1,200/200, ADWIN 메시지마다) → Agent remote write → 중앙 EdgeDrift → Alertmanager(group_wait 5s) → Argo Events → Workflow",
+  "rate": 20,
+  "count": 5400,
+  "ref_rows": 2400,
+  "window": 1200,
+  "step": 200,
+  "thresholds": {
+    "psi": 0.1,
+    "ks_alpha": 0.01,
+    "share": 0.5,
+    "adwin_delta": 0.002
+  },
+  "clock_offsets_vs_mac": {
+    "server": {
+      "offset_ms": -28.472,
+      "rtt_ms": 7.066
+    },
+    "site-a": {
+      "offset_ms": -1.549,
+      "rtt_ms": 0.588
+    },
+    "site-b": {
+      "offset_ms": -1.484,
+      "rtt_ms": 1.068
+    }
+  },
+  "note": "detect_s 는 엣지 시계로 잰 드리프트 주입 뒤 초. active_s·firing_seen_s·workflow_*_s 는 서버 시계를 주입 시각 기준으로 옮긴 값이다(쿠버네티스 시각은 초 단위라 ±1초, firing_seen 은 1초 주기 관찰). uplink 는 엣지 컨테이너 eth0 tx_bytes 로 EdgeCore·remote write·브리지를 모두 포함한다",
+  "runs": [
+    {
+      "mode": "metrics",
+      "run": "e192322-0-site-a",
+      "site": "site-a",
+      "drift": {
+        "DRIFT_KIND": "mean",
+        "DRIFT_MAG": 0.5
+      },
+      "drift_at_seq": 3600,
+      "detectors": {
+        "psi": {
+          "seq": 3799,
+          "rows_after": 199,
+          "false_positive": false,
+          "detect_s": 9.98
+        },
+        "ks": {
+          "seq": 3799,
+          "rows_after": 199,
+          "false_positive": false,
+          "detect_s": 9.98
+        },
+        "adwin": {
+          "seq": 3711,
+          "rows_after": 111,
+          "false_positive": false,
+          "detect_s": 5.55
+        }
+      },
+      "evals": 10,
+      "psi_ms_max": 4.87,
+      "ks_ms_max": 49.15,
+      "alerts": {
+        "EdgeDrift": {
+          "active_s": 8.37,
+          "firing_seen_s": 8.79
+        },
+        "SensorDrift": null
+      },
+      "workflows": 1,
+      "workflow_created_s": [
+        12.87
+      ],
+      "workflow_finished_s": [
+        22.87
+      ],
+      "uplink": {
+        "tx_bytes": 357372,
+        "seconds": 275.8,
+        "bytes_per_s": 1295.8,
+        "idle_bytes_per_s": 1311.0,
+        "over_idle_bytes_per_s": -15.3
+      }
+    },
+    {
+      "mode": "metrics",
+      "run": "e192322-0-site-b",
+      "site": "site-b",
+      "drift": {
+        "DRIFT_KIND": "var",
+        "DRIFT_MAG": 3
+      },
+      "drift_at_seq": 3600,
+      "detectors": {
+        "psi": {
+          "seq": 4199,
+          "rows_after": 599,
+          "false_positive": false,
+          "detect_s": 29.97
+        },
+        "ks": {
+          "seq": 4399,
+          "rows_after": 799,
+          "false_positive": false,
+          "detect_s": 39.97
+        },
+        "adwin": {
+          "seq": 3871,
+          "rows_after": 271,
+          "false_positive": false,
+          "detect_s": 13.55
+        }
+      },
+      "evals": 10,
+      "psi_ms_max": 5.13,
+      "ks_ms_max": 22.3,
+      "alerts": {
+        "EdgeDrift": {
+          "active_s": 21.76,
+          "firing_seen_s": 22.54
+        },
+        "SensorDrift": null
+      },
+      "workflows": 1,
+      "workflow_created_s": [
+        26.26
+      ],
+      "workflow_finished_s": [
+        36.26
+      ],
+      "uplink": {
+        "tx_bytes": 342979,
+        "seconds": 274.1,
+        "bytes_per_s": 1251.3,
+        "idle_bytes_per_s": 1150.4,
+        "over_idle_bytes_per_s": 100.9
+      }
+    },
+    {
+      "mode": "metrics",
+      "run": "e192322-1-site-a",
+      "site": "site-a",
+      "drift": {
+        "DRIFT_KIND": "stuck",
+        "DRIFT_MAG": 0
+      },
+      "drift_at_seq": 3600,
+      "detectors": {
+        "psi": {
+          "seq": 3799,
+          "rows_after": 199,
+          "false_positive": false,
+          "detect_s": 9.97
+        },
+        "ks": {
+          "seq": 3799,
+          "rows_after": 199,
+          "false_positive": false,
+          "detect_s": 9.97
+        },
+        "adwin": {
+          "seq": 3775,
+          "rows_after": 175,
+          "false_positive": false,
+          "detect_s": 8.75
+        }
+      },
+      "evals": 10,
+      "psi_ms_max": 4.35,
+      "ks_ms_max": 65.0,
+      "alerts": {
+        "EdgeDrift": {
+          "active_s": 10.72,
+          "firing_seen_s": 10.99
+        },
+        "SensorDrift": null
+      },
+      "workflows": 1,
+      "workflow_created_s": [
+        15.22
+      ],
+      "workflow_finished_s": [
+        25.22
+      ],
+      "uplink": {
+        "tx_bytes": 391972,
+        "seconds": 274.6,
+        "bytes_per_s": 1427.4,
+        "idle_bytes_per_s": 1366.6,
+        "over_idle_bytes_per_s": 60.8
+      }
+    },
+    {
+      "mode": "metrics",
+      "run": "e192322-1-site-b",
+      "site": "site-b",
+      "drift": null,
+      "drift_at_seq": null,
+      "detectors": {
+        "psi": null,
+        "ks": null,
+        "adwin": null
+      },
+      "evals": 10,
+      "psi_ms_max": 4.41,
+      "ks_ms_max": 16.81,
+      "alerts": {
+        "EdgeDrift": null,
+        "SensorDrift": null
+      },
+      "workflows": 0,
+      "workflow_created_s": [],
+      "workflow_finished_s": [],
+      "uplink": {
+        "tx_bytes": 341180,
+        "seconds": 273.5,
+        "bytes_per_s": 1247.5,
+        "idle_bytes_per_s": 1141.4,
+        "over_idle_bytes_per_s": 106.0
+      }
+    },
+    {
+      "mode": "metrics",
+      "run": "e192322-2-site-a",
+      "site": "site-a",
+      "drift": {
+        "DRIFT_KIND": "var",
+        "DRIFT_MAG": 2
+      },
+      "drift_at_seq": 3600,
+      "detectors": {
+        "psi": {
+          "seq": 4799,
+          "rows_after": 1199,
+          "false_positive": false,
+          "detect_s": 59.98
+        },
+        "ks": null,
+        "adwin": {
+          "seq": 4415,
+          "rows_after": 815,
+          "false_positive": false,
+          "detect_s": 40.75
+        }
+      },
+      "evals": 10,
+      "psi_ms_max": 3.84,
+      "ks_ms_max": 17.83,
+      "alerts": {
+        "EdgeDrift": {
+          "active_s": 43.52,
+          "firing_seen_s": 43.55
+        },
+        "SensorDrift": null
+      },
+      "workflows": 1,
+      "workflow_created_s": [
+        48.01
+      ],
+      "workflow_finished_s": [
+        58.01
+      ],
+      "uplink": {
+        "tx_bytes": 386746,
+        "seconds": 275.2,
+        "bytes_per_s": 1405.3,
+        "idle_bytes_per_s": 1387.7,
+        "over_idle_bytes_per_s": 17.6
+      }
+    },
+    {
+      "mode": "metrics",
+      "run": "e192322-2-site-b",
+      "site": "site-b",
+      "drift": null,
+      "drift_at_seq": null,
+      "detectors": {
+        "psi": null,
+        "ks": null,
+        "adwin": null
+      },
+      "evals": 10,
+      "psi_ms_max": 4.1,
+      "ks_ms_max": 17.22,
+      "alerts": {
+        "EdgeDrift": null,
+        "SensorDrift": null
+      },
+      "workflows": 0,
+      "workflow_created_s": [],
+      "workflow_finished_s": [],
+      "uplink": {
+        "tx_bytes": 336551,
+        "seconds": 274.1,
+        "bytes_per_s": 1227.8,
+        "idle_bytes_per_s": 1361.7,
+        "over_idle_bytes_per_s": -133.8
+      }
+    },
+    {
+      "mode": "raw",
+      "run": "e192322-3-site-a",
+      "site": "site-a",
+      "drift": {
+        "DRIFT_KIND": "mean",
+        "DRIFT_MAG": 0.5
+      },
+      "drift_at_seq": 3600,
+      "detectors": {
+        "psi": {
+          "seq": 3799,
+          "rows_after": 199,
+          "false_positive": false,
+          "detect_s": 9.99
+        },
+        "ks": {
+          "seq": 3799,
+          "rows_after": 199,
+          "false_positive": false,
+          "detect_s": 9.99
+        },
+        "adwin": {
+          "seq": 3711,
+          "rows_after": 111,
+          "false_positive": false,
+          "detect_s": 5.55
+        }
+      },
+      "evals": 10,
+      "psi_ms_max": 4.39,
+      "ks_ms_max": 49.45,
+      "alerts": {
+        "EdgeDrift": {
+          "active_s": 6.48,
+          "firing_seen_s": 7.11
+        },
+        "SensorDrift": {
+          "active_s": 16.48,
+          "firing_seen_s": 26.59
+        }
+      },
+      "workflows": 2,
+      "workflow_created_s": [
+        10.98,
+        30.98
+      ],
+      "workflow_finished_s": [
+        20.98,
+        40.98
+      ],
+      "uplink": {
+        "tx_bytes": 2150031,
+        "seconds": 274.4,
+        "bytes_per_s": 7835.4,
+        "idle_bytes_per_s": 1433.9,
+        "over_idle_bytes_per_s": 6401.5
+      }
+    },
+    {
+      "mode": "raw",
+      "run": "e192322-3-site-b",
+      "site": "site-b",
+      "drift": {
+        "DRIFT_KIND": "var",
+        "DRIFT_MAG": 3
+      },
+      "drift_at_seq": 3600,
+      "detectors": {
+        "psi": {
+          "seq": 4199,
+          "rows_after": 599,
+          "false_positive": false,
+          "detect_s": 29.98
+        },
+        "ks": {
+          "seq": 4399,
+          "rows_after": 799,
+          "false_positive": false,
+          "detect_s": 39.98
+        },
+        "adwin": {
+          "seq": 3871,
+          "rows_after": 271,
+          "false_positive": false,
+          "detect_s": 13.55
+        }
+      },
+      "evals": 10,
+      "psi_ms_max": 4.24,
+      "ks_ms_max": 22.27,
+      "alerts": {
+        "EdgeDrift": {
+          "active_s": 20.3,
+          "firing_seen_s": 21.3
+        },
+        "SensorDrift": {
+          "active_s": 35.3,
+          "firing_seen_s": 45.92
+        }
+      },
+      "workflows": 2,
+      "workflow_created_s": [
+        24.79,
+        49.79
+      ],
+      "workflow_finished_s": [
+        34.79,
+        59.79
+      ],
+      "uplink": {
+        "tx_bytes": 2111227,
+        "seconds": 273.0,
+        "bytes_per_s": 7733.4,
+        "idle_bytes_per_s": 1180.0,
+        "over_idle_bytes_per_s": 6553.5
+      }
+    },
+    {
+      "mode": "raw",
+      "run": "e192322-4-site-a",
+      "site": "site-a",
+      "drift": null,
+      "drift_at_seq": null,
+      "detectors": {
+        "psi": null,
+        "ks": null,
+        "adwin": null
+      },
+      "evals": 10,
+      "psi_ms_max": 4.1,
+      "ks_ms_max": 13.71,
+      "alerts": {
+        "EdgeDrift": null,
+        "SensorDrift": null
+      },
+      "workflows": 0,
+      "workflow_created_s": [],
+      "workflow_finished_s": [],
+      "uplink": {
+        "tx_bytes": 2132351,
+        "seconds": 275.5,
+        "bytes_per_s": 7739.9,
+        "idle_bytes_per_s": 1521.5,
+        "over_idle_bytes_per_s": 6218.4
+      }
+    },
+    {
+      "mode": "raw",
+      "run": "e192322-4-site-b",
+      "site": "site-b",
+      "drift": null,
+      "drift_at_seq": null,
+      "detectors": {
+        "psi": null,
+        "ks": null,
+        "adwin": null
+      },
+      "evals": 10,
+      "psi_ms_max": 4.73,
+      "ks_ms_max": 16.99,
+      "alerts": {
+        "EdgeDrift": null,
+        "SensorDrift": null
+      },
+      "workflows": 0,
+      "workflow_created_s": [],
+      "workflow_finished_s": [],
+      "uplink": {
+        "tx_bytes": 2111348,
+        "seconds": 274.1,
+        "bytes_per_s": 7702.8,
+        "idle_bytes_per_s": 1397.2,
+        "over_idle_bytes_per_s": 6305.6
+      }
+    }
+  ]
+}

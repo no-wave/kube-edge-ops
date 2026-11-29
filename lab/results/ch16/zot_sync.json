@@ -1,0 +1,501 @@
+{
+ "note": "엣지 Zot 미러의 2.78GB GGUF 동기화 기록(로그에서 qwen3.5 줄만). onDemand 만 있을 때는 클라이언트(oras) 요청 시간 안에 블롭 복사가 끝나지 않아 EOF 로 끊기고 다시 시작했다. pollInterval 2m 주기 동기화를 더한 뒤(Zot 재시작 16:50:30) 첫 성공까지 기록",
+ "sites": {
+  "site-a": {
+   "zot_pod": "pod/edge-zot-nhgwf",
+   "first_event": "2026-11-26T16:50:30.483",
+   "first_success": "2026-11-26T16:53:44.356",
+   "errors_before_success": 6,
+   "events": [
+    {
+     "t": "2026-11-26T16:50:30.483",
+     "level": "info",
+     "message": "configuration settings",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:50:30.729",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:51:56.692",
+     "level": "error",
+     "message": "failed to sync image",
+     "error": "unexpected EOF"
+    },
+    {
+     "t": "2026-11-26T16:51:56.711",
+     "level": "error",
+     "message": "on-demand image sync failed",
+     "error": "unexpected EOF"
+    },
+    {
+     "t": "2026-11-26T16:51:56.711",
+     "level": "error",
+     "message": "failed to sync image",
+     "error": "synchronization failed"
+    },
+    {
+     "t": "2026-11-26T16:52:50.754",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:53:02.358",
+     "level": "error",
+     "message": "failed to sync image",
+     "error": "unexpected EOF"
+    },
+    {
+     "t": "2026-11-26T16:53:02.400",
+     "level": "error",
+     "message": "sync routine: error while copying image",
+     "error": "unexpected EOF"
+    },
+    {
+     "t": "2026-11-26T16:53:02.400",
+     "level": "error",
+     "message": "failed to sync image",
+     "error": "synchronization failed"
+    },
+    {
+     "t": "2026-11-26T16:53:44.356",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:54:07.735",
+     "level": "error",
+     "message": "failed to sync image",
+     "error": "unexpected EOF"
+    },
+    {
+     "t": "2026-11-26T16:54:07.774",
+     "level": "error",
+     "message": "on-demand image sync failed",
+     "error": "unexpected EOF"
+    },
+    {
+     "t": "2026-11-26T16:54:07.774",
+     "level": "error",
+     "message": "failed to sync image",
+     "error": "synchronization failed"
+    },
+    {
+     "t": "2026-11-26T16:54:07.792",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:55:10.801",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:55:20.838",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:57:10.889",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:57:10.922",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:59:10.939",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:59:10.969",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:01:10.991",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:01:11.023",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:03:11.029",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:03:11.061",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:05:11.088",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:05:11.120",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:07:11.132",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:07:11.166",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:09:11.187",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:09:11.221",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:11:11.235",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:11:11.267",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:13:11.288",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:13:11.326",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:15:11.346",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:15:11.380",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:17:11.396",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:17:11.429",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:19:11.488",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:19:11.543",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    }
+   ]
+  },
+  "site-b": {
+   "zot_pod": "pod/edge-zot-9q68p",
+   "first_event": "2026-11-26T16:50:14.876",
+   "first_success": "2026-11-26T16:53:00.474",
+   "errors_before_success": 1,
+   "events": [
+    {
+     "t": "2026-11-26T16:50:14.876",
+     "level": "info",
+     "message": "configuration settings",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:50:15.007",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:52:35.104",
+     "level": "error",
+     "message": "failed to read index.json",
+     "error": "storage object or path is missing: local: Path not found: /var/lib/registry/models/qwen3.5-4b/index.json"
+    },
+    {
+     "t": "2026-11-26T16:52:45.048",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:53:00.474",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:53:05.209",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:54:45.149",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:54:45.186",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:56:45.226",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:56:45.260",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:58:45.279",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T16:58:45.312",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:00:45.345",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:00:45.377",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:02:45.392",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:02:45.424",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:04:45.425",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:04:45.456",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:06:45.483",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:06:45.515",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:08:45.540",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:08:45.574",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:10:45.647",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:10:45.679",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:12:45.734",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:12:45.786",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:14:45.787",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:14:45.823",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:16:45.870",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:16:45.908",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:18:45.955",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:18:45.986",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:20:46.063",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:20:46.108",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:22:46.162",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:22:46.202",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:24:46.249",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:24:46.288",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:26:46.296",
+     "level": "info",
+     "message": "sync: syncing repo",
+     "error": null
+    },
+    {
+     "t": "2026-11-26T17:26:46.332",
+     "level": "info",
+     "message": "successfully synced image",
+     "error": null
+    }
+   ]
+  }
+ }
+}

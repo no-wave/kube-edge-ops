@@ -1,0 +1,41 @@
+# 10장 엣지 경량 재학습(edge-retrain) — select 감지 뒤 qc 라벨로 "새 정상"이 확인되면 엣지에서 모델을 다시 맞추고
+#   가중치 Δ 만 updates/<센서> 로 낸다(브리지가 중앙 edge/<site>/updates/# 로 넘긴다). 원시 행은 올리지 않는다
+#   기준 모델은 6장 에이전트가 고른 /var/lib/cl-al-ops/models/current 다(읽기 전용)
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: edge-retrain
+  namespace: edge
+  labels: { app: edge-retrain }
+spec:
+  selector:
+    matchLabels: { app: edge-retrain }
+  template:
+    metadata:
+      labels: { app: edge-retrain }
+    spec:
+      hostNetwork: true
+      dnsPolicy: Default
+      nodeSelector:
+        cl-al-ops/role: edge
+      tolerations:
+        - { key: node-role.kubernetes.io/edge, operator: Exists, effect: NoSchedule }
+      securityContext: { runAsUser: 65534, runAsGroup: 65534 }
+      containers:
+        - name: retrain
+          image: registry.cl-al-ops.local/apps/edge-retrain:0.1.1@sha256:f1a3f3e4191dac2d356098c16bca8adc80b26c33d4642c4b7392869aba39e131
+          env:
+            - name: NODE_NAME
+              valueFrom: { fieldRef: { fieldPath: spec.nodeName } }
+            - { name: DETECTOR, value: adwin }
+            - { name: CONFIRM_SEGS, value: "6" }
+            - { name: RETAIN_S, value: "300" }
+            - { name: MIN_GAIN, value: "0.1" }
+          resources:
+            requests: { cpu: 50m, memory: 96Mi }
+            limits: { memory: 384Mi }
+          volumeMounts:
+            - { name: models, mountPath: /var/lib/cl-al-ops/models, readOnly: true }
+      volumes:
+        - name: models
+          hostPath: { path: /var/lib/cl-al-ops/models, type: Directory }

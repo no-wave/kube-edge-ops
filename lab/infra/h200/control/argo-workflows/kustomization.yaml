@@ -1,0 +1,15 @@
+# Argo Workflows v4.1.6 — 공식 install.yaml 을 control 네임스페이스로 옮겨 설치한다(클러스터 전체를 본다)
+#   워크플로 자체는 train-eval 네임스페이스에서 돈다(trigger.yaml)
+#   ClusterRoleBinding subjects 의 네임스페이스는 kustomize 가 바꾸지 않아 패치로 바꾼다
+#   CRD 가 커서 server-side apply 로 넣는다(install-trigger.sh)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: control
+resources:
+  - https://github.com/argoproj/argo-workflows/releases/download/v4.1.6/install.yaml
+patches:
+  - target: { kind: ClusterRoleBinding }
+    patch: |
+      - op: replace
+        path: /subjects/0/namespace
+        value: control

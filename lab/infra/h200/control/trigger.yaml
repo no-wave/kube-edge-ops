@@ -1,0 +1,177 @@
+# 7장 트리거 경로 — Alertmanager 웹훅 → Argo Events(EventSource → EventBus → Sensor) → Argo Workflows(train-eval)
+#   지금 워크플로는 재학습 요청을 기록만 한다(drift-retrain-request). 13장에서 이 자리에 Kubeflow TrainJob 을 넣는다
+#   EventBus 는 단일 노드 실습이라 JetStream 서버·스트림 복제를 1 로 둔다(운영 기본은 3)
+apiVersion: argoproj.io/v1alpha1
+kind: EventBus
+metadata:
+  name: default
+  namespace: control
+spec:
+  jetstream:
+    version: 2.10.29
+    replicas: 1
+    # 스트림 복제 수 기본값은 3 이라 서버 1대에서는 스트림을 못 만든다(EventSource 가 CrashLoop). 1 로 맞춘다
+    streamConfig: |
+      replicas: 1
+---
+# Alertmanager 가 POST 하는 입구. 서비스 이름은 drift-eventsource-svc(포트 12000)가 된다
+apiVersion: argoproj.io/v1alpha1
+kind: EventSource
+metadata:
+  name: drift
+  namespace: control
+spec:
+  service:
+    ports:
+      - { port: 12000, targetPort: 12000 }
+  webhook:
+    alerts:
+      port: "12000"
+      endpoint: /alerts
+      method: POST
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: sensor-drift
+  namespace: control
+---
+# Sensor 는 train-eval 에 워크플로를 만들 권한만 갖는다(argo submit 이 템플릿을 읽어야 해서 workflowtemplates get 도 준다)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: sensor-drift
+  namespace: train-eval
+rules:
+  - apiGroups: [argoproj.io]
+    resources: [workflows]
+    verbs: [create, get, list]
+  - apiGroups: [argoproj.io]
+    resources: [workflowtemplates]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: sensor-drift
+  namespace: train-eval
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: sensor-drift }
+subjects:
+  - { kind: ServiceAccount, name: sensor-drift, namespace: control }
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Sensor
+metadata:
+  name: drift-retrain
+  namespace: control
+spec:
+  template:
+    serviceAccountName: sensor-drift
+  dependencies:
+    - name: alert
+      eventSourceName: drift
+      eventName: alerts
+      # 재학습 대상 알림이 firing 일 때만 받는다
+      filters:
+        data:
+          - path: body.status
+            type: string
+            value: [firing]
+          - path: body.commonLabels.severity
+            type: string
+            value: [retrain]
+  triggers:
+    - template:
+        name: retrain-request
+        argoWorkflow:
+          operation: submit
+          source:
+            resource:
+              apiVersion: argoproj.io/v1alpha1
+              kind: Workflow
+              metadata:
+                generateName: drift-retrain-
+                namespace: train-eval
+              spec:
+                workflowTemplateRef: { name: drift-retrain-request }
+                arguments:
+                  parameters:
+                    - { name: site, value: "" }
+                    - { name: run, value: "" }
+                    - { name: starts_at, value: "" }
+                    - { name: alerts, value: "" }
+          parameters:
+            - src: { dependencyName: alert, dataKey: body.groupLabels.site }
+              dest: spec.arguments.parameters.0.value
+            - src: { dependencyName: alert, dataKey: body.groupLabels.run }
+              dest: spec.arguments.parameters.1.value
+            - src: { dependencyName: alert, dataKey: body.alerts.0.startsAt }
+              dest: spec.arguments.parameters.2.value
+            - src: { dependencyName: alert, dataKey: body.alerts }
+              dest: spec.arguments.parameters.3.value
+            - src: { dependencyName: alert, dataKey: body.groupLabels.site }
+              dest: metadata.labels.cl-al-ops/site
+---
+# 워크플로가 도는 서비스 계정(executor 가 결과를 남길 권한)
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: workflow
+  namespace: train-eval
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: workflow-executor
+  namespace: train-eval
+rules:
+  - apiGroups: [argoproj.io]
+    resources: [workflowtaskresults]
+    verbs: [create, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: workflow-executor
+  namespace: train-eval
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: workflow-executor }
+subjects:
+  - { kind: ServiceAccount, name: workflow, namespace: train-eval }
+---
+# 재학습 요청 — 지금은 받은 알림을 RETRAIN_REQUEST 한 줄로 남긴다
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: drift-retrain-request
+  namespace: train-eval
+spec:
+  serviceAccountName: workflow
+  entrypoint: request
+  arguments:
+    parameters:
+      - name: site
+      - name: run
+      - name: starts_at
+      - name: alerts
+  # 같은 사이트의 재학습 요청은 한 번에 하나만 돈다(Alertmanager repeat_interval 다음의 둘째 관문)
+  synchronization:
+    mutexes:
+      - name: "retrain-{{workflow.parameters.site}}"
+  # 측정 코드가 단계 로그(RETRAIN_REQUEST)를 읽으므로 파드는 워크플로와 함께 하루 뒤에 지운다
+  ttlStrategy: { secondsAfterCompletion: 86400 }
+  templates:
+    - name: request
+      nodeSelector: { cl-al-ops/role: central }
+      inputs:
+        parameters:
+          - { name: site, value: "{{workflow.parameters.site}}" }
+          - { name: run, value: "{{workflow.parameters.run}}" }
+          - { name: starts_at, value: "{{workflow.parameters.starts_at}}" }
+      script:
+        image: python:3.13-slim
+        command: [python]
+        source: |
+          import json, time
+          print("RETRAIN_REQUEST " + json.dumps({
+              "t_ns": time.time_ns(), "site": "{{inputs.parameters.site}}", "run": "{{inputs.parameters.run}}",
+              "alert_starts_at": "{{inputs.parameters.starts_at}}", "workflow": "{{workflow.name}}"}))

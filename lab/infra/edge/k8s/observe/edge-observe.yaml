@@ -1,0 +1,113 @@
+# 7장 엣지 관측 — 노드마다 요약 지표(edge-stats)와 Prometheus Agent v3.16.0 을 띄운다
+#   Agent 는 저장·질의를 하지 않고 긁은 표본을 WAL 에 쌓았다가 중앙으로 remote write 한다
+#   중앙 입구는 host.docker.internal:19090(SSH 터널 → 서버 127.0.0.1:19090 → NodePort 30909)
+#   망이 끊기면 WAL(hostPath)에 쌓아 두고, 다시 이어지면 밀린 표본부터 보낸다
+#   external_labels 의 ${NODE_NAME} 은 Prometheus 3 이 환경 변수로 펼친다
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prom-agent
+  namespace: edge
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 5s
+      external_labels:
+        site: ${NODE_NAME}
+    scrape_configs:
+      - job_name: edge-stats
+        static_configs: [{ targets: [127.0.0.1:9101] }]
+      # 8장 엣지 드리프트 감지(select) 판정 지표
+      - job_name: edge-select
+        static_configs: [{ targets: [127.0.0.1:9102] }]
+      # 9장 라벨 조인(labeler)
+      - job_name: edge-labeler
+        static_configs: [{ targets: [127.0.0.1:9103] }]
+      # 10장 엣지 재학습(edge-retrain)
+      - job_name: edge-retrain
+        static_configs: [{ targets: [127.0.0.1:9104] }]
+      # 11장 비전 선별기(al-select), 14장 shadow 평가기, 16장 엣지 SLM(llama-server). 18장 플릿 대시보드가 쓴다
+      #   파이썬 런타임 지표(python_*·process_*)는 버리고 앱 지표만 올린다
+      - job_name: edge-al
+        static_configs: [{ targets: [127.0.0.1:9105] }]
+        metric_relabel_configs:
+          - { source_labels: [__name__], regex: "edge_al_.*", action: keep }
+      - job_name: edge-shadow
+        static_configs: [{ targets: [127.0.0.1:9106] }]
+        metric_relabel_configs:
+          - { source_labels: [__name__], regex: "edge_shadow_.*", action: keep }
+      - job_name: edge-slm
+        static_configs: [{ targets: [127.0.0.1:8080] }]
+        metric_relabel_configs:
+          - { source_labels: [__name__], regex: "llamacpp:.*", action: keep }
+      # Agent 자기 지표는 500 개가 넘어 업링크의 9할을 차지한다. remote write 상태를 보는 데 필요한 것만 남긴다
+      - job_name: prom-agent
+        static_configs: [{ targets: [127.0.0.1:9095] }]
+        metric_relabel_configs:
+          - source_labels: [__name__]
+            regex: "up|prometheus_remote_storage_(bytes|samples|samples_failed|samples_retried|samples_pending|highest_timestamp_in_seconds|queue_highest_sent_timestamp_seconds)(_total)?|prometheus_agent_.*|process_resident_memory_bytes"
+            action: keep
+    remote_write:
+      - url: http://host.docker.internal:19090/api/v1/write
+        queue_config:
+          batch_send_deadline: 1s
+          max_backoff: 5s
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: edge-observe
+  namespace: edge
+  labels: { app: edge-observe }
+spec:
+  selector:
+    matchLabels: { app: edge-observe }
+  template:
+    metadata:
+      labels: { app: edge-observe }
+    spec:
+      hostNetwork: true
+      dnsPolicy: Default
+      nodeSelector:
+        cl-al-ops/role: edge
+      tolerations:
+        - { key: node-role.kubernetes.io/edge, operator: Exists, effect: NoSchedule }
+      securityContext: { runAsUser: 65534, runAsGroup: 65534, fsGroup: 65534 }
+      # hostPath 는 root 소유로 만들어지므로 WAL 디렉터리 주인을 먼저 바꾼다
+      initContainers:
+        - name: wal-owner
+          image: quay.io/prometheus/prometheus:v3.16.0
+          command: [sh, -c, "chown -R 65534:65534 /data"]
+          securityContext: { runAsUser: 0 }
+          volumeMounts:
+            - { name: wal, mountPath: /data }
+      containers:
+        - name: stats
+          image: registry.cl-al-ops.local/apps/edge-stats:0.1.0@sha256:fb31351a118435ec000b2bd322c426fb75b230970b61f7bce02afa5debc8460c
+          env:
+            - name: NODE_NAME
+              valueFrom: { fieldRef: { fieldPath: spec.nodeName } }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { memory: 256Mi }
+        - name: agent
+          image: quay.io/prometheus/prometheus:v3.16.0
+          args:
+            - --agent
+            - --config.file=/etc/prometheus/prometheus.yml
+            - --storage.agent.path=/data
+            - --web.listen-address=127.0.0.1:9095
+          env:
+            - name: NODE_NAME
+              valueFrom: { fieldRef: { fieldPath: spec.nodeName } }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { memory: 256Mi }
+          volumeMounts:
+            - { name: config, mountPath: /etc/prometheus }
+            - { name: wal, mountPath: /data }
+      volumes:
+        - name: config
+          configMap: { name: prom-agent }
+        - name: wal
+          hostPath: { path: /var/lib/cl-al-ops/prom-agent, type: DirectoryOrCreate }

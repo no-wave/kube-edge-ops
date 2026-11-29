@@ -1,0 +1,79 @@
+# 14장 같은 노드 shadow — 후보 모델을 운영 모델 옆에 띄워 같은 영상으로 비교만 한다. 업로드·선별에는 관여하지 않는다
+#   agent       vision-shadow-ref 의 MODEL_REF 를 받아 서명을 확인하고 /var/lib/cl-al-ops/vision-shadow/repo 에 링크한다
+#   triton      127.0.0.1:8010(지표 8012). 지연을 운영과 견주려고 CPU 한도를 운영과 같은 2 로 둔다(엣지 노드 컨테이너에는 한도가 없다)
+#   shadow-eval 같은 영상을 두 Triton 에 보내고 창마다 SHADOW 한 줄(일치율·정확도·지연·오류)을 찍는다
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: edge-vision-shadow
+  namespace: edge
+  labels: { app: edge-vision-shadow }
+spec:
+  selector:
+    matchLabels: { app: edge-vision-shadow }
+  template:
+    metadata:
+      labels: { app: edge-vision-shadow }
+    spec:
+      hostNetwork: true
+      dnsPolicy: Default
+      nodeSelector:
+        cl-al-ops/role: edge
+      tolerations:
+        - { key: node-role.kubernetes.io/edge, operator: Exists, effect: NoSchedule }
+      containers:
+        - name: agent
+          image: registry.cl-al-ops.local/apps/model-agent:0.3.0@sha256:da160b83c9ff838a2a9b4b8805d2c5f1f04e8291d1662193b0ec216519997460
+          env:
+            - name: NODE_NAME
+              valueFrom: { fieldRef: { fieldPath: spec.nodeName } }
+            - name: MODEL_REF
+              valueFrom: { configMapKeyRef: { name: vision-shadow-ref, key: MODEL_REF } }
+            - { name: MODEL_DIR, value: /var/lib/cl-al-ops/vision-shadow }
+            - { name: TRITON_REPO, value: /var/lib/cl-al-ops/vision-shadow/repo }
+            - name: TRITON_CONFIG
+              valueFrom: { configMapKeyRef: { name: vision-shadow-ref, key: TRITON_CONFIG } }
+          readinessProbe:
+            exec: { command: [test, -f, /tmp/ready] }
+            periodSeconds: 2
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { memory: 512Mi }
+          volumeMounts:
+            - { name: vision, mountPath: /var/lib/cl-al-ops/vision-shadow }
+            - { name: files, mountPath: /etc/cl-al-ops, readOnly: true }
+        - name: triton
+          image: registry.cl-al-ops.local/apps/triton-cpu:26.10@sha256:fa0a3ea180a384e4d42cd04fe16f18b5ec8d3174188a33626476d23b44782b93
+          command: [sh, -c]
+          args:
+            - |
+              until [ -e /var/lib/cl-al-ops/vision-shadow/repo/student/1/model.onnx ]; do sleep 1; done
+              exec tritonserver --model-repository=/var/lib/cl-al-ops/vision-shadow/repo \
+                --model-control-mode=poll --repository-poll-secs=5 \
+                --http-address=127.0.0.1 --http-port=8010 --allow-grpc=false \
+                --metrics-address=127.0.0.1 --metrics-port=8012 --allow-gpu-metrics=false \
+                --strict-readiness=true --log-warning=true
+          readinessProbe:
+            exec: { command: [bash, -c, "exec 3<>/dev/tcp/127.0.0.1/8010"] }
+            periodSeconds: 2
+          resources:
+            requests: { cpu: 250m, memory: 256Mi }
+            limits: { cpu: "2", memory: 1Gi }
+          volumeMounts:
+            - { name: vision, mountPath: /var/lib/cl-al-ops/vision-shadow, readOnly: true }
+        - name: shadow-eval
+          image: registry.cl-al-ops.local/apps/shadow-eval:0.1.1@sha256:7abedb037cd40c546520ca1a4ad47ad5a42a51794d3f108d8d8402995cbe3f3f
+          env:
+            - name: NODE_NAME
+              valueFrom: { fieldRef: { fieldPath: spec.nodeName } }
+            - { name: WINDOW, value: "200" }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 512Mi }
+          volumeMounts:
+            - { name: vision, mountPath: /var/lib/cl-al-ops/vision-shadow, readOnly: true }
+      volumes:
+        - name: vision
+          hostPath: { path: /var/lib/cl-al-ops/vision-shadow, type: DirectoryOrCreate }
+        - name: files
+          configMap: { name: edge-vision-files }

@@ -1,0 +1,120 @@
+# 중앙 Prometheus v3.16.0 — 엣지 Prometheus Agent 의 remote write 를 받고, 드리프트 규칙을 평가해 Alertmanager 로 보낸다
+#   remote write 입구는 NodePort 30909 이다. 서버 127.0.0.1:19090 → serverlb → 30909 로 SSH 터널로만 들어온다(인증 없음, 실습 한정)
+#   엣지 지표에는 Agent 가 external label site 를 붙여 보낸다
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus
+  namespace: observe
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 5s
+      evaluation_interval: 5s
+    rule_files: [/etc/prometheus/rules.yml]
+    alerting:
+      alertmanagers:
+        - static_configs:
+            - targets: [alertmanager.observe.svc:9093]
+    scrape_configs:
+      - job_name: prometheus
+        static_configs: [{ targets: [127.0.0.1:9090] }]
+      - job_name: alertmanager
+        static_configs: [{ targets: [alertmanager.observe.svc:9093] }]
+      - job_name: drift-monitor
+        static_configs: [{ targets: [drift-monitor.observe.svc:9100] }]
+  rules.yml: |
+    groups:
+      - name: cl-al-ops
+        rules:
+          # 중앙 드리프트 감시(Evidently)가 낸 드리프트 열 비율(PSI). 기본 wasserstein 은 분산 증가를 놓쳐 psi 로 건다. 창 하나만 튀는 것을 거르려고 10초 지속을 본다
+          - alert: SensorDrift
+            expr: max by (site, run) (cl_al_ops_drift_share{method="psi"}) >= 0.5
+            for: 10s
+            labels: { severity: retrain }
+            annotations:
+              summary: "{{ $labels.site }} 센서 분포가 기준과 달라졌다(드리프트 열 비율 {{ $value }})"
+          # 엣지 지표가 1분 넘게 안 들어오면 알린다(망 단절·Agent 정지). 트리거 대상은 아니다
+          # 8장 엣지 판정(select). 엣지에서 이미 래치된 값이라 for 를 두지 않는다
+          # select 는 실행이 끝나도 래치한 판정(1)을 계속 내므로 지금 데이터가 들어오는 실행만 본다.
+          # 실행 중에는 창(200건)마다 재구성 오차 평균 edge_select_ae_score 가 바뀐다. 이 조건이 없으면 끝난 실행의 알림이
+          # 영영 firing 으로 남아 Alertmanager repeat_interval(1h)마다 재학습 요청 워크플로가 다시 생겼다(2026-11-27 발견)
+          - alert: EdgeDrift
+            expr: max by (site, run) (edge_select_drift) >= 1 and on (site, run) max by (site, run) (changes(edge_select_ae_score[2m])) > 0
+            labels: { severity: retrain, source: edge }
+          - alert: EdgeMetricsMissing
+            expr: (time() - max by (site) (timestamp(edge_stats_up))) > 60
+            labels: { severity: info }
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: prometheus
+  namespace: observe
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local-path
+  resources: { requests: { storage: 20Gi } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prometheus
+  namespace: observe
+  labels: { app: prometheus }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: prometheus }
+  template:
+    metadata:
+      labels: { app: prometheus }
+    spec:
+      nodeSelector:
+        cl-al-ops/role: central
+      securityContext: { runAsUser: 65534, runAsGroup: 65534, fsGroup: 65534 }
+      containers:
+        - name: prometheus
+          image: quay.io/prometheus/prometheus:v3.16.0
+          args:
+            - --config.file=/etc/prometheus/prometheus.yml
+            - --storage.tsdb.path=/prometheus
+            - --storage.tsdb.retention.time=15d
+            - --web.enable-remote-write-receiver
+            - --web.enable-lifecycle
+          ports:
+            - { name: http, containerPort: 9090 }
+          readinessProbe:
+            httpGet: { path: /-/ready, port: 9090 }
+            periodSeconds: 5
+          volumeMounts:
+            - { name: config, mountPath: /etc/prometheus }
+            - { name: data, mountPath: /prometheus }
+      volumes:
+        - name: config
+          configMap: { name: prometheus }
+        - name: data
+          persistentVolumeClaim: { claimName: prometheus }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus
+  namespace: observe
+spec:
+  selector: { app: prometheus }
+  ports:
+    - { name: http, port: 9090, targetPort: 9090 }
+---
+# 엣지 remote write 입구(서버 127.0.0.1:19090 → serverlb → 30909)
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus-remote-write
+  namespace: observe
+spec:
+  type: NodePort
+  selector: { app: prometheus }
+  ports:
+    - { name: http, port: 9090, targetPort: 9090, nodePort: 30909 }

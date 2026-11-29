@@ -1,0 +1,45 @@
+# 중앙 클러스터 — H200 서버의 k3d 위 K3s v1.32
+#   서버 노드 1대만 k3d 가 만든다. GPU agent 는 k3d 의 --gpus 가 이 서버에서 동작하지 않아
+#   (Docker 29 의 --gpus 가 "AMD CDI spec not found" 로 실패) join-gpu-agent.sh 로 따로 붙인다
+#   API 는 공인 IP 에 열지 않고 127.0.0.1:6550 에만 묶는다. Mac 에서는 SSH 터널로 접속한다
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: cl-al-ops
+servers: 1
+agents: 0
+image: rancher/k3s:v1.32.13-k3s1
+kubeAPI:
+  hostIP: "127.0.0.1"
+  hostPort: "6550"
+options:
+  k3d:
+    wait: true
+    timeout: "180s"
+  k3s:
+    extraArgs:
+      - arg: --disable=traefik
+        nodeFilters: [server:*]
+      - arg: --disable=servicelb
+        nodeFilters: [server:*]
+      - arg: --tls-san=127.0.0.1
+        nodeFilters: [server:*]
+      # K3s 는 kubelet 접속을 자체 agent 터널로 보낸다. 그러면 KubeEdge 가 엣지 kubelet 주소를
+      # CloudCore(10003)로 돌리는 iptables 규칙을 지나지 않아 kubectl logs·exec 가 502 로 실패한다
+      - arg: --egress-selector-mode=disabled
+        nodeFilters: [server:*]
+      # K3s 는 kube-apiserver 에 kubelet-certificate-authority 를 기본으로 넣어 kubelet 서빙 인증서를 검증한다.
+      # KubeEdge 스트림 인증서에는 엣지 노드 IP 가 SAN 에 없어 x509 오류가 나므로 실습 환경에서는 검증을 끈다
+      # (kubeadm 은 이 값을 기본으로 넣지 않는다)
+      - arg: --kube-apiserver-arg=kubelet-certificate-authority=
+        nodeFilters: [server:*]
+  kubeconfig:
+    updateDefaultKubeconfig: false
+    switchCurrentContext: false
+# 레지스트리 미러(6장): registry.cl-al-ops.local 을 Zot 고정 ClusterIP 로 받는다. registry/registries.yaml 과 같은 내용이다
+registries:
+  config: |
+    mirrors:
+      registry.cl-al-ops.local:
+        endpoint:
+          - "http://10.43.0.50:5000"

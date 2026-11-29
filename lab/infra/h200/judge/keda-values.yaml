@@ -1,0 +1,8 @@
+# KEDA 2.19.0 helm values — K8s 1.32 를 시험 범위(v1.32~v1.34)에 넣은 마지막 판이다
+#   2.20·2.21 은 시험 범위가 1.33 이상이다(2026-11-26 확인). 중앙 노드에 고정한다
+nodeSelector:
+  cl-al-ops/role: central
+resources:
+  operator: { requests: { cpu: 50m, memory: 100Mi } }
+  metricServer: { requests: { cpu: 50m, memory: 100Mi } }
+  webhooks: { requests: { cpu: 20m, memory: 64Mi } }

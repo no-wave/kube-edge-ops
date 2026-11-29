@@ -1,0 +1,56 @@
+{
+  "tag": "d1",
+  "ref": "models/eurosat-student:d1@sha256:0d3eebefda511bd02acc77a0a0daa469e2ae6871d333162605392a659dcbe86b",
+  "digest": "sha256:0d3eebefda511bd02acc77a0a0daa469e2ae6871d333162605392a659dcbe86b",
+  "mlflow_run_id": "9bb2e21e71ce444fb2d95bac7b10d1b5",
+  "mlflow_model_version": "2",
+  "bytes": {
+    "card.json": 807,
+    "model.onnx": 247400
+  },
+  "training": {
+    "tag": "d1",
+    "variant": "kd_p2",
+    "seed": 0,
+    "train_rows": 56820,
+    "extra": [
+      "eurosat/labeled/c13-004700-s1.npz",
+      "eurosat/labeled/c13-004700-s2.npz",
+      "eurosat/labeled/c13-004700-s3.npz"
+    ],
+    "picks": "",
+    "n_picks": 0,
+    "epochs": 30,
+    "params": 61338,
+    "onnx_bytes": 247400,
+    "device": "NVIDIA H200 NVL",
+    "accuracy": {
+      "clean": 0.9641,
+      "noise": [
+        0.9421
+      ],
+      "blur": [
+        0.9536
+      ],
+      "brightness": [
+        0.9582
+      ]
+    },
+    "seconds": {
+      "train": 25.41
+    },
+    "torch": "2.15.0+cu134",
+    "distill": {
+      "T": 4.0,
+      "alpha": 0.7,
+      "views": 4
+    },
+    "note": "accuracy 의 손상 값은 강도 1~5 평균 하나다(11장 metrics 는 강도별 5개)"
+  },
+  "seconds": {
+    "mlflow": 4.01,
+    "push": 0.28,
+    "sign": 0.51,
+    "total": 5.0
+  }
+}

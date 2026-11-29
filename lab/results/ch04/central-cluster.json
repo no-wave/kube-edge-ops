@@ -1,0 +1,108 @@
+{
+  "measured_at": "2026-11-26T13:30:00+09:00",
+  "host": {
+    "name": "taf-h200",
+    "os": "Ubuntu 24.04.5 LTS",
+    "kernel": "7.0.0-31-generic",
+    "gpu_model": "NVIDIA H200 NVL",
+    "gpu_count_host": 8,
+    "gpu_memory_mib": 143771,
+    "nvidia_driver": "620.70.06",
+    "nvidia_container_toolkit": "1.20.2",
+    "docker": "29.10.1"
+  },
+  "existing_cluster": {
+    "distribution": "kubeadm",
+    "kubernetes": "v1.36.6",
+    "cni": "cilium",
+    "used_by_book": false
+  },
+  "central_cluster": {
+    "name": "cl-al-ops",
+    "k3d": "v5.9.0",
+    "k3s": "v1.32.13+k3s1",
+    "containerd": "2.1.5-k3s1.32",
+    "api_bind": "127.0.0.1:6550",
+    "nodes": [
+      {
+        "name": "k3d-cl-al-ops-server-0",
+        "role": "control-plane",
+        "image": "rancher/k3s:v1.32.13-k3s1"
+      },
+      {
+        "name": "k3d-cl-al-ops-gpu-0",
+        "role": "gpu",
+        "image": "cl-al-ops/k3s-gpu:v1.32.13-k3s1"
+      }
+    ],
+    "nvidia_device_plugin": "v0.20.2",
+    "gpu_allocatable": 4,
+    "gpu_uuids": [
+      "GPU-2960b8f4…",
+      "GPU-14b8df89…",
+      "GPU-1f96f696…",
+      "GPU-dd7e01ed…"
+    ],
+    "smoke_test": {
+      "requested_gpus": 2,
+      "visible_uuids": [
+        "GPU-2960b8f4…",
+        "GPU-14b8df89…"
+      ],
+      "phase": "Succeeded"
+    },
+    "k3s_server_args": [
+      "--disable=traefik",
+      "--disable=servicelb",
+      "--tls-san=127.0.0.1",
+      "--egress-selector-mode=disabled",
+      "--kube-apiserver-arg=kubelet-certificate-authority="
+    ],
+    "published_ports_on_host_loopback": [
+      6550,
+      10000,
+      10002,
+      10004
+    ]
+  },
+  "kubeedge": {
+    "version": "v1.23.1",
+    "cloudcore_node": "k3d-cl-al-ops-server-0",
+    "cert_san": {
+      "ip": [
+        "127.0.0.1"
+      ],
+      "dns": [
+        "host.docker.internal"
+      ]
+    },
+    "transport": "Mac ssh -L 127.0.0.1:{10000,10002,10004,6550} → h200 127.0.0.1",
+    "edge_host": {
+      "os": "macOS (Docker Desktop)",
+      "docker": "29.8.2",
+      "arch": "arm64",
+      "docker_vm_cpus": 10,
+      "docker_vm_mem_bytes": 8319504384
+    },
+    "edge_nodes": [
+      {
+        "name": "site-a",
+        "pod_cidr": "10.88.0.0/16",
+        "kubelet": "v1.32.10-kubeedge-v1.23.1",
+        "containerd": "2.2.1"
+      },
+      {
+        "name": "site-b",
+        "pod_cidr": "10.89.0.0/16",
+        "kubelet": "v1.32.10-kubeedge-v1.23.1",
+        "containerd": "2.2.1"
+      }
+    ],
+    "checks": {
+      "node_ready": true,
+      "edge_pod_running": true,
+      "kubectl_logs": true,
+      "kubectl_exec": true
+    }
+  }
+}

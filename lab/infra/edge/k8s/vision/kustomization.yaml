@@ -1,0 +1,14 @@
+# 11장 엣지 비전 — 모델 에이전트(서명 확인·Triton 저장소) + Triton CPU + 능동 학습 선별기
+#   kubectl apply -k lab/infra/edge/k8s/vision
+# 쿼터(al-quota)는 따로 바꿀 수 있게 이름 해시를 붙이지 않는다. 바꾸면 선별기가 창마다 다시 읽는다
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: edge
+resources:
+  - edge-vision.yaml
+configMapGenerator:
+  - name: edge-vision-files
+    files: [cosign.pub, config.pbtxt]
+  - name: al-quota
+    files: [quota.json]
+    options: { disableNameSuffixHash: true }

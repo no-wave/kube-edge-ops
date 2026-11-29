@@ -1,0 +1,703 @@
+{
+  "args": {
+    "train": 60,
+    "test": 300,
+    "epochs": 3,
+    "batch": 20,
+    "group": 4,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "workers": 16,
+    "eval_every": true
+  },
+  "wall_s": 255.3,
+  "summary": {
+    "none@epoch0": {
+      "acc": 0.7333,
+      "sd": 0.0,
+      "extract": 1.0,
+      "convert": 0.52,
+      "toolcall": 0.68
+    },
+    "none@final": {
+      "acc": 0.7267,
+      "sd": 0.0027,
+      "extract": 1.0,
+      "convert": 0.5167,
+      "toolcall": 0.6633
+    },
+    "rules@epoch0": {
+      "acc": 0.7333,
+      "sd": 0.0,
+      "extract": 1.0,
+      "convert": 0.52,
+      "toolcall": 0.68
+    },
+    "rules@final": {
+      "acc": 0.7844,
+      "sd": 0.0042,
+      "extract": 1.0,
+      "convert": 0.5333,
+      "toolcall": 0.82
+    },
+    "memory@epoch0": {
+      "acc": 0.8144,
+      "sd": 0.0042,
+      "extract": 1.0,
+      "convert": 0.6233,
+      "toolcall": 0.82
+    },
+    "memory@final": {
+      "acc": 0.8167,
+      "sd": 0.0,
+      "extract": 1.0,
+      "convert": 0.63,
+      "toolcall": 0.82
+    },
+    "memory+rules@epoch0": {
+      "acc": 0.8144,
+      "sd": 0.0042,
+      "extract": 1.0,
+      "convert": 0.6233,
+      "toolcall": 0.82
+    },
+    "memory+rules@final": {
+      "acc": 0.8233,
+      "sd": 0.0072,
+      "extract": 1.0,
+      "convert": 0.65,
+      "toolcall": 0.82
+    }
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "history": [
+        {
+          "epoch": 0,
+          "rules": {
+            "common": [],
+            "extract": [],
+            "convert": [],
+            "toolcall": []
+          },
+          "eval": {
+            "none": {
+              "acc": 0.7333,
+              "extract": 1.0,
+              "convert": 0.52,
+              "toolcall": 0.68
+            },
+            "memory": {
+              "acc": 0.8133,
+              "extract": 1.0,
+              "convert": 0.62,
+              "toolcall": 0.82
+            },
+            "rules": {
+              "acc": 0.7333,
+              "extract": 1.0,
+              "convert": 0.52,
+              "toolcall": 0.68
+            },
+            "memory+rules": {
+              "acc": 0.8133,
+              "extract": 1.0,
+              "convert": 0.62,
+              "toolcall": 0.82
+            }
+          }
+        },
+        {
+          "epoch": 1,
+          "rules": {
+            "common": [],
+            "extract": [
+              "site 필드는 'site-...' 형식의 값만 허용하며, 라인 정보는 포함해서는 안 된다.",
+              "필드 추출 시 키워드와 형식에 맞춰 정확하게 분류해야 한다.",
+              "필드의 의미와 범위를 명확히 이해한 후 추출 작업을 진행해야 한다."
+            ],
+            "convert": [
+              "값을 변환할 때는 정확한 변환 계수와 공식을 사용하여, 유효숫자 6자리 이상으로 정확한 값을 유지해야 한다.",
+              "변환 과정에서 계산식에 따라 소수점 자리를 정확히 유지하고, 유효숫자 6자리 이상으로 결과를 표현해야 한다.",
+              "단위 변환 결과는 변환 도구의 정확한 출력과 일치하도록, 유효숫자 6자리 이상의 수치로 작성해야 한다."
+            ],
+            "toolcall": [
+              "metric 파라미터는 시스템에서 정의된 지표명(예: current, temperature)을 사용해야 한다.",
+              "unit 파라미터는 해당 지표의 기본 단위여야 한다.",
+              "도구 호출 인자는 과제 해결에 직접적으로 필요한 정보만 포함해야 한다."
+            ]
+          },
+          "train": {
+            "groups": 60,
+            "mixed": 12,
+            "reward_mean": 0.7167,
+            "correct_mean": 0.7125,
+            "candidates": 12,
+            "rules_added": 14,
+            "rules_dropped": 5
+          },
+          "eval": {
+            "none": {
+              "acc": 0.73,
+              "extract": 1.0,
+              "convert": 0.53,
+              "toolcall": 0.66
+            },
+            "rules": {
+              "acc": 0.79,
+              "extract": 1.0,
+              "convert": 0.55,
+              "toolcall": 0.82
+            },
+            "memory": {
+              "acc": 0.82,
+              "extract": 1.0,
+              "convert": 0.64,
+              "toolcall": 0.82
+            },
+            "memory+rules": {
+              "acc": 0.8,
+              "extract": 1.0,
+              "convert": 0.58,
+              "toolcall": 0.82
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "rules": {
+            "common": [],
+            "extract": [
+              "site 필드는 'site-...' 형식의 값만 허용하며, 라인 정보는 포함해서는 안 된다.",
+              "필드 추출 시 키워드와 형식에 맞춰 정확하게 분류해야 한다.",
+              "필드의 의미와 범위를 명확히 이해한 후 추출 작업을 진행해야 한다."
+            ],
+            "convert": [
+              "값을 변환할 때는 정확한 단위 변환 계수를 사용하여 계산해야 한다.",
+              "계산 결과는 유효숫자 6자리 이상으로 표현하고, 소수점 자리를 정확히 유지해야 한다.",
+              "변환 결과는 유효숫자 6자리 이상의 수치로 작성하여, 변환 도구의 정확한 출력과 일치하도록 해야 한다."
+            ],
+            "toolcall": [
+              "metric 파라미터는 시스템에서 정의된 지표명(예: current, temperature)을 사용해야 한다.",
+              "unit 파라미터는 해당 지표의 기본 단위여야 한다.",
+              "도구를 호출할 때, metric 파라미터는 해당 센서의 실제 측정 지표와 일치해야 한다."
+            ]
+          },
+          "train": {
+            "groups": 60,
+            "mixed": 10,
+            "reward_mean": 0.7583,
+            "correct_mean": 0.75,
+            "candidates": 10,
+            "rules_added": 9,
+            "rules_dropped": 8
+          },
+          "eval": {
+            "none": {
+              "acc": 0.72,
+              "extract": 1.0,
+              "convert": 0.51,
+              "toolcall": 0.65
+            },
+            "rules": {
+              "acc": 0.7867,
+              "extract": 1.0,
+              "convert": 0.54,
+              "toolcall": 0.82
+            },
+            "memory": {
+              "acc": 0.8167,
+              "extract": 1.0,
+              "convert": 0.63,
+              "toolcall": 0.82
+            },
+            "memory+rules": {
+              "acc": 0.81,
+              "extract": 1.0,
+              "convert": 0.61,
+              "toolcall": 0.82
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "rules": {
+            "common": [],
+            "extract": [
+              "필드 추출 시 키워드와 형식에 따라 정확하게 분류하고, 오류 없이 반영해야 한다.",
+              "site 필드는 'site-...' 형식의 값만 허용하며, 라인 정보는 포함해서는 안 된다.",
+              "severity 필드는 입력된 등급과 정확히 일치해야 하며, 오류 없이 반영되어야 한다."
+            ],
+            "convert": [
+              "단위 변환 시 정확한 변환 계수를 사용하여 계산해야 한다.",
+              "계산 결과는 유효숫자 6자리 이상으로 표현하고, 소수점 자리를 정확히 유지해야 한다.",
+              "변환 결과는 유효숫자 6자리 이상의 수치로 작성하여, 변환 도구가 기대하는 형식과 일치하도록 해야 한다."
+            ],
+            "toolcall": [
+              "도구의 필수 인수만 포함하고, 잘못된 필드는 생략해야 한다.",
+              "metric 파라미터는 시스템에서 정의된 지표명(예: current, temperature)을 사용해야 한다.",
+              "unit 파라미터는 해당 지표의 기본 단위여야 한다."
+            ]
+          },
+          "train": {
+            "groups": 60,
+            "mixed": 6,
+            "reward_mean": 0.775,
+            "correct_mean": 0.7625,
+            "candidates": 6,
+            "rules_added": 5,
+            "rules_dropped": 4
+          },
+          "eval": {
+            "none": {
+              "acc": 0.7267,
+              "extract": 1.0,
+              "convert": 0.51,
+              "toolcall": 0.67
+            },
+            "rules": {
+              "acc": 0.7833,
+              "extract": 1.0,
+              "convert": 0.53,
+              "toolcall": 0.82
+            },
+            "memory": {
+              "acc": 0.8167,
+              "extract": 1.0,
+              "convert": 0.63,
+              "toolcall": 0.82
+            },
+            "memory+rules": {
+              "acc": 0.8133,
+              "extract": 1.0,
+              "convert": 0.62,
+              "toolcall": 0.82
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "history": [
+        {
+          "epoch": 0,
+          "rules": {
+            "common": [],
+            "extract": [],
+            "convert": [],
+            "toolcall": []
+          },
+          "eval": {
+            "none": {
+              "acc": 0.7333,
+              "extract": 1.0,
+              "convert": 0.52,
+              "toolcall": 0.68
+            },
+            "memory": {
+              "acc": 0.81,
+              "extract": 1.0,
+              "convert": 0.61,
+              "toolcall": 0.82
+            },
+            "rules": {
+              "acc": 0.7333,
+              "extract": 1.0,
+              "convert": 0.52,
+              "toolcall": 0.68
+            },
+            "memory+rules": {
+              "acc": 0.81,
+              "extract": 1.0,
+              "convert": 0.61,
+              "toolcall": 0.82
+            }
+          }
+        },
+        {
+          "epoch": 1,
+          "rules": {
+            "common": [],
+            "extract": [
+              "값은 입력된 데이터에 정확히 맞추고, 허용된 형식과 범위에 따라만 입력해야 한다.",
+              "site 필드는 'site-...' 형식의 문자열만 허용하며, 라인 정보는 포함해서는 안 된다.",
+              "같은 뜻의 조언은 하나로 통합하여, 과제 해결에 가장 중요한 점부터 순서대로 정리해야 한다."
+            ],
+            "convert": [
+              "단위 변환 시 정확한 계산 값을 기반으로 유효숫자 6자리 이상으로 값을 표현해야 한다.",
+              "변환 공식에 따라 정확한 값을 계산하고, 변환 계수를 정확히 적용하여 값이 올바르게 변환되었는지 확인하라.",
+              "값을 다른 단위로 변환할 때는 목표 단위로의 계산 결과를 정확히 반영하여 표현해야 한다."
+            ],
+            "toolcall": [
+              "도구 호출 인자는 과제 해결에 필수적인 정보만 포함해야 한다.",
+              "metric 파라미터는 허용된 값만 사용해야 하며, 지표명과 정확히 일치해야 한다.",
+              "답은 단일 JSON 객체여야 하며, name과 arguments 필드를 포함해야 한다."
+            ]
+          },
+          "train": {
+            "groups": 60,
+            "mixed": 16,
+            "reward_mean": 0.6292,
+            "correct_mean": 0.6625,
+            "candidates": 16,
+            "rules_added": 14,
+            "rules_dropped": 5
+          },
+          "eval": {
+            "none": {
+              "acc": 0.7233,
+              "extract": 1.0,
+              "convert": 0.52,
+              "toolcall": 0.65
+            },
+            "rules": {
+              "acc": 0.7833,
+              "extract": 1.0,
+              "convert": 0.53,
+              "toolcall": 0.82
+            },
+            "memory": {
+              "acc": 0.8133,
+              "extract": 1.0,
+              "convert": 0.62,
+              "toolcall": 0.82
+            },
+            "memory+rules": {
+              "acc": 0.8033,
+              "extract": 1.0,
+              "convert": 0.59,
+              "toolcall": 0.82
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "rules": {
+            "common": [],
+            "extract": [
+              "값은 입력된 데이터에 정확히 맞추고, 허용된 형식과 범위에 따라만 입력해야 한다.",
+              "site 필드는 'site-...' 형식의 문자열만 허용하며, 라인 정보는 포함해서는 안 된다.",
+              "같은 뜻의 조언은 하나로 통합하여, 과제 해결에 가장 중요한 점부터 순서대로 정리해야 한다."
+            ],
+            "convert": [
+              "단위 변환 시 정확한 수학적 계산을 수행하고, 유효숫자 6자리 이상으로 결과를 표현해야 한다.",
+              "변환 공식에 따라 정확한 값을 계산하고, 변환 계수를 정확히 적용하여 값이 올바르게 변환되었는지 확인하라.",
+              "변환 결과는 소수점 위치와 규모를 정확히 유지하여, 변환 도구의 정확한 결과와 일치하도록 해야 한다."
+            ],
+            "toolcall": [
+              "도구 호출 인자는 과제 해결에 필수적인 정보만 포함해야 한다.",
+              "metric 파라미터는 시스템이 정의한 허용된 지표명(예: vibration, temperature 등)만 사용해야 한다.",
+              "답은 단일 JSON 객체여야 하며, name과 arguments 필드를 포함해야 한다."
+            ]
+          },
+          "train": {
+            "groups": 60,
+            "mixed": 9,
+            "reward_mean": 0.6542,
+            "correct_mean": 0.6917,
+            "candidates": 9,
+            "rules_added": 5,
+            "rules_dropped": 5
+          },
+          "eval": {
+            "none": {
+              "acc": 0.73,
+              "extract": 1.0,
+              "convert": 0.52,
+              "toolcall": 0.67
+            },
+            "rules": {
+              "acc": 0.7867,
+              "extract": 1.0,
+              "convert": 0.54,
+              "toolcall": 0.82
+            },
+            "memory": {
+              "acc": 0.8167,
+              "extract": 1.0,
+              "convert": 0.63,
+              "toolcall": 0.82
+            },
+            "memory+rules": {
+              "acc": 0.82,
+              "extract": 1.0,
+              "convert": 0.64,
+              "toolcall": 0.82
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "rules": {
+            "common": [],
+            "extract": [
+              "값은 입력된 데이터에 정확히 맞추고, 허용된 형식과 범위에 따라만 입력해야 한다.",
+              "site 필드는 'site-...' 형식의 문자열만 허용하며, 라인 정보는 포함해서는 안 된다.",
+              "같은 뜻의 조언은 하나로 통합하여, 과제 해결에 가장 중요한 점부터 순서대로 정리해야 한다."
+            ],
+            "convert": [
+              "단위 변환 시 정확한 수학적 계산을 수행하고, 유효숫자 6자리 이상으로 결과를 표현해야 한다.",
+              "변환 공식에 따라 정확한 값을 계산하고, 변환 계수를 정확히 적용하여 값이 올바르게 변환되었는지 확인하라.",
+              "변환 결과는 소수점 위치와 규모를 정확히 유지하여, 변환 도구의 정확한 결과와 일치하도록 해야 한다."
+            ],
+            "toolcall": [
+              "도구 호출 인자는 과제 해결에 필수적인 정보만 포함해야 한다.",
+              "metric 파라미터는 시스템이 정의한 허용된 지표명(예: vibration, temperature 등)만 사용해야 한다.",
+              "답은 단일 JSON 객체여야 하며, name과 arguments 필드를 포함해야 한다."
+            ]
+          },
+          "train": {
+            "groups": 60,
+            "mixed": 10,
+            "reward_mean": 0.6333,
+            "correct_mean": 0.6583,
+            "candidates": 10,
+            "rules_added": 0,
+            "rules_dropped": 0
+          },
+          "eval": {
+            "none": {
+              "acc": 0.73,
+              "extract": 1.0,
+              "convert": 0.52,
+              "toolcall": 0.67
+            },
+            "rules": {
+              "acc": 0.79,
+              "extract": 1.0,
+              "convert": 0.55,
+              "toolcall": 0.82
+            },
+            "memory": {
+              "acc": 0.8167,
+              "extract": 1.0,
+              "convert": 0.63,
+              "toolcall": 0.82
+            },
+            "memory+rules": {
+              "acc": 0.8267,
+              "extract": 1.0,
+              "convert": 0.66,
+              "toolcall": 0.82
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "history": [
+        {
+          "epoch": 0,
+          "rules": {
+            "common": [],
+            "extract": [],
+            "convert": [],
+            "toolcall": []
+          },
+          "eval": {
+            "none": {
+              "acc": 0.7333,
+              "extract": 1.0,
+              "convert": 0.52,
+              "toolcall": 0.68
+            },
+            "memory": {
+              "acc": 0.82,
+              "extract": 1.0,
+              "convert": 0.64,
+              "toolcall": 0.82
+            },
+            "rules": {
+              "acc": 0.7333,
+              "extract": 1.0,
+              "convert": 0.52,
+              "toolcall": 0.68
+            },
+            "memory+rules": {
+              "acc": 0.82,
+              "extract": 1.0,
+              "convert": 0.64,
+              "toolcall": 0.82
+            }
+          }
+        },
+        {
+          "epoch": 1,
+          "rules": {
+            "common": [],
+            "extract": [
+              "site 필드는 'site-b'와 같은 단순한 사이트 이름만 허용되며, '라인'과 같은 추가 정보는 제외해야 한다.",
+              "severity 필드는 입력된 등급과 정확히 일치해야 하며, 오류 없이 반영되어야 한다.",
+              "site 필드는 'site-b'와 같은 형식의 문자열만 허용하며, 라인 정보는 포함해서는 안 된다."
+            ],
+            "convert": [
+              "단위 변환 시 계산 오류를 줄이기 위해 단계별로 계산을 분리해야 한다.",
+              "정확한 변환 계수를 사용하여 계산하고, 유효숫자를 6자리 이상으로 유지해야 한다.",
+              "변환 전후의 단위 관계를 명확히 파악하고, 변환 계수를 정확히 적용해야 한다."
+            ],
+            "toolcall": [
+              "metric 파라미터는 시스템에서 정의된 지표명(예: vibration, temperature)만 사용해야 한다.",
+              "도구 호출 인자는 과제 해결에 필요한 구체적인 정보만 포함해야 한다.",
+              "중요한 조건이나 제한 사항은 먼저 명시해야 한다."
+            ]
+          },
+          "train": {
+            "groups": 60,
+            "mixed": 11,
+            "reward_mean": 0.6667,
+            "correct_mean": 0.675,
+            "candidates": 11,
+            "rules_added": 13,
+            "rules_dropped": 4
+          },
+          "eval": {
+            "none": {
+              "acc": 0.73,
+              "extract": 1.0,
+              "convert": 0.52,
+              "toolcall": 0.67
+            },
+            "rules": {
+              "acc": 0.7767,
+              "extract": 1.0,
+              "convert": 0.51,
+              "toolcall": 0.82
+            },
+            "memory": {
+              "acc": 0.8167,
+              "extract": 1.0,
+              "convert": 0.63,
+              "toolcall": 0.82
+            },
+            "memory+rules": {
+              "acc": 0.8133,
+              "extract": 1.0,
+              "convert": 0.62,
+              "toolcall": 0.82
+            }
+          }
+        },
+        {
+          "epoch": 2,
+          "rules": {
+            "common": [],
+            "extract": [
+              "severity 필드는 'minor', 'major', 'critical' 중 하나만 허용되며, 입력된 등급과 정확히 일치해야 한다.",
+              "JSON 형식을 지키고, 모든 필드는 명시된 키와 정확히 일치해야 한다.",
+              "site 필드는 단순한 사이트 이름만 허용되며, '라인'과 같은 추가 정보는 제외해야 한다."
+            ],
+            "convert": [
+              "단위 변환 시 계산 오류를 줄이기 위해 단계별로 계산을 분리해야 한다.",
+              "정확한 변환 계수를 사용하고, 유효숫자를 6자리 이상으로 유지하여 계산을 수행해야 한다.",
+              "변환 전후의 단위 관계를 명확히 파악하고, 변환 계수를 정확히 적용해야 한다."
+            ],
+            "toolcall": [
+              "도구 호출 인자는 과제 해결에 필요한 구체적인 정보만 포함해야 한다.",
+              "metric 파라미터는 시스템에서 정의된 지표명(예: vibration, temperature)만 사용해야 한다.",
+              "JSON 객체는 반드시 'name'과 'arguments'라는 두 필드를 포함해야 한다."
+            ]
+          },
+          "train": {
+            "groups": 60,
+            "mixed": 8,
+            "reward_mean": 0.725,
+            "correct_mean": 0.7292,
+            "candidates": 8,
+            "rules_added": 6,
+            "rules_dropped": 5
+          },
+          "eval": {
+            "none": {
+              "acc": 0.73,
+              "extract": 1.0,
+              "convert": 0.52,
+              "toolcall": 0.67
+            },
+            "rules": {
+              "acc": 0.7833,
+              "extract": 1.0,
+              "convert": 0.53,
+              "toolcall": 0.82
+            },
+            "memory": {
+              "acc": 0.8133,
+              "extract": 1.0,
+              "convert": 0.62,
+              "toolcall": 0.82
+            },
+            "memory+rules": {
+              "acc": 0.83,
+              "extract": 1.0,
+              "convert": 0.67,
+              "toolcall": 0.82
+            }
+          }
+        },
+        {
+          "epoch": 3,
+          "rules": {
+            "common": [],
+            "extract": [
+              "severity 필드는 'minor', 'major', 'critical' 중 하나만 허용되며, 입력된 등급과 정확히 일치해야 한다.",
+              "site 필드는 'site-...' 형식의 값만 허용하며, 라인 정보나 추가 설명은 포함해서는 안 된다.",
+              "JSON 형식을 지키고, 모든 필드는 명시된 키와 정확히 일치해야 한다."
+            ],
+            "convert": [
+              "단위 변환 시 계산 오류를 줄이기 위해 단계별로 계산을 분리해야 한다.",
+              "정확한 변환 계수를 사용하고, 유효숫자를 6자리 이상으로 유지하여 계산을 수행해야 한다.",
+              "변환 전후의 단위 관계를 명확히 파악하고, 변환 계수를 정확히 적용해야 한다."
+            ],
+            "toolcall": [
+              "도구 호출 인자는 과제 해결에 필요한 구체적인 정보만 포함해야 한다.",
+              "JSON 객체는 반드시 'name'과 'arguments'라는 두 필드를 포함해야 한다.",
+              "metric 파라미터는 시스템에서 정의된 지표명(예: vibration, temperature)만 사용해야 한다."
+            ]
+          },
+          "train": {
+            "groups": 60,
+            "mixed": 4,
+            "reward_mean": 0.75,
+            "correct_mean": 0.7417,
+            "candidates": 4,
+            "rules_added": 1,
+            "rules_dropped": 1
+          },
+          "eval": {
+            "none": {
+              "acc": 0.7233,
+              "extract": 1.0,
+              "convert": 0.52,
+              "toolcall": 0.65
+            },
+            "rules": {
+              "acc": 0.78,
+              "extract": 1.0,
+              "convert": 0.52,
+              "toolcall": 0.82
+            },
+            "memory": {
+              "acc": 0.8167,
+              "extract": 1.0,
+              "convert": 0.63,
+              "toolcall": 0.82
+            },
+            "memory+rules": {
+              "acc": 0.83,
+              "extract": 1.0,
+              "convert": 0.67,
+              "toolcall": 0.82
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "job": "grpo17-r3",
+  "job_wall_s": 258.9
+}

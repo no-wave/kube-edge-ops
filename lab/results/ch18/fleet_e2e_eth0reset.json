@@ -1,0 +1,274 @@
+{
+  "run": "f18-043010",
+  "dur_s": 600,
+  "cut_s": 180,
+  "heal_s": 300,
+  "versions_before": {
+    "running": {
+      "site-a": {
+        "iot_model": "sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154",
+        "vision_model": "sha256:0d3eebefda511bd02acc77a0a0daa469e2ae6871d333162605392a659dcbe86b",
+        "slm_model": "sha256:78745ab65ab3d4893ed4b2cd0d630b70d00a56931ad316df157b27b96ac7bc77"
+      },
+      "site-b": {
+        "iot_model": "sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154",
+        "vision_model": "sha256:0d3eebefda511bd02acc77a0a0daa469e2ae6871d333162605392a659dcbe86b"
+      }
+    },
+    "want": {
+      "site-a": {
+        "vision_model": "sha256:0d3eebefda511bd02acc77a0a0daa469e2ae6871d333162605392a659dcbe86b",
+        "iot_model": "sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154",
+        "slm_model": "sha256:78745ab65ab3d4893ed4b2cd0d630b70d00a56931ad316df157b27b96ac7bc77"
+      },
+      "site-b": {
+        "vision_model": "sha256:0d3eebefda511bd02acc77a0a0daa469e2ae6871d333162605392a659dcbe86b",
+        "iot_model": "sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154"
+      },
+      "experience": "e1"
+    }
+  },
+  "skew_before": {
+    "items": {
+      "site-a/vision_model": {
+        "want": "sha256:0d3eebefda511bd02acc77a0a0daa469e2ae6871d333162605392a659dcbe86b",
+        "running": "sha256:0d3eebefda511bd02acc77a0a0daa469e2ae6871d333162605392a659dcbe86b",
+        "match": true
+      },
+      "site-a/iot_model": {
+        "want": "sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154",
+        "running": "sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154",
+        "match": true
+      },
+      "site-a/slm_model": {
+        "want": "sha256:78745ab65ab3d4893ed4b2cd0d630b70d00a56931ad316df157b27b96ac7bc77",
+        "running": "sha256:78745ab65ab3d4893ed4b2cd0d630b70d00a56931ad316df157b27b96ac7bc77",
+        "match": true
+      },
+      "site-b/vision_model": {
+        "want": "sha256:0d3eebefda511bd02acc77a0a0daa469e2ae6871d333162605392a659dcbe86b",
+        "running": "sha256:0d3eebefda511bd02acc77a0a0daa469e2ae6871d333162605392a659dcbe86b",
+        "match": true
+      },
+      "site-b/iot_model": {
+        "want": "sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154",
+        "running": "sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154",
+        "match": true
+      }
+    },
+    "mismatch": 0,
+    "distinct_per_kind": {
+      "iot_model": 1,
+      "slm_model": 1,
+      "vision_model": 1
+    }
+  },
+  "clock": {
+    "site-a": {
+      "offset_ms": -0.764,
+      "rtt_ms": 0.45
+    },
+    "site-b": {
+      "offset_ms": -0.755,
+      "rtt_ms": 0.475
+    },
+    "server": {
+      "offset_ms": 129.277,
+      "rtt_ms": 6.55
+    }
+  },
+  "t": {
+    "start": 4.8,
+    "cut": 180.0,
+    "heal": 301.3,
+    "end": 1130.7
+  },
+  "node_ready": [
+    {
+      "t": 180.3,
+      "ready": "True"
+    },
+    {
+      "t": 225.0,
+      "ready": "Unknown"
+    },
+    {
+      "t": 301.6,
+      "ready": "Unknown"
+    },
+    {
+      "t": 373.8,
+      "ready": "True"
+    }
+  ],
+  "uplink": {
+    "eth0_Bps": {
+      "site-a": {
+        "idle": 2719.6,
+        "run": 6432.5,
+        "delta": 3713.0
+      },
+      "site-b": {
+        "idle": 2516.8,
+        "run": -116172.2,
+        "delta": -118689.0
+      }
+    },
+    "loop_bytes": {
+      "vision_candidates": {
+        "site-a": 3988474.8,
+        "site-b": 3412878.2
+      },
+      "iot_labels": {
+        "site-a": 88007.3,
+        "site-b": 63121.2
+      },
+      "metrics_remote_write": {
+        "site-b": 1757696.8,
+        "site-a": 1937552.3
+      }
+    }
+  },
+  "offline": {
+    "metrics_samples_in_cut": 0,
+    "metrics_gaps_over_15s": [],
+    "site_b_uploads": 261,
+    "site_b_received": 261,
+    "site_b_lost": 0,
+    "cut_window_uploads": 21,
+    "cut_uploads_arrival_after_heal_s": {
+      "min": 0.4,
+      "p50": 0.61,
+      "max": 0.82
+    },
+    "stale_windows": 11,
+    "site_a_uploads": 305,
+    "site_a_received": 305
+  },
+  "slm": {
+    "n": 30,
+    "seed": 7,
+    "k": 3,
+    "snapshot": {
+      "tag": "m16-s0",
+      "collection": "fewshot-critique-s0",
+      "items": 543
+    },
+    "experience": {
+      "version": "e1",
+      "parent": "e0",
+      "gate": {
+        "acc": {
+          "none": 0.7667,
+          "current": 0.7667,
+          "candidate": 0.7933
+        },
+        "eps": 0.01,
+        "min_gain": 0.01,
+        "val": 150,
+        "passed": true
+      }
+    },
+    "conds": [
+      "memory+rules"
+    ],
+    "snapshot_items": 543,
+    "load_s": 0.04,
+    "summary": {
+      "memory+rules": {
+        "n": 30,
+        "acc": 0.8,
+        "l0_pass": 0.8,
+        "latency_s_median": 33.367,
+        "latency_s_p90": 51.552,
+        "prompt_tokens_median": 552,
+        "prompt_tok_s_median": 16.1,
+        "gen_tok_s_median": 10.2,
+        "retrieve_ms_median": 6.23,
+        "l0_us_median": 128.9,
+        "uplink_bytes_total": 15002,
+        "by_kind": {
+          "extract": 1.0,
+          "convert": 0.6,
+          "toolcall": 0.8
+        }
+      }
+    },
+    "fetch": [
+      {
+        "repo": "memory/fewshot",
+        "cache_hit": true,
+        "ms": 1,
+        "bytes": 179832
+      },
+      {
+        "repo": "memory/experience",
+        "cache_hit": true,
+        "ms": 0,
+        "bytes": 1635
+      }
+    ],
+    "wall_s": 1095.8,
+    "client_started_at": "2026-11-26T19:31:21Z"
+  },
+  "versions_after": {
+    "running": {
+      "site-a": {
+        "iot_model": "sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154",
+        "vision_model": "sha256:0d3eebefda511bd02acc77a0a0daa469e2ae6871d333162605392a659dcbe86b",
+        "slm_model": "sha256:78745ab65ab3d4893ed4b2cd0d630b70d00a56931ad316df157b27b96ac7bc77"
+      },
+      "site-b": {
+        "iot_model": "sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154",
+        "vision_model": "sha256:0d3eebefda511bd02acc77a0a0daa469e2ae6871d333162605392a659dcbe86b"
+      }
+    },
+    "want": {
+      "site-a": {
+        "vision_model": "sha256:0d3eebefda511bd02acc77a0a0daa469e2ae6871d333162605392a659dcbe86b",
+        "iot_model": "sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154",
+        "slm_model": "sha256:78745ab65ab3d4893ed4b2cd0d630b70d00a56931ad316df157b27b96ac7bc77"
+      },
+      "site-b": {
+        "vision_model": "sha256:0d3eebefda511bd02acc77a0a0daa469e2ae6871d333162605392a659dcbe86b",
+        "iot_model": "sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154"
+      },
+      "experience": "e1"
+    }
+  },
+  "skew_after": {
+    "items": {
+      "site-a/vision_model": {
+        "want": "sha256:0d3eebefda511bd02acc77a0a0daa469e2ae6871d333162605392a659dcbe86b",
+        "running": "sha256:0d3eebefda511bd02acc77a0a0daa469e2ae6871d333162605392a659dcbe86b",
+        "match": true
+      },
+      "site-a/iot_model": {
+        "want": "sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154",
+        "running": "sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154",
+        "match": true
+      },
+      "site-a/slm_model": {
+        "want": "sha256:78745ab65ab3d4893ed4b2cd0d630b70d00a56931ad316df157b27b96ac7bc77",
+        "running": "sha256:78745ab65ab3d4893ed4b2cd0d630b70d00a56931ad316df157b27b96ac7bc77",
+        "match": true
+      },
+      "site-b/vision_model": {
+        "want": "sha256:0d3eebefda511bd02acc77a0a0daa469e2ae6871d333162605392a659dcbe86b",
+        "running": "sha256:0d3eebefda511bd02acc77a0a0daa469e2ae6871d333162605392a659dcbe86b",
+        "match": true
+      },
+      "site-b/iot_model": {
+        "want": "sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154",
+        "running": "sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154",
+        "match": true
+      }
+    },
+    "mismatch": 0,
+    "distinct_per_kind": {
+      "iot_model": 1,
+      "slm_model": 1,
+      "vision_model": 1
+    }
+  }
+}

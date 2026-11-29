@@ -1,0 +1,43 @@
+# 8장 엣지 드리프트 감지(select) — 노드마다 엣지 로컬 MQTT 를 구독해 드리프트를 엣지에서 판정한다
+#   원시 센서 값은 올리지 않고 판정 지표(127.0.0.1:9102)만 엣지 Prometheus Agent 가 remote write 로 올린다
+#   ADWIN 은 6장 모델 에이전트가 고른 모델(/var/lib/cl-al-ops/models/current)을 읽기 전용으로 쓴다
+#   구독 토픽: sensors/#(브리지로 중앙에도 가는 토픽), local/sensors/#(브리지가 넘기지 않는 엣지 전용 토픽)
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: edge-select
+  namespace: edge
+  labels: { app: edge-select }
+spec:
+  selector:
+    matchLabels: { app: edge-select }
+  template:
+    metadata:
+      labels: { app: edge-select }
+    spec:
+      hostNetwork: true
+      dnsPolicy: Default
+      nodeSelector:
+        cl-al-ops/role: edge
+      tolerations:
+        - { key: node-role.kubernetes.io/edge, operator: Exists, effect: NoSchedule }
+      securityContext: { runAsUser: 65534, runAsGroup: 65534 }
+      containers:
+        - name: select
+          image: registry.cl-al-ops.local/apps/select:0.2.0@sha256:b0dd44a54717f55fd59daeb7ac4ecea975a7ceca3e7497ee10ece54bf800fbef
+          env:
+            - name: NODE_NAME
+              valueFrom: { fieldRef: { fieldPath: spec.nodeName } }
+            - { name: TOPICS, value: "sensors/#,local/sensors/#" }
+            - { name: REF_ROWS, value: "2400" }
+            - { name: WINDOW, value: "1200" }
+            - { name: STEP, value: "200" }
+            - { name: ADWIN_DELTA, value: "0.002" }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 512Mi }
+          volumeMounts:
+            - { name: models, mountPath: /var/lib/cl-al-ops/models, readOnly: true }
+      volumes:
+        - name: models
+          hostPath: { path: /var/lib/cl-al-ops/models, type: Directory }

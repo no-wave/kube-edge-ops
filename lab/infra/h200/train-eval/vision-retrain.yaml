@@ -1,0 +1,89 @@
+# 13장 재학습 워크플로 — TrainJob(리플레이 재학습) → 망각 게이트 → 통과하면 fleet 저장소에 PR
+#   코드: ConfigMap ch13-code(retrain_flow.py·train_cl.py·train_student.py·corrupt.py·materialize.py)
+#   Gitea 계정은 Secret train-eval/gitea-bot(control/gitea-admin 사본, 13장 설치 때 만든다)
+#   argo submit --from workflowtemplate/vision-retrain -p tag=… -p init=v0 -p new=eurosat/labeled/….npz -p buffer="…"
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: workflow-trainjob
+  namespace: train-eval
+rules:
+  - apiGroups: [trainer.kubeflow.org]
+    resources: [trainjobs]
+    verbs: [create, get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: workflow-trainjob
+  namespace: train-eval
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: workflow-trainjob }
+subjects:
+  - { kind: ServiceAccount, name: workflow, namespace: train-eval }
+---
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: vision-retrain
+  namespace: train-eval
+spec:
+  serviceAccountName: workflow
+  entrypoint: retrain
+  ttlStrategy: { secondsAfterCompletion: 86400 }
+  arguments:
+    parameters:
+      - name: tag
+      - { name: init, value: v0 }
+      - name: new
+      - { name: buffer, value: "" }
+      - { name: method, value: replay }
+      - { name: eps, value: "0.01" }
+      - { name: min_gain, value: "0.02" }
+  # 비전 재학습은 한 번에 하나만 돈다
+  synchronization:
+    mutexes:
+      - name: vision-retrain
+  templates:
+    - name: retrain
+      steps:
+        - - name: train
+            template: flow
+            arguments:
+              parameters:
+                - { name: cmd, value: "train {{workflow.parameters.tag}} {{workflow.parameters.init}} {{workflow.parameters.new}} '{{workflow.parameters.buffer}}' {{workflow.parameters.method}}" }
+        - - name: gate
+            template: gate
+        - - name: pr
+            template: flow
+            when: "{{steps.gate.outputs.parameters.passed}} == true"
+            arguments:
+              parameters:
+                - { name: cmd, value: "pr {{workflow.parameters.tag}}" }
+    - name: flow
+      inputs:
+        parameters: [{ name: cmd }]
+      nodeSelector: { cl-al-ops/role: central }
+      container: &flow
+        image: python:3.13-slim
+        command: [sh, -c]
+        args: ["pip -q install boto3==1.44.2 && python -u /code/retrain_flow.py {{inputs.parameters.cmd}}"]
+        env:
+          - { name: EPS, value: "{{workflow.parameters.eps}}" }
+          - { name: MIN_GAIN, value: "{{workflow.parameters.min_gain}}" }
+          - { name: GITEA_USER, valueFrom: { secretKeyRef: { name: gitea-bot, key: username } } }
+          - { name: GITEA_PASSWORD, valueFrom: { secretKeyRef: { name: gitea-bot, key: password } } }
+        envFrom: [{ secretRef: { name: s3-credentials } }]
+        volumeMounts: [{ name: code, mountPath: /code }]
+      volumes: &vols
+        - name: code
+          configMap: { name: ch13-code }
+    - name: gate
+      nodeSelector: { cl-al-ops/role: central }
+      container:
+        <<: *flow
+        args: ["pip -q install boto3==1.44.2 && python -u /code/retrain_flow.py gate {{workflow.parameters.tag}}"]
+      volumes: *vols
+      outputs:
+        parameters:
+          - name: passed
+            valueFrom: { path: /tmp/gate.json }

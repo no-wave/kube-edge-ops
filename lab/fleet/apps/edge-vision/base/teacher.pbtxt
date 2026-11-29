@@ -1,0 +1,10 @@
+name: "student"
+platform: "onnxruntime_onnx"
+max_batch_size: 64
+input [ { name: "image", data_type: TYPE_FP32, dims: [ 64, 64, 3 ] } ]
+output [ { name: "logits", data_type: TYPE_FP32, dims: [ 10 ] } ]
+instance_group [ { kind: KIND_CPU, count: 1 } ]
+dynamic_batching { max_queue_delay_microseconds: 2000 }
+# 14장 대조용: 중앙 Teacher 를 엣지 CPU 에 그대로 올려 보면 어떤가(shadow 로만 쓴다). 저장소 이름은 student 자리를 쓴다
+parameters { key: "intra_op_thread_count" value: { string_value: "2" } }
+parameters { key: "inter_op_thread_count" value: { string_value: "1" } }

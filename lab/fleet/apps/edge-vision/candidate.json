@@ -1,0 +1,20 @@
+{
+  "tag": "c13-004700-p2",
+  "model_onnx": "eurosat/models/cl-c13-004700-p2/model.onnx",
+  "model_pt": "eurosat/models/cl-c13-004700-p2/model.pt",
+  "method": "replay",
+  "new_kind": "blur",
+  "after": {
+    "clean": 0.8904,
+    "noise": 0.7664,
+    "blur": 0.8327,
+    "brightness": 0.62
+  },
+  "delta": {
+    "clean": -0.0077,
+    "noise": -0.001,
+    "blur": 0.1865,
+    "brightness": 0.0273
+  },
+  "created_t_ns": 1795709457837097381
+}

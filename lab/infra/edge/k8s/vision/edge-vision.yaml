@@ -1,0 +1,85 @@
+# 11장 엣지 비전 DaemonSet — 노드마다 세 컨테이너가 hostPath /var/lib/cl-al-ops/vision 을 함께 쓴다
+#   agent     MODEL_REF 를 엣지 미러에서 받아 cosign 서명을 확인하고 Triton 저장소(repo/student/1)를 링크한다
+#   triton    경량 Triton CPU(서버 + ONNX Runtime 백엔드). 저장소를 5초마다 다시 본다(poll). 127.0.0.1 에만 연다
+#   al-select 카메라 영상(local/camera/#)을 추론해 창마다 쿼터만큼 골라 candidates/<cam> 로 낸다
+# 모델 버전은 여기서 고정한다. GitOps 로 사이트별 버전을 내는 것은 14장에서 한다
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: edge-vision
+  namespace: edge
+  labels: { app: edge-vision }
+spec:
+  selector:
+    matchLabels: { app: edge-vision }
+  template:
+    metadata:
+      labels: { app: edge-vision }
+    spec:
+      hostNetwork: true
+      dnsPolicy: Default
+      nodeSelector:
+        cl-al-ops/role: edge
+      tolerations:
+        - { key: node-role.kubernetes.io/edge, operator: Exists, effect: NoSchedule }
+      containers:
+        - name: agent
+          image: registry.cl-al-ops.local/apps/model-agent:0.3.0@sha256:da160b83c9ff838a2a9b4b8805d2c5f1f04e8291d1662193b0ec216519997460
+          env:
+            - name: NODE_NAME
+              valueFrom: { fieldRef: { fieldPath: spec.nodeName } }
+            - { name: MODEL_REF, value: "models/eurosat-student:v0@sha256:b0df586e1a1c939549977953f96ff1c9b256cb564375e64c84c8c8b5d7693ad4" }
+            - { name: MODEL_DIR, value: /var/lib/cl-al-ops/vision }
+            - { name: TRITON_REPO, value: /var/lib/cl-al-ops/vision/repo }
+            - { name: TRITON_CONFIG, value: /etc/cl-al-ops/config.pbtxt }
+          readinessProbe:
+            exec: { command: [test, -f, /tmp/ready] }
+            periodSeconds: 2
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { memory: 512Mi }
+          volumeMounts:
+            - { name: vision, mountPath: /var/lib/cl-al-ops/vision }
+            - { name: files, mountPath: /etc/cl-al-ops, readOnly: true }
+        - name: triton
+          image: registry.cl-al-ops.local/apps/triton-cpu:26.10@sha256:fa0a3ea180a384e4d42cd04fe16f18b5ec8d3174188a33626476d23b44782b93
+          command: [sh, -c]
+          args:
+            - |
+              until [ -e /var/lib/cl-al-ops/vision/repo/student/1/model.onnx ]; do sleep 1; done
+              exec tritonserver --model-repository=/var/lib/cl-al-ops/vision/repo \
+                --model-control-mode=poll --repository-poll-secs=5 \
+                --http-address=127.0.0.1 --http-port=8000 --allow-grpc=false \
+                --metrics-address=127.0.0.1 --metrics-port=8002 --allow-gpu-metrics=false \
+                --strict-readiness=true --log-warning=true
+          readinessProbe:
+            exec: { command: [bash, -c, "exec 3<>/dev/tcp/127.0.0.1/8000"] }
+            periodSeconds: 2
+          resources:
+            requests: { cpu: 500m, memory: 256Mi }
+            limits: { cpu: "2", memory: 1Gi }
+          volumeMounts:
+            - { name: vision, mountPath: /var/lib/cl-al-ops/vision, readOnly: true }
+        - name: al-select
+          image: registry.cl-al-ops.local/apps/al-select:0.1.1@sha256:072d2c00c7166aacf3e12e28a0caa793cbe9bb592acb5f5f210852315b5acfb2
+          env:
+            - name: NODE_NAME
+              valueFrom: { fieldRef: { fieldPath: spec.nodeName } }
+            - { name: CONTROL_TOPIC, value: control/backpressure }
+            - { name: TRITON_URL, value: "127.0.0.1:8000" }
+            - { name: BATCH, value: "16" }
+            - { name: BATCH_WAIT_MS, value: "100" }
+            - { name: STALE_S, value: "15" }
+            - { name: OFFLINE_FACTOR, value: "0.2" }
+          resources:
+            requests: { cpu: 200m, memory: 128Mi }
+            limits: { memory: 512Mi }
+          volumeMounts:
+            - { name: quota, mountPath: /etc/al-quota, readOnly: true }
+      volumes:
+        - name: vision
+          hostPath: { path: /var/lib/cl-al-ops/vision, type: DirectoryOrCreate }
+        - name: files
+          configMap: { name: edge-vision-files }
+        - name: quota
+          configMap: { name: al-quota }

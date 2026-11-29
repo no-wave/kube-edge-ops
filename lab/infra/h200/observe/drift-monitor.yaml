@@ -1,0 +1,44 @@
+# 중앙 드리프트 감시(Evidently) — Kafka sensor-raw 를 읽어 cl_al_ops_drift_* 지표를 낸다. 중앙 Prometheus 가 긁는다
+#   검정은 wasserstein(Evidently 기본)과 psi 두 가지를 같은 창에 돌린다. 알림은 psi 로 건다(prometheus.yaml)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: drift-monitor
+  namespace: observe
+  labels: { app: drift-monitor }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: drift-monitor }
+  template:
+    metadata:
+      labels: { app: drift-monitor }
+    spec:
+      nodeSelector:
+        cl-al-ops/role: central
+      enableServiceLinks: false
+      containers:
+        - name: monitor
+          image: cl-al-ops/drift-monitor:0.1.0
+          imagePullPolicy: Never
+          env:
+            - { name: KAFKA_BOOTSTRAP, value: "bus-kafka-bootstrap.data.svc:9092" }
+            - { name: KAFKA_TOPIC, value: sensor-raw }
+            - { name: REF_ROWS, value: "2400" }
+            - { name: WINDOW, value: "1200" }
+            - { name: STEP, value: "200" }
+            - { name: METHODS, value: "wasserstein,psi" }
+          ports:
+            - { name: metrics, containerPort: 9100 }
+          resources:
+            requests: { cpu: 500m, memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: drift-monitor
+  namespace: observe
+spec:
+  selector: { app: drift-monitor }
+  ports:
+    - { name: metrics, port: 9100, targetPort: 9100 }

@@ -1,0 +1,267 @@
+{
+  "measured_at": "2026-11-26T09:22:16+00:00",
+  "path": "엣지 sim → NanoMQ 브리지 → 중앙 MQTT → ingest → Kafka → drift-monitor(Evidently) → Prometheus(for 10s) → Alertmanager(group_wait 5s) → Argo Events → Workflow",
+  "rule": "max by (site, run) (cl_al_ops_drift_share{method=\"psi\"}) >= 0.5",
+  "rate": 20,
+  "count": 5400,
+  "ref_rows": 2400,
+  "window": 1200,
+  "step": 200,
+  "clock_offsets_vs_mac": {
+    "server": {
+      "offset_ms": 49.551,
+      "rtt_ms": 6.803
+    },
+    "site-a": {
+      "offset_ms": -0.938,
+      "rtt_ms": 0.599
+    },
+    "site-b": {
+      "offset_ms": -0.827,
+      "rtt_ms": 1.058
+    }
+  },
+  "note": "_s 는 엣지 sim 의 드리프트 주입 시각(DRIFT 줄의 ts_ns) 기준 초. created_s·finished_s 는 쿠버네티스 시각(초 단위)이라 ±1초, firing_seen_s 는 Mac 에서 1초 주기로 본 값이다",
+  "runs": [
+    {
+      "run": "t181219-0-site-a",
+      "site": "site-a",
+      "drift": {
+        "DRIFT_KIND": "mean",
+        "DRIFT_MAG": 0.5
+      },
+      "drift_at_seq": 3600,
+      "evals": 10,
+      "eval_s_psi_max": 0.447,
+      "methods": {
+        "wasserstein": {
+          "false_positive_windows": 0,
+          "windows_before_drift": 1,
+          "windows_after_drift": 9,
+          "detected_windows_after_drift": 9,
+          "first_detect_rows_after": 199,
+          "first_detect_s": 10.69,
+          "max_share_after": 0.5,
+          "scores_at_end": {
+            "c0": 0.7004,
+            "c1": 0.707,
+            "c2": 0.6974,
+            "c3": 0.7098,
+            "c4": 0.014,
+            "c5": 0.0149,
+            "c6": 0.012,
+            "c7": 0.0154
+          }
+        },
+        "psi": {
+          "false_positive_windows": 0,
+          "windows_before_drift": 1,
+          "windows_after_drift": 9,
+          "detected_windows_after_drift": 9,
+          "first_detect_rows_after": 199,
+          "first_detect_s": 10.69,
+          "max_share_after": 0.5,
+          "scores_at_end": {
+            "c0": 2.7757,
+            "c1": 2.9288,
+            "c2": 2.8527,
+            "c3": 3.3763,
+            "c4": 0.0037,
+            "c5": 0.0035,
+            "c6": 0.0129,
+            "c7": 0.0106
+          }
+        }
+      },
+      "alert": {
+        "active_s": 16.41,
+        "firing_seen_s": 27.0
+      },
+      "workflows": 1,
+      "workflow": {
+        "name": "drift-retrain-r8txn",
+        "phase": "Succeeded",
+        "created_s": 30.9,
+        "step_s": 32.47,
+        "finished_s": 40.9
+      }
+    },
+    {
+      "run": "t181219-0-site-b",
+      "site": "site-b",
+      "drift": {
+        "DRIFT_KIND": "var",
+        "DRIFT_MAG": 3
+      },
+      "drift_at_seq": 3600,
+      "evals": 10,
+      "eval_s_psi_max": 0.289,
+      "methods": {
+        "wasserstein": {
+          "false_positive_windows": 0,
+          "windows_before_drift": 1,
+          "windows_after_drift": 9,
+          "detected_windows_after_drift": 0,
+          "first_detect_rows_after": null,
+          "first_detect_s": null,
+          "max_share_after": 0.125,
+          "scores_at_end": {
+            "c0": 0.0933,
+            "c1": 0.0892,
+            "c2": 0.0811,
+            "c3": 0.0826,
+            "c4": 0.014,
+            "c5": 0.0149,
+            "c6": 0.012,
+            "c7": 0.0154
+          }
+        },
+        "psi": {
+          "false_positive_windows": 0,
+          "windows_before_drift": 1,
+          "windows_after_drift": 9,
+          "detected_windows_after_drift": 7,
+          "first_detect_rows_after": 599,
+          "first_detect_s": 30.69,
+          "max_share_after": 0.5,
+          "scores_at_end": {
+            "c0": 0.3589,
+            "c1": 0.4064,
+            "c2": 0.2373,
+            "c3": 0.2889,
+            "c4": 0.0037,
+            "c5": 0.0035,
+            "c6": 0.0129,
+            "c7": 0.0106
+          }
+        }
+      },
+      "alert": {
+        "active_s": 38.49,
+        "firing_seen_s": 48.72
+      },
+      "workflows": 1,
+      "workflow": {
+        "name": "drift-retrain-6sp92",
+        "phase": "Succeeded",
+        "created_s": 52.98,
+        "step_s": 54.62,
+        "finished_s": 62.98
+      }
+    },
+    {
+      "run": "t181219-1-site-a",
+      "site": "site-a",
+      "drift": {
+        "DRIFT_KIND": "stuck",
+        "DRIFT_MAG": 0
+      },
+      "drift_at_seq": 3600,
+      "evals": 10,
+      "eval_s_psi_max": 0.421,
+      "methods": {
+        "wasserstein": {
+          "false_positive_windows": 0,
+          "windows_before_drift": 1,
+          "windows_after_drift": 9,
+          "detected_windows_after_drift": 7,
+          "first_detect_rows_after": 599,
+          "first_detect_s": 30.53,
+          "max_share_after": 0.5,
+          "scores_at_end": {
+            "c0": 0.9135,
+            "c1": 1.2039,
+            "c2": 1.5277,
+            "c3": 1.1362,
+            "c4": 0.014,
+            "c5": 0.0149,
+            "c6": 0.012,
+            "c7": 0.0154
+          }
+        },
+        "psi": {
+          "false_positive_windows": 0,
+          "windows_before_drift": 1,
+          "windows_after_drift": 9,
+          "detected_windows_after_drift": 9,
+          "first_detect_rows_after": 199,
+          "first_detect_s": 10.53,
+          "max_share_after": 0.5,
+          "scores_at_end": {
+            "c0": 8.8211,
+            "c1": 8.005,
+            "c2": 8.0569,
+            "c3": 7.9355,
+            "c4": 0.0037,
+            "c5": 0.0035,
+            "c6": 0.0129,
+            "c7": 0.0106
+          }
+        }
+      },
+      "alert": {
+        "active_s": 16.55,
+        "firing_seen_s": 27.26
+      },
+      "workflows": 1,
+      "workflow": {
+        "name": "drift-retrain-6kz5p",
+        "phase": "Succeeded",
+        "created_s": 31.04,
+        "step_s": 33.3,
+        "finished_s": 41.04
+      }
+    },
+    {
+      "run": "t181219-1-site-b",
+      "site": "site-b",
+      "drift": null,
+      "drift_at_seq": null,
+      "evals": 10,
+      "eval_s_psi_max": 0.463,
+      "methods": {
+        "wasserstein": {
+          "false_positive_windows": 0,
+          "windows_before_drift": 1,
+          "windows_after_drift": 9,
+          "detected_windows_after_drift": 0,
+          "first_detect_rows_after": null,
+          "first_detect_s": null,
+          "max_share_after": 0.0,
+          "scores_at_end": {
+            "c0": 0.0109,
+            "c1": 0.0143,
+            "c2": 0.0143,
+            "c3": 0.0138,
+            "c4": 0.014,
+            "c5": 0.0149,
+            "c6": 0.012,
+            "c7": 0.0154
+          }
+        },
+        "psi": {
+          "false_positive_windows": 0,
+          "windows_before_drift": 1,
+          "windows_after_drift": 9,
+          "detected_windows_after_drift": 0,
+          "first_detect_rows_after": null,
+          "first_detect_s": null,
+          "max_share_after": 0.0,
+          "scores_at_end": {
+            "c0": 0.0039,
+            "c1": 0.013,
+            "c2": 0.015,
+            "c3": 0.0031,
+            "c4": 0.0037,
+            "c5": 0.0035,
+            "c6": 0.0129,
+            "c7": 0.0106
+          }
+        }
+      },
+      "alert": null,
+      "workflows": 0,
+      "workflow": null
+    }
+  ]
+}

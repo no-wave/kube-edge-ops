@@ -1,0 +1,71 @@
+# 중앙 MLflow 3.18.0 — 실험 추적과 모델 레지스트리
+#   메타데이터는 SQLite(PVC), 아티팩트는 SeaweedFS S3 버킷 mlflow 에 둔다
+#   --serve-artifacts 라서 클라이언트는 S3 키 없이 MLflow 서버를 거쳐 아티팩트를 올린다
+#   MLflow 레지스트리의 모델 버전을 OCI 아티팩트로 내보내 Zot 에 올리는 것이 6장의 출고 경로다(lab/code/ch06)
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mlflow-db
+  namespace: registry
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mlflow
+  namespace: registry
+  labels: { app: mlflow }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: mlflow }
+  template:
+    metadata:
+      labels: { app: mlflow }
+    spec:
+      nodeSelector:
+        cl-al-ops/role: central
+      enableServiceLinks: false
+      containers:
+        - name: mlflow
+          image: cl-al-ops/mlflow:3.18.0
+          imagePullPolicy: Never
+          args:
+            - mlflow
+            - server
+            - --host=0.0.0.0
+            - --port=5000
+            - --backend-store-uri=sqlite:////mlflow/mlflow.db
+            - --artifacts-destination=s3://mlflow/
+            - --serve-artifacts
+            - --allowed-hosts=*
+          env:
+            - { name: MLFLOW_S3_ENDPOINT_URL, value: "http://s3.data.svc:8333" }
+          envFrom:
+            - secretRef: { name: s3-credentials }
+          ports:
+            - { name: http, containerPort: 5000 }
+          readinessProbe:
+            httpGet: { path: /health, port: 5000 }
+            periodSeconds: 5
+          volumeMounts:
+            - { name: db, mountPath: /mlflow }
+      volumes:
+        - name: db
+          persistentVolumeClaim: { claimName: mlflow-db }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mlflow
+  namespace: registry
+spec:
+  selector: { app: mlflow }
+  ports:
+    - { name: http, port: 5000, targetPort: 5000 }

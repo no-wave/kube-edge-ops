@@ -1,0 +1,13 @@
+{
+  "measured_at": "2026-11-26T04:33:08+00:00",
+  "site": "site-a",
+  "poll_interval_s": 2,
+  "offline_duration_s": 90.0,
+  "cloud_seconds_to_not_ready": 47.6,
+  "cloud_seconds_to_ready_after_heal": 65.8,
+  "edge_running_tasks_before": 4,
+  "edge_running_tasks_while_offline": 4,
+  "edge_tick_lines_before": 10,
+  "edge_tick_lines_after_offline": 28,
+  "edge_tick_lines_added_while_offline": 18
+}

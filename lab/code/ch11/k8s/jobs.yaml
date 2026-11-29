@@ -1,0 +1,53 @@
+# 11장 비전 데이터 분할·학생 v0 학습 Job — 코드는 ConfigMap ch11-code(corrupt.py·prepare_eurosat.py·train_student.py)로 넣는다
+#   kubectl -n train-eval create configmap ch11-code --from-file=corrupt.py --from-file=prepare_eurosat.py --from-file=train_student.py
+#   kubectl apply -f k8s/jobs.yaml  (prepare 가 끝난 뒤 train 이 S3 의 분할본을 읽는다)
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: eurosat-prepare
+  namespace: train-eval
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      restartPolicy: Never
+      nodeSelector: { cl-al-ops/role: central }
+      containers:
+        - name: prepare
+          image: python:3.13-slim
+          command: [sh, -c, "pip -q install numpy==2.5.5 pillow==13.0.0 boto3==1.44.2 && python -u /code/prepare_eurosat.py"]
+          envFrom: [{ secretRef: { name: s3-credentials } }]
+          resources: { requests: { cpu: "1", memory: 2Gi }, limits: { memory: 6Gi } }
+          volumeMounts: [{ name: code, mountPath: /code }]
+      volumes: [{ name: code, configMap: { name: ch11-code } }]
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: student-v0
+  namespace: train-eval
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      restartPolicy: Never
+      runtimeClassName: nvidia
+      tolerations: [{ key: nvidia.com/gpu, operator: Exists, effect: NoSchedule }]
+      initContainers:
+        # prepare 가 manifest.json 을 쓸 때까지 기다린다
+        - name: wait-data
+          image: python:3.13-slim
+          command: [sh, -c, "pip -q install boto3==1.44.2 && python -c \"import boto3,time;s=boto3.client('s3',endpoint_url='http://s3.data.svc:8333')\nwhile True:\n  try: s.head_object(Bucket='datasets',Key='eurosat/v1/manifest.json'); break\n  except Exception: time.sleep(5)\""]
+          envFrom: [{ secretRef: { name: s3-credentials } }]
+      containers:
+        - name: train
+          image: pytorch/pytorch:2.15.0-cuda13.4-cudnn9-runtime
+          imagePullPolicy: IfNotPresent
+          # 이미지의 시스템 파이썬은 PEP 668 로 막혀 있어 /tmp/py 에 따로 깐다
+          command: [sh, -c, "pip -q install --target /tmp/py boto3==1.44.2 onnx==1.23.2 && PYTHONPATH=/tmp/py python -u /code/train_student.py --tag v0"]
+          envFrom: [{ secretRef: { name: s3-credentials } }]
+          resources: { limits: { nvidia.com/gpu: 1, memory: 16Gi }, requests: { cpu: "2", memory: 4Gi } }
+          volumeMounts: [{ name: code, mountPath: /code }]
+      volumes: [{ name: code, configMap: { name: ch11-code } }]

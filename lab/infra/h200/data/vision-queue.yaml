@@ -1,0 +1,113 @@
+# 11장 비전 후보 큐 — 중앙 MQTT(edge/+/candidates/#) → Kafka vision-candidates → 라벨링 소비 그룹(labeling)
+#   ingest-vision  5장 ingest 와 같은 이미지(PUBACK 은 Kafka 확인 뒤). 토픽·client id 만 다르다
+#   backpressure   labeling 그룹의 lag 로 엣지 업로드 계수를 정해 edge/<site>/control/backpressure 로 내린다
+#   label-sink     12장 전 자리표시 소비자(RATE 건/초). 12장에서 Teacher 자동 라벨(hitl/autolabel)로 바꿨다(replicas 0)
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: vision-candidates
+  namespace: data
+  labels:
+    strimzi.io/cluster: bus
+spec:
+  partitions: 2
+  replicas: 1
+  config:
+    retention.ms: 2592000000
+    message.timestamp.type: LogAppendTime
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingest-vision
+  namespace: data
+  labels: { app: ingest-vision }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: ingest-vision }
+  template:
+    metadata:
+      labels: { app: ingest-vision }
+    spec:
+      enableServiceLinks: false
+      nodeSelector:
+        cl-al-ops/role: central
+      containers:
+        - name: ingest
+          image: cl-al-ops/ingest:0.1.0
+          imagePullPolicy: Never
+          env:
+            - { name: MQTT_HOST, value: mqtt.data.svc }
+            - { name: MQTT_TOPIC, value: "edge/+/candidates/#" }
+            - { name: MQTT_CLIENT_ID, value: ingest-vision-0 }
+            - { name: KAFKA_BOOTSTRAP, value: "bus-kafka-bootstrap.data.svc:9092" }
+            - { name: KAFKA_TOPIC, value: vision-candidates }
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backpressure
+  namespace: data
+  labels: { app: backpressure }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: backpressure }
+  template:
+    metadata:
+      labels: { app: backpressure }
+    spec:
+      enableServiceLinks: false
+      nodeSelector:
+        cl-al-ops/role: central
+      containers:
+        - name: backpressure
+          image: cl-al-ops/label-queue:0.1.0
+          imagePullPolicy: Never
+          command: [python, -u, backpressure.py]
+          env:
+            - { name: KAFKA_TOPIC, value: vision-candidates }
+            - { name: GROUP, value: labeling }
+            - { name: LOW, value: "50" }
+            - { name: HIGH, value: "200" }
+            - { name: PERIOD, value: "2" }
+          resources:
+            requests: { cpu: 20m, memory: 64Mi }
+            limits: { memory: 256Mi }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: label-sink
+  namespace: data
+  labels: { app: label-sink }
+spec:
+  replicas: 0   # 12장부터 hitl/autolabel 이 labeling 그룹을 쓴다. 11장 실측을 다시 돌릴 때만 1 로 둔다
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: label-sink }
+  template:
+    metadata:
+      labels: { app: label-sink }
+    spec:
+      enableServiceLinks: false
+      nodeSelector:
+        cl-al-ops/role: central
+      containers:
+        - name: sink
+          image: cl-al-ops/label-queue:0.1.0
+          imagePullPolicy: Never
+          command: [python, -u, label_sink.py]
+          env:
+            - { name: KAFKA_TOPIC, value: vision-candidates }
+            - { name: GROUP, value: labeling }
+            - { name: RATE, value: "2" }
+          resources:
+            requests: { cpu: 20m, memory: 64Mi }
+            limits: { memory: 256Mi }

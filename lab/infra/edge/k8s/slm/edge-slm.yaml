@@ -1,0 +1,68 @@
+# 16장 엣지 SLM — site-a 에 llama.cpp(CPU)로 Qwen3.5-4B Q4_K_M 을 띄운다
+#   fetch(init)  엣지 Zot 미러(127.0.0.1:5000)에서 GGUF 아티팩트를 cosign 으로 확인하고 받는다(이미 받은 다이제스트면 건너뛴다)
+#   llama        llama-server 127.0.0.1:8080(OpenAI 호환). CPU 한도 4, 메모리 한도 4Gi
+#   kubectl apply -f lab/infra/edge/k8s/slm/edge-slm.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: edge-slm
+  namespace: edge
+  labels: { app: edge-slm }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: edge-slm }
+  template:
+    metadata:
+      labels: { app: edge-slm }
+    spec:
+      hostNetwork: true
+      dnsPolicy: Default
+      nodeSelector:
+        cl-al-ops/site: site-a
+      tolerations:
+        - { key: node-role.kubernetes.io/edge, operator: Exists, effect: NoSchedule }
+      initContainers:
+        - name: fetch
+          image: registry.cl-al-ops.local/apps/model-agent:0.3.0@sha256:da160b83c9ff838a2a9b4b8805d2c5f1f04e8291d1662193b0ec216519997460
+          command: [sh, -c]
+          args:
+            - |
+              set -e
+              R=127.0.0.1:5000/models/qwen3.5-4b@${DIGEST}
+              D=/var/lib/cl-al-ops/slm/${DIGEST#sha256:}
+              if [ -f "$D/.ok" ]; then echo "FETCH {\"cache_hit\": true}"; exit 0; fi
+              t0=$(date +%s%N)
+              cosign verify --key /etc/cl-al-ops/cosign.pub --insecure-ignore-tlog=true --allow-http-registry "$R" >/dev/null
+              t1=$(date +%s%N)
+              mkdir -p "$D.tmp" && oras pull --plain-http -o "$D.tmp" "$R" >/dev/null
+              t2=$(date +%s%N)
+              rm -rf "$D" && mv "$D.tmp" "$D" && touch "$D/.ok" && ln -sfn "$D" /var/lib/cl-al-ops/slm/current
+              echo "FETCH {\"cache_hit\": false, \"verify_ms\": $(( (t1-t0)/1000000 )), \"pull_ms\": $(( (t2-t1)/1000000 )), \"bytes\": $(du -b "$D"/*.gguf | cut -f1)}"
+          env:
+            - { name: DIGEST, value: "sha256:78745ab65ab3d4893ed4b2cd0d630b70d00a56931ad316df157b27b96ac7bc77" }
+          volumeMounts:
+            - { name: slm, mountPath: /var/lib/cl-al-ops/slm }
+            - { name: pub, mountPath: /etc/cl-al-ops, readOnly: true }
+      containers:
+        - name: llama
+          image: registry.cl-al-ops.local/apps/llama-cpp:b12329@sha256:42ba86d4d82b022dee23ebe1cd5c4ed49e6897c571d8eed7ce8f8ee5ec1f1f61
+          args: [--model, /var/lib/cl-al-ops/slm/current/qwen3.5-4b-q4_k_m.gguf, --host, 127.0.0.1, --port, "8080",
+                 --ctx-size, "4096", --threads, "4", --parallel, "2", --jinja, --no-webui, --metrics, --load-mode, none, --cache-ram, "256", --ctx-checkpoints, "4"]
+          # mmap 이면 엣지 VM 메모리 압박에 모델 페이지가 밀려 생성이 1~4 tok/s 로 떨어졌다. load-mode none 으로 바꾸자
+          # 프롬프트 캐시(기본 8GiB)와 슬롯별 체크포인트(기본 32)가 쌓여 limit 4Gi 에서 OOMKilled 였다(16장)
+          readinessProbe:
+            exec: { command: [curl, -sf, http://127.0.0.1:8080/health] }
+            periodSeconds: 5
+            failureThreshold: 120
+          resources:
+            requests: { cpu: "1", memory: 3Gi }
+            limits: { cpu: "4", memory: 4Gi }
+          volumeMounts:
+            - { name: slm, mountPath: /var/lib/cl-al-ops/slm, readOnly: true }
+      volumes:
+        - name: slm
+          hostPath: { path: /var/lib/cl-al-ops/slm, type: DirectoryOrCreate }
+        - name: pub
+          configMap: { name: slm-cosign-pub }   # kubectl -n edge create configmap slm-cosign-pub --from-file=cosign.pub

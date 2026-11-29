@@ -1,0 +1,27 @@
+# site-b 모델 버전 — MODEL_REF 를 바꿔 커밋하면 Argo CD 가 동기화하고 에이전트가 새 버전을 올린다
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+nameSuffix: -site-b
+labels:
+  - pairs: { cl-al-ops/site: site-b }
+    includeSelectors: true
+# 생성 ConfigMap 은 지우지 않는다(Prune=false). 출고 중인 옛 파드가 아직 참조하는데 Argo 가 지우면 엣지 메타 저장소에서도
+# 빠지고, 되돌리기로 같은 이름이 다시 생겨도 KubeEdge 는 엣지에 다시 내려보내지 않는다. 그러면 망이 끊긴 채 재시작할 수 없다
+# 남은 옛 ConfigMap 이 OutOfSync 로 잡히지 않게 IgnoreExtraneous 도 단다. 정리는 따로 한다
+generatorOptions:
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+configMapGenerator:
+  - name: model-ref
+    namespace: edge
+    literals:
+      - MODEL_REF=models/sensor-ae:22@sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154
+patches:
+  - target: { kind: Deployment, name: model-agent }
+    patch: |
+      - op: replace
+        path: /spec/template/spec/nodeSelector/cl-al-ops~1site
+        value: site-b

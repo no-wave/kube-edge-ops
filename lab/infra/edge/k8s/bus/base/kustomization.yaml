@@ -1,0 +1,5 @@
+# 엣지 데이터 버스 base — 사이트별 차이(브리지 client id·토픽 접두어·노드)는 overlays 가 준다
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - edge-mqtt.yaml

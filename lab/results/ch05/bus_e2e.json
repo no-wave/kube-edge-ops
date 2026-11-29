@@ -1,0 +1,162 @@
+{
+  "measured_at": "2026-11-26T06:19:14+00:00",
+  "path": "sensor-sim(edge) → NanoMQ 0.25.7(edge) → bridge QoS1 over SSH tunnel → NanoMQ 0.25.7(central) → ingest → Kafka 4.3.2(Strimzi 1.3.1)",
+  "clock_offsets_vs_mac": {
+    "server": {
+      "offset_ms": 38.69,
+      "rtt_ms": 6.431
+    },
+    "site-a": {
+      "offset_ms": -1.156,
+      "rtt_ms": 0.637
+    },
+    "site-b": {
+      "offset_ms": -1.041,
+      "rtt_ms": 1.135
+    }
+  },
+  "note_latency": "엣지·서버 시계 차를 보정한 값이다. 보정 오차는 각 rtt_ms 의 절반 이내다",
+  "steady": {
+    "rate_per_site": 50,
+    "count_per_site": 3000,
+    "sites": {
+      "site-a": {
+        "sent": 3000,
+        "received": 3000,
+        "unique": 3000,
+        "lost": 0,
+        "duplicates": 0,
+        "out_of_order": 0,
+        "payload_bytes_mean": 168.7,
+        "latency_to_ingest_ms": {
+          "p50": 5.3,
+          "p95": 6.5,
+          "p99": 7.6,
+          "max": 36.7
+        },
+        "latency_to_kafka_ms": {
+          "p50": 9.5,
+          "p95": 11.1,
+          "p99": 12.3,
+          "max": 41.5
+        },
+        "edge_tx_bytes": 821766,
+        "edge_tx_bytes_idle_same_duration": 21610,
+        "edge_tx_bytes_per_msg_over_idle": 266.7
+      },
+      "site-b": {
+        "sent": 3000,
+        "received": 3000,
+        "unique": 3000,
+        "lost": 0,
+        "duplicates": 0,
+        "out_of_order": 0,
+        "payload_bytes_mean": 168.7,
+        "latency_to_ingest_ms": {
+          "p50": 5.5,
+          "p95": 6.6,
+          "p99": 8.1,
+          "max": 41.7
+        },
+        "latency_to_kafka_ms": {
+          "p50": 10.1,
+          "p95": 11.4,
+          "p99": 12.9,
+          "max": 46.2
+        },
+        "edge_tx_bytes": 815876,
+        "edge_tx_bytes_idle_same_duration": 15866,
+        "edge_tx_bytes_per_msg_over_idle": 266.7
+      }
+    }
+  },
+  "outage": {
+    "site": "site-a",
+    "rate": 20,
+    "count": 3600,
+    "cut_after_s": 30,
+    "trials": [
+      {
+        "sent": 3600,
+        "received": 3600,
+        "unique": 3600,
+        "lost": 0,
+        "duplicates": 0,
+        "out_of_order": 1254,
+        "payload_bytes_mean": 163.8,
+        "latency_to_ingest_ms": {
+          "p50": 6.6,
+          "p95": 57283.7,
+          "p99": 61345.8,
+          "max": 75205.6
+        },
+        "latency_to_kafka_ms": {
+          "p50": 11.3,
+          "p95": 57288.6,
+          "p99": 61350.0,
+          "max": 75210.7
+        },
+        "trial": 0,
+        "outage_s": 60,
+        "published_during_cut_expected": 1200,
+        "delivered_from_cut_window": 1203,
+        "first_arrival_after_heal_s": 2.71,
+        "cut_window_drained_after_heal_s": 28.63
+      },
+      {
+        "sent": 3600,
+        "received": 3600,
+        "unique": 3600,
+        "lost": 0,
+        "duplicates": 0,
+        "out_of_order": 1257,
+        "payload_bytes_mean": 163.8,
+        "latency_to_ingest_ms": {
+          "p50": 5.9,
+          "p95": 57374.3,
+          "p99": 61452.8,
+          "max": 75398.6
+        },
+        "latency_to_kafka_ms": {
+          "p50": 10.7,
+          "p95": 57379.4,
+          "p99": 61457.3,
+          "max": 75403.5
+        },
+        "trial": 1,
+        "outage_s": 60,
+        "published_during_cut_expected": 1200,
+        "delivered_from_cut_window": 1203,
+        "first_arrival_after_heal_s": 2.82,
+        "cut_window_drained_after_heal_s": 28.86
+      },
+      {
+        "sent": 3600,
+        "received": 3600,
+        "unique": 3600,
+        "lost": 0,
+        "duplicates": 0,
+        "out_of_order": 1242,
+        "payload_bytes_mean": 163.8,
+        "latency_to_ingest_ms": {
+          "p50": 5.0,
+          "p95": 56606.5,
+          "p99": 60725.0,
+          "max": 74659.6
+        },
+        "latency_to_kafka_ms": {
+          "p50": 9.8,
+          "p95": 56609.4,
+          "p99": 60730.1,
+          "max": 74664.6
+        },
+        "trial": 2,
+        "outage_s": 60,
+        "published_during_cut_expected": 1200,
+        "delivered_from_cut_window": 1203,
+        "first_arrival_after_heal_s": 2.07,
+        "cut_window_drained_after_heal_s": 28.01
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+# 중앙 적재 앱 배포 — 중앙 MQTT(edge/+/sensors/#) → Kafka sensor-raw
+#   MQTT 영속 세션(client id 고정)을 쓰므로 복제본은 1 로 둔다
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingest
+  namespace: data
+  labels: { app: ingest }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: ingest }
+  template:
+    metadata:
+      labels: { app: ingest }
+    spec:
+      # 서비스 mqtt 가 넣는 MQTT_PORT=tcp://… 환경 변수가 앱 설정과 겹치지 않게 끈다
+      enableServiceLinks: false
+      nodeSelector:
+        cl-al-ops/role: central
+      containers:
+        - name: ingest
+          image: cl-al-ops/ingest:0.1.0
+          imagePullPolicy: Never
+          env:
+            - { name: MQTT_HOST, value: mqtt.data.svc }
+            - { name: MQTT_TOPIC, value: "edge/+/sensors/#" }
+            - { name: KAFKA_BOOTSTRAP, value: "bus-kafka-bootstrap.data.svc:9092" }
+            - { name: KAFKA_TOPIC, value: sensor-raw }
+            - { name: S3_ENDPOINT, value: "http://s3.data.svc:8333" }
+            - { name: QDRANT_URL, value: "http://qdrant.data.svc:6333" }
+          envFrom:
+            - secretRef: { name: s3-credentials }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 512Mi }

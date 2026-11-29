@@ -1,0 +1,68 @@
+mqtt {
+  max_packet_size = 1MB
+  max_mqueue_len = 65535
+  max_inflight_window = 2048
+  retry_interval = 10s
+}
+listeners.tcp {
+  bind = "0.0.0.0:1883"
+}
+log {
+  to = [console]
+  level = warn
+}
+bridges.mqtt.central {
+  server = "mqtt-tcp://host.docker.internal:11883"
+  proto_ver = 4
+  clientid = "bridge-SITE"
+  keepalive = 5s
+  backoff_max = 10s
+  clean_start = false
+  forwards = [
+    {
+      remote_topic = ""
+      local_topic = "sensors/#"
+      prefix = "edge/SITE/"
+      qos = 1
+    },
+    # 9장 라벨 붙은 표본(labeler 가 낸다)
+    {
+      remote_topic = ""
+      local_topic = "labeled/#"
+      prefix = "edge/SITE/"
+      qos = 1
+    },
+    # 10장 엣지 재학습 가중치 Δ(edge-retrain 이 낸다)
+    {
+      remote_topic = ""
+      local_topic = "updates/#"
+      prefix = "edge/SITE/"
+      qos = 1
+    },
+    # 11장 능동 학습 후보 영상(al-select 가 낸다)
+    {
+      remote_topic = ""
+      local_topic = "candidates/#"
+      prefix = "edge/SITE/"
+      qos = 1
+    }
+  ]
+  # 11장 내려받기: 중앙 백프레셔 계수를 엣지 로컬 control/backpressure 로 다시 낸다(control/# 은 올리지 않는다)
+  subscription = [
+    {
+      remote_topic = "edge/SITE/control/backpressure"
+      local_topic = "control/backpressure"
+      qos = 1
+    }
+  ]
+  max_parallel_processes = 2
+  max_send_queue_len = 4096
+  max_recv_queue_len = 4096
+  resend_interval = 20
+  cancel_timeout = 30000
+  cache {
+    disk_cache_size = 1000000
+    mounted_file_path = "/var/lib/nanomq/"
+    flush_mem_threshold = 100
+  }
+}

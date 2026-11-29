@@ -1,0 +1,13 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# 노트북 산출물(그림·받은 모델)
+jupyter/out/
+# 서버별 GPU UUID(gpus.env.example 을 복사해 만든다)
+lab/infra/h200/k3d/gpus.env
+# edge-bus.sh 가 만드는 사이트별 NanoMQ 설정
+lab/infra/edge/k8s/bus/overlays/*/nanomq.conf
+# fetch_stream.sh 가 받는 카메라 스트림 npz
+lab/apps/camera-sim/data/

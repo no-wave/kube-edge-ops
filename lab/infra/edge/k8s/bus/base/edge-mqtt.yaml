@@ -1,0 +1,49 @@
+# 엣지 MQTT 브로커 — NanoMQ 0.25.7(full: SQLite 오프라인 캐시 포함)
+#   기획안의 EMQX Edge 는 alpha 태그뿐이라 후속 제품인 NanoMQ 를 쓴다
+#   hostNetwork 로 엣지 노드의 1883 을 쓴다. 엣지 앱은 127.0.0.1:1883 에 낸다
+#   브리지는 sensors/# 를 edge/<site>/sensors/# 로 바꿔 중앙(host.docker.internal:11883, SSH 터널)으로 보낸다
+#   망이 끊기면 보내지 못한 QoS 1 메시지를 SQLite 캐시(hostPath)에 쌓았다가 다시 붙으면 보낸다
+#   캐시는 resend_interval 마다 한 건씩 꺼내 보낸다. 기본 5000ms 로는 초당 20건 단절분을 따라잡지 못했다
+#   (lab/results/ch05/bus_e2e_resend5000.json). 그래서 nanomq.conf.tmpl 에서 20ms 로 줄였다
+#   keepalive 는 5s, cancel_timeout 은 30000ms 다. 브리지가 단절을 알아채기(keepalive×1.5) 전에
+#   in-flight QoS 1 메시지가 cancel_timeout(기본 10s)에 걸리면 캐시에 남지 않고 사라졌다
+#   (keepalive 30s 일 때 60초 단절마다 57~60건, lab/results/ch05/outage_trace_*.json)
+#   사이트별 설정은 overlays/<site> 의 nanomq.conf 가 준다
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: edge-mqtt
+  namespace: edge
+  labels: { app: edge-mqtt }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: edge-mqtt }
+  template:
+    metadata:
+      labels: { app: edge-mqtt }
+    spec:
+      hostNetwork: true
+      dnsPolicy: Default
+      nodeSelector:
+        cl-al-ops/site: SITE
+      tolerations:
+        - { key: node-role.kubernetes.io/edge, operator: Exists, effect: NoSchedule }
+      containers:
+        - name: nanomq
+          image: emqx/nanomq:0.25.7-full
+          args: [--conf, /etc/nanomq/nanomq.conf]
+          ports:
+            - { name: mqtt, containerPort: 1883, hostPort: 1883 }
+          resources:
+            requests: { cpu: 50m, memory: 32Mi }
+            limits: { memory: 256Mi }
+          volumeMounts:
+            - { name: conf, mountPath: /etc/nanomq }
+            - { name: cache, mountPath: /var/lib/nanomq }
+      volumes:
+        - name: conf
+          configMap: { name: edge-mqtt }
+        - name: cache
+          hostPath: { path: /var/lib/cl-al-ops/nanomq, type: DirectoryOrCreate }

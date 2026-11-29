@@ -1,0 +1,239 @@
+{
+  "measured_at": "2026-11-26T08:10:32+00:00",
+  "path": "publish_model.py(Mac) → MLflow 3.18.0 → Zot v2.1.23(중앙) ← cosign v3.1.6 서명 → Gitea 커밋 → Argo CD v3.6.3(웹훅) → edge Zot 미러(sync onDemand) → model-agent(oras 1.4.0·cosign verify·onnxruntime)",
+  "clock_offsets_vs_mac": {
+    "server": {
+      "offset_ms": 48.099,
+      "rtt_ms": 6.401
+    },
+    "site-a": {
+      "offset_ms": -0.792,
+      "rtt_ms": 0.512
+    },
+    "site-b": {
+      "offset_ms": -0.801,
+      "rtt_ms": 0.528
+    }
+  },
+  "note": "_s 값은 Gitea push 완료 시각 기준 초다. synced_s 는 Argo finishedAt(초 단위)이라 ±1초 오차가 있다. healthy_s 는 Mac 에서 1초 주기로 본 값이다",
+  "rollouts": [
+    {
+      "version": "20",
+      "publish": {
+        "version": "20",
+        "ref": "registry.cl-al-ops.local/models/sensor-ae:20",
+        "digest": "sha256:343448b0ff7f7cbcb671732d2e2520e36a391083b96f0dfdddd192559b5de84c",
+        "signed": true,
+        "mlflow_run_id": "4b38ba7b42fc444c8d0c80741e070104",
+        "mlflow_model_version": "8",
+        "bytes": {
+          "card.json": 413,
+          "model.onnx": 510
+        },
+        "metrics": {
+          "recon_mse_test": 0.006381066516041756,
+          "score_p99_test": 0.019430413842201233
+        },
+        "seconds": {
+          "train": 0.11,
+          "mlflow": 3.79,
+          "push": 0.22,
+          "sign": 0.52,
+          "total": 4.93
+        }
+      },
+      "commit": "beebfc92a94e01023be2c9ea7c8db74b6dac4ea3",
+      "push_s": 0.31,
+      "sites": {
+        "site-a": {
+          "synced_s": 0.7,
+          "active_s": 1.57,
+          "agent": {
+            "cache_hit": false,
+            "bytes": 923,
+            "resolve_ms": 0,
+            "verify_ms": 102,
+            "pull_ms": 91,
+            "load_ms": 2
+          },
+          "healthy_s": 4.8
+        },
+        "site-b": {
+          "synced_s": 0.7,
+          "active_s": 1.56,
+          "agent": {
+            "cache_hit": false,
+            "bytes": 923,
+            "resolve_ms": 0,
+            "verify_ms": 96,
+            "pull_ms": 82,
+            "load_ms": 5
+          },
+          "healthy_s": 4.9
+        }
+      }
+    },
+    {
+      "version": "21",
+      "publish": {
+        "version": "21",
+        "ref": "registry.cl-al-ops.local/models/sensor-ae:21",
+        "digest": "sha256:92df1c65b4e75ae825a98ce507cce4762332b76ffbe857582ff8a4f440e139b8",
+        "signed": true,
+        "mlflow_run_id": "f20990fd72af4cf7a3216ce0fce6e61b",
+        "mlflow_model_version": "9",
+        "bytes": {
+          "card.json": 409,
+          "model.onnx": 510
+        },
+        "metrics": {
+          "recon_mse_test": 0.006365331821143627,
+          "score_p99_test": 0.0183974988758564
+        },
+        "seconds": {
+          "train": 0.04,
+          "mlflow": 3.73,
+          "push": 0.26,
+          "sign": 0.35,
+          "total": 4.69
+        }
+      },
+      "commit": "5d100943242d1c28a229b5f25bb0cf750af42572",
+      "push_s": 0.3,
+      "sites": {
+        "site-a": {
+          "synced_s": 0.6,
+          "active_s": 1.38,
+          "agent": {
+            "cache_hit": false,
+            "bytes": 919,
+            "resolve_ms": 0,
+            "verify_ms": 78,
+            "pull_ms": 57,
+            "load_ms": 4
+          },
+          "healthy_s": 4.3
+        },
+        "site-b": {
+          "active_s": 1.67,
+          "agent": {
+            "cache_hit": false,
+            "bytes": 919,
+            "resolve_ms": 0,
+            "verify_ms": 95,
+            "pull_ms": 55,
+            "load_ms": 2
+          },
+          "synced_s": 2.6,
+          "healthy_s": 4.3
+        }
+      }
+    },
+    {
+      "version": "22",
+      "publish": {
+        "version": "22",
+        "ref": "registry.cl-al-ops.local/models/sensor-ae:22",
+        "digest": "sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154",
+        "signed": true,
+        "mlflow_run_id": "33df0fe0db5f485f973d56521ce13edf",
+        "mlflow_model_version": "10",
+        "bytes": {
+          "card.json": 413,
+          "model.onnx": 510
+        },
+        "metrics": {
+          "recon_mse_test": 0.006278076209127903,
+          "score_p99_test": 0.019460486248135567
+        },
+        "seconds": {
+          "train": 0.04,
+          "mlflow": 3.69,
+          "push": 0.26,
+          "sign": 0.53,
+          "total": 4.85
+        }
+      },
+      "commit": "bb7bc972bfce8399e3892b47b4d6056fe9eca774",
+      "push_s": 0.29,
+      "sites": {
+        "site-a": {
+          "synced_s": -0.0,
+          "active_s": 1.5,
+          "agent": {
+            "cache_hit": false,
+            "bytes": 923,
+            "resolve_ms": 0,
+            "verify_ms": 74,
+            "pull_ms": 63,
+            "load_ms": 7
+          },
+          "healthy_s": 5.3
+        },
+        "site-b": {
+          "synced_s": 2.0,
+          "active_s": 1.54,
+          "agent": {
+            "cache_hit": false,
+            "bytes": 923,
+            "resolve_ms": 0,
+            "verify_ms": 88,
+            "pull_ms": 65,
+            "load_ms": 7
+          },
+          "healthy_s": 5.3
+        }
+      }
+    }
+  ],
+  "unsigned": {
+    "version": "23-unsigned",
+    "digest": "sha256:1caf543876c1ef61670cb420f373718bfdd84e56780e1dc0b949f90647d5929e",
+    "commit": "ea22232031f4443f0edabd95eb87ced0bc78bff9",
+    "reject": {
+      "stage": "verify",
+      "pod": "model-agent-site-a-5fb45cb7f7-v6sp9",
+      "after_push_s": 2.29
+    },
+    "pods_10s_after_reject": [
+      {
+        "pod": "model-agent-site-a-5fb45cb7f7-v6sp9",
+        "ready": false,
+        "restarts": 1
+      },
+      {
+        "pod": "model-agent-site-a-8cdbfdd97-rrppg",
+        "ready": true,
+        "restarts": 0
+      }
+    ],
+    "current_symlink": "sha256_5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154",
+    "current_is_previous_good": true,
+    "argo_while_rejected": {
+      "sync": "OutOfSync",
+      "health": "Progressing"
+    },
+    "rollback_commit": "50c47791b297c9932d41cfe384ba79b0c419e0d2",
+    "rollback": {
+      "healthy_single_pod_s": 2.8,
+      "pod": "model-agent-site-a-8cdbfdd97-rrppg"
+    },
+    "pods_after_rollback": [
+      "model-agent-site-a-8cdbfdd97-rrppg"
+    ]
+  },
+  "offline_restart": {
+    "killed_containers": 1,
+    "outage": "site-a 망 단절 상태에서 kill",
+    "active_after_kill_s": 0.23,
+    "errors_while_offline": 0,
+    "agent": {
+      "digest": "sha256:5c1aa418869747c12168d7ad6b952b443dc0040b3516e339e73e00cbce5ee154",
+      "cache_hit": true,
+      "resolve_ms": 0,
+      "verify_ms": 0,
+      "pull_ms": 0,
+      "load_ms": 5
+    }
+  }
+}

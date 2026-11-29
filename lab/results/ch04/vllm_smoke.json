@@ -1,0 +1,38 @@
+{
+  "measured_at": "2026-11-26T04:47:39+00:00",
+  "vllm_image": "vllm/vllm-openai:v0.32.0",
+  "model": "Qwen/Qwen3-8B",
+  "gpus": 1,
+  "gpu_model": "NVIDIA H200 NVL",
+  "max_tokens": 256,
+  "pod_seconds_to_ready": 205.0,
+  "runs": [
+    {
+      "concurrency": 1,
+      "requests": 4,
+      "wall_s": 2.43,
+      "completion_tokens": 403,
+      "output_tokens_per_s": 166.0,
+      "latency_p50_s": 0.57,
+      "latency_max_s": 0.93
+    },
+    {
+      "concurrency": 8,
+      "requests": 16,
+      "wall_s": 1.43,
+      "completion_tokens": 1503,
+      "output_tokens_per_s": 1052.7,
+      "latency_p50_s": 0.63,
+      "latency_max_s": 0.82
+    },
+    {
+      "concurrency": 32,
+      "requests": 64,
+      "wall_s": 1.5,
+      "completion_tokens": 5730,
+      "output_tokens_per_s": 3809.2,
+      "latency_p50_s": 0.58,
+      "latency_max_s": 0.95
+    }
+  ]
+}

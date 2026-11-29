@@ -1,0 +1,15 @@
+{
+  "measured_at": "2026-11-26T07:59:41+00:00",
+  "killed_containers": 1,
+  "outage": "site-a 망 단절 상태에서 kill",
+  "active_after_kill_s": 32.55,
+  "errors_while_offline": 0,
+  "agent": {
+    "digest": "sha256:0a56d472f7d0fb712cef198784559d9e310e9caf8003f9e6720c9f4487ba6186",
+    "cache_hit": true,
+    "resolve_ms": 0,
+    "verify_ms": 32043,
+    "pull_ms": 0,
+    "load_ms": 8
+  }
+}

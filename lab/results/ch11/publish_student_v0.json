@@ -1,0 +1,57 @@
+{
+  "tag": "v0",
+  "ref": "models/eurosat-student:v0@sha256:b0df586e1a1c939549977953f96ff1c9b256cb564375e64c84c8c8b5d7693ad4",
+  "digest": "sha256:b0df586e1a1c939549977953f96ff1c9b256cb564375e64c84c8c8b5d7693ad4",
+  "mlflow_run_id": "12c02d51eb504a16aca46d8c26dbefd5",
+  "mlflow_model_version": "1",
+  "bytes": {
+    "card.json": 1150,
+    "model.onnx": 247400
+  },
+  "training": {
+    "tag": "v0",
+    "train_rows": 1000,
+    "extra": [],
+    "epochs": 120,
+    "seed": 0,
+    "params": 61338,
+    "onnx_bytes": 247400,
+    "device": "NVIDIA H200 NVL",
+    "accuracy": {
+      "clean": 0.8959,
+      "noise": [
+        0.8033,
+        0.6181,
+        0.4819,
+        0.3104,
+        0.1693
+      ],
+      "blur": [
+        0.8859,
+        0.6667,
+        0.5111,
+        0.43,
+        0.3659
+      ],
+      "brightness": [
+        0.8652,
+        0.7659,
+        0.5907,
+        0.4593,
+        0.3248
+      ]
+    },
+    "seconds": {
+      "load": 1.14,
+      "train": 2.42,
+      "total": 9.07
+    },
+    "torch": "2.15.0+cu134"
+  },
+  "seconds": {
+    "mlflow": 4.15,
+    "push": 0.27,
+    "sign": 0.49,
+    "total": 5.1
+  }
+}

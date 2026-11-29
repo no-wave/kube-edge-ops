@@ -1,0 +1,19 @@
+# site-b 엣지 데이터 버스 — nanomq.conf 는 edge-bus.sh 가 base/nanomq.conf.tmpl 에서 만든다
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+nameSuffix: -site-b
+labels:
+  - pairs: { cl-al-ops/site: site-b }
+    includeSelectors: true
+configMapGenerator:
+  - name: edge-mqtt
+    namespace: edge
+    files: [nanomq.conf]
+patches:
+  - target: { kind: Deployment, name: edge-mqtt }
+    patch: |
+      - op: replace
+        path: /spec/template/spec/nodeSelector/cl-al-ops~1site
+        value: site-b

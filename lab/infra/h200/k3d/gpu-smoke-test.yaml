@@ -1,0 +1,18 @@
+# GPU 확인용 파드 — nvidia.com/gpu 2장을 요청하고 nvidia-smi 로 보이는 장치를 찍는다
+apiVersion: v1
+kind: Pod
+metadata:
+  name: gpu-smoke-test
+  namespace: default
+spec:
+  restartPolicy: Never
+  runtimeClassName: nvidia
+  nodeSelector:
+    cl-al-ops/role: gpu
+  containers:
+    - name: cuda
+      image: nvcr.io/nvidia/cuda:12.9.1-base-ubuntu24.04
+      command: ["sh", "-c", "nvidia-smi -L && nvidia-smi --query-gpu=name,memory.total --format=csv,noheader"]
+      resources:
+        limits:
+          nvidia.com/gpu: 2

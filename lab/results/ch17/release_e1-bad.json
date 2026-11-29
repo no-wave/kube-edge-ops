@@ -1,0 +1,16 @@
+{
+  "publish": {
+    "version": "e1-bad",
+    "ref": "memory/experience:e1-bad@sha256:f3b0662af118f67f041def08cb4935272836a543ffaba5cfe6baa51e0738a5cc",
+    "digest": "sha256:f3b0662af118f67f041def08cb4935272836a543ffaba5cfe6baa51e0738a5cc",
+    "bytes": 1654,
+    "sha256": "6048fbfdca69ebb9e131b0e8b1c080a751b8369fce8d1aab38a32cfcc7dcda5b",
+    "n_rules": 12,
+    "parent": "e1",
+    "gate": null,
+    "seconds": {
+      "push": 0.24,
+      "sign": 0.37
+    }
+  }
+}

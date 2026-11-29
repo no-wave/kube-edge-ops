@@ -1,0 +1,35 @@
+# 14장 Argo CD Application — 사이트마다 엣지 비전 overlay 를 동기화한다
+#   lab/code/ch14/release_e2e.py(gitops 단계)가 11장 kubectl 판 edge-vision 을 지운 뒤 한 번 적용한다
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: edge-vision-site-a
+  namespace: control
+spec:
+  project: default
+  source:
+    repoURL: http://gitea.control.svc:3000/book/fleet.git
+    targetRevision: main
+    path: apps/edge-vision/overlays/site-a
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: edge
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: edge-vision-site-b
+  namespace: control
+spec:
+  project: default
+  source:
+    repoURL: http://gitea.control.svc:3000/book/fleet.git
+    targetRevision: main
+    path: apps/edge-vision/overlays/site-b
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: edge
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }

@@ -1,0 +1,192 @@
+{
+  "measured_at": "2026-11-26T14:11:50+00:00",
+  "vllm_image": "vllm/vllm-openai:v0.32.0",
+  "vllm_args": [
+    "--model=Qwen/Qwen3-8B",
+    "--served-model-name=judge",
+    "--max-model-len=8192",
+    "--gpu-memory-utilization=0.85",
+    "--port=8000"
+  ],
+  "judge_image": "cl-al-ops/judge:0.1.0",
+  "n": 150,
+  "seeds": [
+    0
+  ],
+  "source": "vllm",
+  "with_reference": false,
+  "summary": {
+    "l0_precision": {
+      "mean": 0.9829,
+      "sd": 0.0
+    },
+    "l0_recall": {
+      "mean": 1.0,
+      "sd": 0.0
+    },
+    "l1_precision_on_sent": {
+      "mean": 0.7703,
+      "sd": 0.0
+    },
+    "l1_recall_on_sent": {
+      "mean": 0.9913,
+      "sd": 0.0
+    },
+    "ladder_precision": {
+      "mean": 0.9828,
+      "sd": 0.0
+    },
+    "ladder_recall": {
+      "mean": 0.9913,
+      "sd": 0.0
+    },
+    "ladder_accuracy": {
+      "mean": 0.98,
+      "sd": 0.0
+    },
+    "hitl_queued": {
+      "mean": 33,
+      "sd": 0.0
+    },
+    "l1_latency_s_p50": {
+      "mean": 1.0028,
+      "sd": 0.0
+    },
+    "l1_e2e_s_p50": {
+      "mean": 1.9666,
+      "sd": 0.0
+    },
+    "drain_s": {
+      "mean": 3.72,
+      "sd": 0.0
+    },
+    "l0_us_p50": {
+      "mean": 7.37,
+      "sd": 0.0
+    }
+  },
+  "runs": [
+    {
+      "run_id": "ladder-vllm-s0-2263",
+      "n": 150,
+      "seed": 0,
+      "source": "vllm",
+      "audit_rate": 1.0,
+      "with_reference": false,
+      "rubric": "r1",
+      "judge_model": "judge",
+      "truth_correct": 115,
+      "l0": {
+        "pass": 117,
+        "fail_codes": {
+          "grounding": 8,
+          "rule": 14,
+          "tool": 11
+        },
+        "us_p50": 7.37,
+        "us_p99": 93.42,
+        "wall_ms": 4.27,
+        "confusion": {
+          "tp": 115,
+          "fp": 2,
+          "fn": 0,
+          "tn": 33,
+          "precision": 0.9829,
+          "recall": 1.0,
+          "accuracy": 0.9867
+        }
+      },
+      "l1": {
+        "sent": 150,
+        "received": 150,
+        "duplicates": 0,
+        "routes": {
+          "audit": 33,
+          "l0-pass": 117
+        },
+        "verdicts": {
+          "pass": 148,
+          "fail": 2
+        },
+        "errors": 0,
+        "inconsistent": 0,
+        "latency_s_p50": 1.0028,
+        "latency_s_p95": 1.4815,
+        "queue_s_p50": 1.0186,
+        "e2e_s_p50": 1.9666,
+        "e2e_s_max": 3.7165,
+        "drain_s": 3.72,
+        "workers": {
+          "l1-judge-worker-d5cc7464-ldltc": 42,
+          "l1-judge-worker-d5cc7464-m4k9z": 36,
+          "l1-judge-worker-d5cc7464-jf9p9": 37,
+          "l1-judge-worker-d5cc7464-7nj4l": 35
+        },
+        "prompt_tokens": 86318,
+        "completion_tokens": 8111,
+        "confusion_on_sent": {
+          "tp": 114,
+          "fp": 34,
+          "fn": 1,
+          "tn": 1,
+          "precision": 0.7703,
+          "recall": 0.9913,
+          "accuracy": 0.7667
+        }
+      },
+      "l0_l1_agreement": {
+        "both": 150,
+        "agree": 117,
+        "l0_pass_l1_fail": 1,
+        "l0_fail_l1_pass": 32
+      },
+      "l2": {
+        "hitl_queued": 33,
+        "why": {
+          "l0_fail_l1_pass": 32,
+          "l0_pass_l1_fail": 1
+        },
+        "hitl_truth_correct": 1
+      },
+      "ladder": {
+        "final": {
+          "fail": 34,
+          "pass": 116
+        },
+        "confusion": {
+          "tp": 114,
+          "fp": 2,
+          "fn": 1,
+          "tn": 33,
+          "precision": 0.9828,
+          "recall": 0.9913,
+          "accuracy": 0.98
+        }
+      },
+      "by_kind_err": {
+        "convert/none": {
+          "L0=pass,L1=pass,final=pass": 38,
+          "L0=pass,L1=fail,final=fail": 1
+        },
+        "convert/wrong": {
+          "L0=fail,L1=fail,final=fail": 1,
+          "L0=fail,L1=pass,final=fail": 10
+        },
+        "extract/none": {
+          "L0=pass,L1=pass,final=pass": 42
+        },
+        "extract/wrong": {
+          "L0=fail,L1=pass,final=fail": 8
+        },
+        "toolcall/none": {
+          "L0=pass,L1=pass,final=pass": 34
+        },
+        "toolcall/wrong": {
+          "L0=fail,L1=pass,final=fail": 14,
+          "L0=pass,L1=pass,final=pass": 2
+        }
+      },
+      "complete": true
+    }
+  ]
+}

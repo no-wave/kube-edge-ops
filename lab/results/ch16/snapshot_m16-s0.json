@@ -1,0 +1,16 @@
+{
+  "tag": "m16-s0",
+  "ref": "memory/fewshot:m16-s0@sha256:fa420a9bc3f32ef29ab523404f2c0b90eb5ac4df6d170d13adf1d9f035cbe258",
+  "digest": "sha256:fa420a9bc3f32ef29ab523404f2c0b90eb5ac4df6d170d13adf1d9f035cbe258",
+  "items": 543,
+  "bytes": 179832,
+  "sha256": "dee9346bf05c9569c8492235b0314ac865f109521ab1a0d521560d77b36d2df2",
+  "sources": {
+    "verified": 477,
+    "critique": 66
+  },
+  "seconds": {
+    "push": 0.26,
+    "sign": 0.54
+  }
+}

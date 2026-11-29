@@ -1,0 +1,17 @@
+# 장별 실습 노트북 실행 환경(Mac). uv venv jupyter/.venv && uv pip install --exclude-newer 2026-11-13 -r jupyter/requirements.txt
+jupyter
+nbconvert
+ipykernel
+nbformat
+matplotlib
+koreanize-matplotlib
+pandas
+scipy
+numpy
+river==0.26.1
+onnxruntime
+paho-mqtt
+pyyaml
+requests
+setuptools
+onnx

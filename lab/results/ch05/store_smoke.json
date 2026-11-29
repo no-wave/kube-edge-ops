@@ -1,0 +1,31 @@
+{
+  "measured_at": "2026-11-26T05:34:18+00:00",
+  "client": "중앙 ingest 파드(같은 노드 server-0, 클러스터 내부망)",
+  "images": [
+    "chrislusf/seaweedfs:4.55",
+    "cl-al-ops/ingest:0.1.0",
+    "emqx/nanomq:0.25.7-slim",
+    "qdrant/qdrant:v1.20.2",
+    "quay.io/strimzi/kafka:1.3.1-kafka-4.3.2",
+    "quay.io/strimzi/operator:1.3.1"
+  ],
+  "s3": {
+    "objects": 64,
+    "object_mib": 1,
+    "put_mib_per_s": 92.2,
+    "get_mib_per_s": 457.2,
+    "checksum_ok": 64
+  },
+  "qdrant": {
+    "dim": 384,
+    "points": 10000,
+    "upsert_points_per_s": 15245,
+    "queries": 100,
+    "k": 10,
+    "recall_at_k": 1.0,
+    "query_ms_p50": 0.63,
+    "query_ms_p95": 0.85,
+    "indexed_vectors": 0,
+    "status": "green"
+  }
+}

@@ -1,0 +1,35 @@
+# 15장 검증 계단 토픽 — data 네임스페이스의 Kafka(bus)에 새로 더한다(5장 토픽은 건드리지 않는다)
+#   키는 "<run_id>/<task_id>" 다. 파티션 4개는 워커 최대 4개(KEDA maxReplicaCount)와 맞춘다
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: llm-judge-requests
+  namespace: data
+  labels: { strimzi.io/cluster: bus }
+spec:
+  partitions: 4
+  replicas: 1
+  config: { retention.ms: 604800000 }
+---
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: llm-judge-results
+  namespace: data
+  labels: { strimzi.io/cluster: bus }
+spec:
+  partitions: 4
+  replicas: 1
+  config: { retention.ms: 604800000 }
+---
+# L2 사람 검수 대기열. L0·L1 판정이 갈린 건만 들어온다. 검수 도구(Label Studio 등)는 이 토픽을 읽는다
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: llm-hitl-queue
+  namespace: data
+  labels: { strimzi.io/cluster: bus }
+spec:
+  partitions: 1
+  replicas: 1
+  config: { retention.ms: 2592000000 }

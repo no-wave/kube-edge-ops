@@ -1,0 +1,30 @@
+{
+  "merge": {
+    "pr": 3,
+    "merge_s": 1.09
+  },
+  "publish": {
+    "version": "e1",
+    "ref": "memory/experience:e1@sha256:15a51e30140e6acc5c48edb023b726241a28b2ab1a99f68e4adc028bf796d7c2",
+    "digest": "sha256:15a51e30140e6acc5c48edb023b726241a28b2ab1a99f68e4adc028bf796d7c2",
+    "bytes": 1635,
+    "sha256": "16b66b9727cae907134f4738a66b948255324595ad4f660d2196e6a9825d2e84",
+    "n_rules": 9,
+    "parent": "e0",
+    "gate": {
+      "acc": {
+        "none": 0.7667,
+        "current": 0.7667,
+        "candidate": 0.7933
+      },
+      "eps": 0.01,
+      "min_gain": 0.01,
+      "val": 150,
+      "passed": true
+    },
+    "seconds": {
+      "push": 0.27,
+      "sign": 0.63
+    }
+  }
+}

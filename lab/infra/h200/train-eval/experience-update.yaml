@@ -1,0 +1,110 @@
+# 17장 경험 규칙집 갱신 — grpo 한 epoch(update) → 검증 게이트(gate) → 통과하면 fleet 저장소에 PR(pr)
+#   코드: ConfigMap ch17-code(experience_step.py·grpo_free.py·memory_eval.py), 이미지 cl-al-ops/judge:0.1.0(tasks·l0·l1)
+#   모델: train-eval vllm-slm(롤아웃·평가), vllm-judge(L1 보상·규칙 추출·정리)
+#   서명·OCI 출고는 Mac(lab/code/ch17/experience_release.py)이 PR 을 병합하면서 한다. 서명 키는 클러스터에 두지 않는다
+#   한 번 돌리기: argo submit -n train-eval --from workflowtemplate/experience-update -p version=e1
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: experience-update
+  namespace: train-eval
+spec:
+  serviceAccountName: workflow
+  entrypoint: update
+  ttlStrategy: { secondsAfterCompletion: 86400 }
+  arguments:
+    parameters:
+      - name: version
+      - { name: eps, value: "0.01" }
+      - { name: min_gain, value: "0.01" }
+      - { name: train, value: "60" }
+      - { name: val, value: "150" }
+  synchronization:
+    mutexes:
+      - name: experience-update
+  templates:
+    - name: update
+      steps:
+        - - name: rollout
+            template: rollout
+        - - name: gate
+            template: gate
+            arguments:
+              parameters: [{ name: cand, value: "{{steps.rollout.outputs.parameters.cand}}" }]
+        - - name: pr
+            template: pr
+            when: "{{steps.gate.outputs.parameters.passed}} == true"
+            arguments:
+              parameters: [{ name: cand, value: "{{steps.gate.outputs.parameters.cand}}" }]
+    - name: rollout
+      nodeSelector: { cl-al-ops/role: central }
+      container: &step
+        image: cl-al-ops/judge:0.1.0
+        imagePullPolicy: Never
+        command: [python, -u, /code/experience_step.py]
+        args: [update, "{{workflow.parameters.version}}"]
+        env:
+          - { name: PYTHONPATH, value: /code:/app }
+          - { name: EPS, value: "{{workflow.parameters.eps}}" }
+          - { name: MIN_GAIN, value: "{{workflow.parameters.min_gain}}" }
+          - { name: TRAIN, value: "{{workflow.parameters.train}}" }
+          - { name: VAL, value: "{{workflow.parameters.val}}" }
+          - { name: MAX_RULES, value: "3" }
+          - { name: GITEA_USER, valueFrom: { secretKeyRef: { name: gitea-bot, key: username } } }
+          - { name: GITEA_PASSWORD, valueFrom: { secretKeyRef: { name: gitea-bot, key: password } } }
+        volumeMounts: [{ name: code, mountPath: /code }]
+      volumes: &vols
+        - name: code
+          configMap: { name: ch17-code }
+      outputs:
+        parameters:
+          - name: cand
+            valueFrom: { path: /tmp/cand.json }
+    - name: gate
+      inputs:
+        parameters: [{ name: cand }]
+      nodeSelector: { cl-al-ops/role: central }
+      container:
+        <<: *step
+        args: [gate]
+        env: &envc
+          - { name: PYTHONPATH, value: /code:/app }
+          - { name: CAND, value: "{{inputs.parameters.cand}}" }
+          - { name: EPS, value: "{{workflow.parameters.eps}}" }
+          - { name: MIN_GAIN, value: "{{workflow.parameters.min_gain}}" }
+          - { name: VAL, value: "{{workflow.parameters.val}}" }
+          - { name: GITEA_USER, valueFrom: { secretKeyRef: { name: gitea-bot, key: username } } }
+          - { name: GITEA_PASSWORD, valueFrom: { secretKeyRef: { name: gitea-bot, key: password } } }
+      volumes: *vols
+      outputs:
+        parameters:
+          - name: passed
+            valueFrom: { path: /tmp/gate.json }
+          - name: cand
+            valueFrom: { path: /tmp/cand.json }
+    - name: pr
+      inputs:
+        parameters: [{ name: cand }]
+      nodeSelector: { cl-al-ops/role: central }
+      container:
+        <<: *step
+        args: [pr]
+        env: *envc
+      volumes: *vols
+---
+# 매일 새벽 3시(서버 시간)에 한 번. 판본 이름은 실행 날짜로 정한다. 실습에서는 suspend 로 두고 손으로 submit 한다
+apiVersion: argoproj.io/v1alpha1
+kind: CronWorkflow
+metadata:
+  name: experience-update
+  namespace: train-eval
+spec:
+  schedules: ["0 3 * * *"]
+  concurrencyPolicy: Forbid
+  suspend: true
+  startingDeadlineSeconds: 600
+  workflowSpec:
+    workflowTemplateRef: { name: experience-update }
+    arguments:
+      parameters:
+        - { name: version, value: "e{{workflow.creationTimestamp.Y}}{{workflow.creationTimestamp.m}}{{workflow.creationTimestamp.d}}" }

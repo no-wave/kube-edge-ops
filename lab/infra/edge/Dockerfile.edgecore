@@ -1,0 +1,23 @@
+# Mac(arm64 Docker Desktop)에서 도는 KubeEdge 엣지 노드 이미지
+#   EdgeCore v1.23.1 + containerd + runc + CNI 플러그인
+#   systemd 없이 컨테이너 진입 스크립트가 containerd 를 띄우고 EdgeCore 를 실행한다
+FROM ubuntu:24.04
+ARG KE_VER=v1.23.1
+ARG TARGETARCH=arm64
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      ca-certificates curl containerd runc containernetworking-plugins iptables iproute2 python3-yaml \
+ && rm -rf /var/lib/apt/lists/*
+RUN set -eux; cd /tmp; \
+    T=kubeedge-${KE_VER}-linux-${TARGETARCH}.tar.gz; \
+    B=https://github.com/kubeedge/kubeedge/releases/download/${KE_VER}; \
+    curl -fsSLO "$B/$T"; \
+    echo "$(curl -fsSL "$B/checksum_$T.txt" | tr -d '[:space:]')  $T" | sha512sum -c -; \
+    tar -xzf "$T"; install -m 0755 kubeedge-${KE_VER}-linux-${TARGETARCH}/edge/edgecore /usr/local/bin/edgecore; \
+    rm -rf /tmp/kubeedge-*
+COPY entrypoint-edgecore.sh /usr/local/bin/entrypoint-edgecore.sh
+COPY patch-edgecore-config.py /usr/local/bin/patch-edgecore-config.py
+RUN chmod +x /usr/local/bin/entrypoint-edgecore.sh
+VOLUME /var/lib/containerd /var/lib/kubelet /var/lib/kubeedge
+ENTRYPOINT ["/usr/local/bin/entrypoint-edgecore.sh"]

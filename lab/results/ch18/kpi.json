@@ -1,0 +1,175 @@
+{
+  "note": "라벨당 이득 = (갱신 뒤 지표 개선) / 라벨 수. IoT 는 오경보율 감소, 비전은 mCA(15개 손상 평균 정확도), LLM 루프는 사람 라벨을 쓰지 않으므로 검증 통과 사례 하나당 정확도 변화(gain_per_item)를 대신 둔다",
+  "rows": [
+    {
+      "loop": "IoT",
+      "item": "엣지 재학습 Δ(c215701-0-site-b)",
+      "labels": 6,
+      "gain_per_label": 0.1647,
+      "unit": "오경보율",
+      "bwt": -0.9923,
+      "uplink_bytes": 859,
+      "source": "ch10/canary_e2e.json"
+    },
+    {
+      "loop": "IoT",
+      "item": "엣지 재학습 Δ(c215701-1-site-b)",
+      "labels": 6,
+      "gain_per_label": 0.1651,
+      "unit": "오경보율",
+      "bwt": -0.9921,
+      "uplink_bytes": 872,
+      "source": "ch10/canary_e2e.json"
+    },
+    {
+      "loop": "비전",
+      "item": "11장 AL 선별 random(오라클 라벨)",
+      "labels": 490,
+      "gain_per_label": 0.00041,
+      "unit": "mCA",
+      "bwt": 0.0072,
+      "source": "ch11/gain_eval.json"
+    },
+    {
+      "loop": "비전",
+      "item": "11장 AL 선별 hybrid(오라클 라벨)",
+      "labels": 490,
+      "gain_per_label": 0.000415,
+      "unit": "mCA",
+      "bwt": 0.0253,
+      "source": "ch11/gain_eval.json"
+    },
+    {
+      "loop": "비전",
+      "item": "12장 라벨 출처 teacher_all",
+      "labels": 488,
+      "human_labels": 0,
+      "gain_per_label": 0.000434,
+      "unit": "mCA",
+      "bwt": 0.0193,
+      "source": "ch12/hitl_e2e.json"
+    },
+    {
+      "loop": "비전",
+      "item": "12장 라벨 출처 pipeline",
+      "labels": 488,
+      "human_labels": 124,
+      "gain_per_label": 0.00044,
+      "unit": "mCA",
+      "bwt": 0.0253,
+      "source": "ch12/hitl_e2e.json"
+    },
+    {
+      "loop": "비전",
+      "item": "12장 라벨 출처 oracle",
+      "labels": 488,
+      "human_labels": 488,
+      "gain_per_label": 0.000437,
+      "unit": "mCA",
+      "bwt": 0.024,
+      "source": "ch12/hitl_e2e.json"
+    },
+    {
+      "loop": "비전",
+      "item": "13장 단계 재학습 finetune",
+      "labels": null,
+      "gain_per_label": null,
+      "unit": "정확도",
+      "bwt": -0.2193,
+      "final_mean": 0.647,
+      "source": "ch13/retrain_e2e.json"
+    },
+    {
+      "loop": "비전",
+      "item": "13장 단계 재학습 replay",
+      "labels": null,
+      "gain_per_label": null,
+      "unit": "정확도",
+      "bwt": -0.0313,
+      "final_mean": 0.8087,
+      "source": "ch13/retrain_e2e.json"
+    },
+    {
+      "loop": "비전",
+      "item": "13장 단계 재학습 joint",
+      "labels": null,
+      "gain_per_label": null,
+      "unit": "정확도",
+      "bwt": 0.0234,
+      "final_mean": 0.8732,
+      "source": "ch13/retrain_e2e.json"
+    },
+    {
+      "loop": "비전",
+      "item": "14장 증류 kd_p2(라벨 0, Teacher soft label)",
+      "labels": 0,
+      "gain_per_label": null,
+      "unit": "mCA",
+      "mCA": {
+        "mean": 0.9513,
+        "std": 0.0004
+      },
+      "hard_p2_mCA": {
+        "mean": 0.7397,
+        "std": 0.0
+      },
+      "bwt": null,
+      "source": "ch14/distill.json"
+    },
+    {
+      "loop": "LLM",
+      "item": "16장 메모리 verified(사람 라벨 0, 검증 통과 사례 477건)",
+      "labels": 0,
+      "gain_per_item": 0.000114,
+      "unit": "정확도",
+      "acc": 0.8089,
+      "base": 0.7544,
+      "bwt": null,
+      "source": "ch16/memory_eval.json"
+    },
+    {
+      "loop": "LLM",
+      "item": "16장 메모리 critique(사람 라벨 0, 검증 통과 사례 543건)",
+      "labels": 0,
+      "gain_per_item": 0.00011,
+      "unit": "정확도",
+      "acc": 0.8139,
+      "base": 0.7544,
+      "bwt": null,
+      "source": "ch16/memory_eval.json"
+    },
+    {
+      "loop": "LLM",
+      "item": "16장 메모리 critique_prune(사람 라벨 0, 검증 통과 사례 498건)",
+      "labels": 0,
+      "gain_per_item": 0.000125,
+      "unit": "정확도",
+      "acc": 0.8167,
+      "base": 0.7544,
+      "bwt": null,
+      "source": "ch16/memory_eval.json"
+    },
+    {
+      "loop": "LLM",
+      "item": "17장 경험 규칙집(규칙 최대 3, 사람 라벨 0)",
+      "labels": 0,
+      "unit": "정확도",
+      "acc": 0.7844,
+      "base": 0.7267,
+      "memory+rules": 0.8233,
+      "bwt": null,
+      "source": "ch17/grpo_free_r3.json"
+    },
+    {
+      "loop": "LLM",
+      "item": "17장 엣지 memory+rules(e1, site-a llama.cpp)",
+      "labels": 0,
+      "unit": "정확도",
+      "acc": 0.8,
+      "base": 0.8167,
+      "uplink_bytes": 29529,
+      "bwt": null,
+      "source": "ch17/experience_edge_e2e.json(base 는 16장 엣지 memory 단독)"
+    }
+  ]
+}

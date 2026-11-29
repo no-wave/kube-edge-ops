@@ -1,0 +1,6 @@
+{
+  "note": "EdgeDrift 규칙에 '지금 데이터가 들어오는 실행' 조건(changes(edge_select_ae_score[2m]) > 0)을 더한 뒤의 확인. 코드 lab/code/ch08/edgedrift_rule_check.py, site-a 평균 +0.5(seq 3600, 초당 20건, 5,400건). 시각은 sim 파드 Ready 기준 초(5초 간격 조회)",
+  "date": "2026-11-27",
+  "before": {"stale_firing_alerts": 16, "drift_retrain_workflows": 202, "cause": "select 가 끝난 실행의 판정을 래치한 채 계속 내고, Alertmanager repeat_interval 1h 마다 같은 알림을 다시 보내 재학습 요청 워크플로가 매시 다시 생겼다"},
+  "after": {"stale_firing_alerts": 0, "run": "rc-094808", "fired_s": 196.2, "resolved_s": 387.3, "workflows": 1}
+}

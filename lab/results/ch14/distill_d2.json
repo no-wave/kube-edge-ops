@@ -1,0 +1,148 @@
+{
+  "tag": "d2",
+  "unlabeled": "stream",
+  "teacher_soft_accuracy": 0.9729,
+  "unlabeled_rows": 38400,
+  "labeled_rows": 2020,
+  "views": 4,
+  "T": 4.0,
+  "alpha": 0.7,
+  "epochs": 30,
+  "soft_label_s": 5.26,
+  "soft_label_img_per_s": 7304.2,
+  "variants": {
+    "kd_p2": [
+      {
+        "seed": 0,
+        "clean": 0.9619,
+        "noise": 0.9376,
+        "blur": 0.9453,
+        "brightness": 0.9533,
+        "mCA": 0.9454,
+        "teacher_agreement": 0.9534,
+        "train_s": 18.04
+      },
+      {
+        "seed": 1,
+        "clean": 0.9656,
+        "noise": 0.94,
+        "blur": 0.9454,
+        "brightness": 0.9566,
+        "mCA": 0.9473,
+        "teacher_agreement": 0.9558,
+        "train_s": 17.7
+      },
+      {
+        "seed": 2,
+        "clean": 0.9611,
+        "noise": 0.9386,
+        "blur": 0.9464,
+        "brightness": 0.954,
+        "mCA": 0.9463,
+        "teacher_agreement": 0.9544,
+        "train_s": 17.7
+      }
+    ],
+    "ce_p2": [
+      {
+        "seed": 0,
+        "clean": 0.96,
+        "noise": 0.9392,
+        "blur": 0.9459,
+        "brightness": 0.9484,
+        "mCA": 0.9445,
+        "teacher_agreement": 0.9485,
+        "train_s": 17.86
+      },
+      {
+        "seed": 1,
+        "clean": 0.9619,
+        "noise": 0.9385,
+        "blur": 0.9474,
+        "brightness": 0.9521,
+        "mCA": 0.946,
+        "teacher_agreement": 0.9494,
+        "train_s": 17.84
+      },
+      {
+        "seed": 2,
+        "clean": 0.9626,
+        "noise": 0.9384,
+        "blur": 0.9479,
+        "brightness": 0.9494,
+        "mCA": 0.9452,
+        "teacher_agreement": 0.9494,
+        "train_s": 17.81
+      }
+    ]
+  },
+  "summary": {
+    "kd_p2": {
+      "clean": {
+        "mean": 0.9629,
+        "std": 0.002
+      },
+      "noise": {
+        "mean": 0.9387,
+        "std": 0.001
+      },
+      "blur": {
+        "mean": 0.9457,
+        "std": 0.0005
+      },
+      "brightness": {
+        "mean": 0.9546,
+        "std": 0.0014
+      },
+      "mCA": {
+        "mean": 0.9463,
+        "std": 0.0008
+      },
+      "teacher_agreement": {
+        "mean": 0.9545,
+        "std": 0.001
+      }
+    },
+    "ce_p2": {
+      "clean": {
+        "mean": 0.9615,
+        "std": 0.0011
+      },
+      "noise": {
+        "mean": 0.9387,
+        "std": 0.0004
+      },
+      "blur": {
+        "mean": 0.9471,
+        "std": 0.0008
+      },
+      "brightness": {
+        "mean": 0.95,
+        "std": 0.0016
+      },
+      "mCA": {
+        "mean": 0.9452,
+        "std": 0.0006
+      },
+      "teacher_agreement": {
+        "mean": 0.9491,
+        "std": 0.0004
+      }
+    }
+  },
+  "best": {
+    "variant": "kd_p2",
+    "seed": 0,
+    "onnx": "eurosat/models/student-d2/model.onnx",
+    "mCA": 0.9454
+  },
+  "total_s": 138.4,
+  "trainjob": "distill-d2",
+  "wall_s": 151.7,
+  "p2": "eurosat/models/cl-c13-004700-p2/model.pt",
+  "stages": [
+    "eurosat/labeled/c13-004700-s1.npz",
+    "eurosat/labeled/c13-004700-s2.npz",
+    "eurosat/labeled/c13-004700-s3.npz"
+  ]
+}

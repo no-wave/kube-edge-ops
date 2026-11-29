@@ -1,0 +1,2037 @@
+{
+  "args": {
+    "n": 600,
+    "round": 50,
+    "k": 3,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "conds": [
+      "none",
+      "static",
+      "verified",
+      "critique",
+      "critique_prune"
+    ],
+    "workers": 16
+  },
+  "wall_s": 79.0,
+  "summary": {
+    "none": {
+      "acc": 0.7544,
+      "acc_sd": 0.0124,
+      "acc_second_half": 0.7389,
+      "acc_second_half_sd": 0.0157,
+      "memory_final": 0.0,
+      "memory_wrong": 0.0,
+      "used_wrong_example_rate": 0.0
+    },
+    "static": {
+      "acc": 0.7906,
+      "acc_sd": 0.0067,
+      "acc_second_half": 0.7844,
+      "acc_second_half_sd": 0.0068,
+      "memory_final": 0.0,
+      "memory_wrong": 0.0,
+      "used_wrong_example_rate": 0.0
+    },
+    "verified": {
+      "acc": 0.8089,
+      "acc_sd": 0.0028,
+      "acc_second_half": 0.8045,
+      "acc_second_half_sd": 0.0032,
+      "memory_final": 476.6667,
+      "memory_wrong": 0.0,
+      "used_wrong_example_rate": 0.0
+    },
+    "critique": {
+      "acc": 0.8139,
+      "acc_sd": 0.0021,
+      "acc_second_half": 0.8122,
+      "acc_second_half_sd": 0.0069,
+      "memory_final": 542.6667,
+      "memory_wrong": 0.0,
+      "used_wrong_example_rate": 0.0
+    },
+    "critique_prune": {
+      "acc": 0.8167,
+      "acc_sd": 0.0054,
+      "acc_second_half": 0.8078,
+      "acc_second_half_sd": 0.0166,
+      "memory_final": 498.3333,
+      "memory_wrong": 0.0,
+      "used_wrong_example_rate": 0.0
+    }
+  },
+  "runs": [
+    {
+      "cond": "none",
+      "seed": 0,
+      "rounds": [
+        {
+          "round": 0,
+          "memory_before": 0,
+          "acc": 0.74,
+          "pass_rate": 0.7,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 135.0
+        },
+        {
+          "round": 1,
+          "memory_before": 0,
+          "acc": 0.74,
+          "pass_rate": 0.74,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 137.5
+        },
+        {
+          "round": 2,
+          "memory_before": 0,
+          "acc": 0.82,
+          "pass_rate": 0.76,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 135.4
+        },
+        {
+          "round": 3,
+          "memory_before": 0,
+          "acc": 0.72,
+          "pass_rate": 0.7,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 135.5
+        },
+        {
+          "round": 4,
+          "memory_before": 0,
+          "acc": 0.64,
+          "pass_rate": 0.62,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 135.6
+        },
+        {
+          "round": 5,
+          "memory_before": 0,
+          "acc": 0.76,
+          "pass_rate": 0.76,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 137.9
+        },
+        {
+          "round": 6,
+          "memory_before": 0,
+          "acc": 0.74,
+          "pass_rate": 0.74,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 133.9
+        },
+        {
+          "round": 7,
+          "memory_before": 0,
+          "acc": 0.74,
+          "pass_rate": 0.72,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 136.4
+        },
+        {
+          "round": 8,
+          "memory_before": 0,
+          "acc": 0.72,
+          "pass_rate": 0.7,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 135.9
+        },
+        {
+          "round": 9,
+          "memory_before": 0,
+          "acc": 0.76,
+          "pass_rate": 0.76,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 134.8
+        },
+        {
+          "round": 10,
+          "memory_before": 0,
+          "acc": 0.76,
+          "pass_rate": 0.76,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 137.8
+        },
+        {
+          "round": 11,
+          "memory_before": 0,
+          "acc": 0.78,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 134.4
+        }
+      ],
+      "acc": 0.7433,
+      "acc_second_half": 0.75,
+      "acc_second_half_by_kind": {
+        "extract": 1.0,
+        "convert": 0.51,
+        "toolcall": 0.74
+      },
+      "memory_final": 0,
+      "memory_sources": {
+        "verified": 0,
+        "critique": 0
+      },
+      "memory_wrong": 0,
+      "used_wrong_example_rate": 0.0,
+      "solve_s_median": 0.803,
+      "corrected": 0,
+      "correction_tried": 0
+    },
+    {
+      "cond": "static",
+      "seed": 0,
+      "rounds": [
+        {
+          "round": 0,
+          "memory_before": 0,
+          "acc": 0.74,
+          "pass_rate": 0.74,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 230.8
+        },
+        {
+          "round": 1,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 233.5
+        },
+        {
+          "round": 2,
+          "memory_before": 0,
+          "acc": 0.84,
+          "pass_rate": 0.82,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 229.5
+        },
+        {
+          "round": 3,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 231.4
+        },
+        {
+          "round": 4,
+          "memory_before": 0,
+          "acc": 0.78,
+          "pass_rate": 0.76,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 231.6
+        },
+        {
+          "round": 5,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 232.0
+        },
+        {
+          "round": 6,
+          "memory_before": 0,
+          "acc": 0.72,
+          "pass_rate": 0.72,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 229.8
+        },
+        {
+          "round": 7,
+          "memory_before": 0,
+          "acc": 0.76,
+          "pass_rate": 0.74,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 232.5
+        },
+        {
+          "round": 8,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.76,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 230.0
+        },
+        {
+          "round": 9,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 230.7
+        },
+        {
+          "round": 10,
+          "memory_before": 0,
+          "acc": 0.76,
+          "pass_rate": 0.76,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 233.8
+        },
+        {
+          "round": 11,
+          "memory_before": 0,
+          "acc": 0.82,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 228.5
+        }
+      ],
+      "acc": 0.785,
+      "acc_second_half": 0.7767,
+      "acc_second_half_by_kind": {
+        "extract": 1.0,
+        "convert": 0.51,
+        "toolcall": 0.82
+      },
+      "memory_final": 0,
+      "memory_sources": {
+        "verified": 0,
+        "critique": 0
+      },
+      "memory_wrong": 0,
+      "used_wrong_example_rate": 0.0,
+      "solve_s_median": 0.89,
+      "corrected": 0,
+      "correction_tried": 0
+    },
+    {
+      "cond": "verified",
+      "seed": 0,
+      "rounds": [
+        {
+          "round": 0,
+          "memory_before": 0,
+          "acc": 0.74,
+          "pass_rate": 0.7,
+          "pruned": 0,
+          "added": 35,
+          "prompt_tokens_mean": 135.0
+        },
+        {
+          "round": 1,
+          "memory_before": 35,
+          "acc": 0.82,
+          "pass_rate": 0.82,
+          "pruned": 0,
+          "added": 41,
+          "prompt_tokens_mean": 421.4
+        },
+        {
+          "round": 2,
+          "memory_before": 76,
+          "acc": 0.88,
+          "pass_rate": 0.82,
+          "pruned": 0,
+          "added": 41,
+          "prompt_tokens_mean": 410.2
+        },
+        {
+          "round": 3,
+          "memory_before": 117,
+          "acc": 0.8,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 39,
+          "prompt_tokens_mean": 417.8
+        },
+        {
+          "round": 4,
+          "memory_before": 156,
+          "acc": 0.8,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 39,
+          "prompt_tokens_mean": 412.5
+        },
+        {
+          "round": 5,
+          "memory_before": 195,
+          "acc": 0.84,
+          "pass_rate": 0.82,
+          "pruned": 0,
+          "added": 41,
+          "prompt_tokens_mean": 424.5
+        },
+        {
+          "round": 6,
+          "memory_before": 236,
+          "acc": 0.8,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 39,
+          "prompt_tokens_mean": 409.8
+        },
+        {
+          "round": 7,
+          "memory_before": 275,
+          "acc": 0.82,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 39,
+          "prompt_tokens_mean": 417.4
+        },
+        {
+          "round": 8,
+          "memory_before": 314,
+          "acc": 0.78,
+          "pass_rate": 0.74,
+          "pruned": 0,
+          "added": 37,
+          "prompt_tokens_mean": 414.9
+        },
+        {
+          "round": 9,
+          "memory_before": 351,
+          "acc": 0.8,
+          "pass_rate": 0.76,
+          "pruned": 0,
+          "added": 38,
+          "prompt_tokens_mean": 415.9
+        },
+        {
+          "round": 10,
+          "memory_before": 389,
+          "acc": 0.82,
+          "pass_rate": 0.82,
+          "pruned": 0,
+          "added": 41,
+          "prompt_tokens_mean": 425.7
+        },
+        {
+          "round": 11,
+          "memory_before": 430,
+          "acc": 0.82,
+          "pass_rate": 0.82,
+          "pruned": 0,
+          "added": 41,
+          "prompt_tokens_mean": 406.4
+        }
+      ],
+      "acc": 0.81,
+      "acc_second_half": 0.8067,
+      "acc_second_half_by_kind": {
+        "extract": 1.0,
+        "convert": 0.6,
+        "toolcall": 0.82
+      },
+      "memory_final": 471,
+      "memory_sources": {
+        "verified": 471,
+        "critique": 0
+      },
+      "memory_wrong": 0,
+      "used_wrong_example_rate": 0.0,
+      "solve_s_median": 0.793,
+      "corrected": 0,
+      "correction_tried": 0
+    },
+    {
+      "cond": "critique",
+      "seed": 0,
+      "rounds": [
+        {
+          "round": 0,
+          "memory_before": 0,
+          "acc": 0.74,
+          "pass_rate": 0.7,
+          "pruned": 0,
+          "added": 41,
+          "prompt_tokens_mean": 135.0
+        },
+        {
+          "round": 1,
+          "memory_before": 41,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 45,
+          "prompt_tokens_mean": 457.2
+        },
+        {
+          "round": 2,
+          "memory_before": 86,
+          "acc": 0.92,
+          "pass_rate": 0.86,
+          "pruned": 0,
+          "added": 47,
+          "prompt_tokens_mean": 433.3
+        },
+        {
+          "round": 3,
+          "memory_before": 133,
+          "acc": 0.78,
+          "pass_rate": 0.76,
+          "pruned": 0,
+          "added": 45,
+          "prompt_tokens_mean": 437.1
+        },
+        {
+          "round": 4,
+          "memory_before": 178,
+          "acc": 0.8,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 44,
+          "prompt_tokens_mean": 444.6
+        },
+        {
+          "round": 5,
+          "memory_before": 222,
+          "acc": 0.82,
+          "pass_rate": 0.82,
+          "pruned": 0,
+          "added": 47,
+          "prompt_tokens_mean": 448.4
+        },
+        {
+          "round": 6,
+          "memory_before": 269,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 42,
+          "prompt_tokens_mean": 445.4
+        },
+        {
+          "round": 7,
+          "memory_before": 311,
+          "acc": 0.84,
+          "pass_rate": 0.82,
+          "pruned": 0,
+          "added": 47,
+          "prompt_tokens_mean": 442.0
+        },
+        {
+          "round": 8,
+          "memory_before": 358,
+          "acc": 0.76,
+          "pass_rate": 0.74,
+          "pruned": 0,
+          "added": 47,
+          "prompt_tokens_mean": 452.6
+        },
+        {
+          "round": 9,
+          "memory_before": 405,
+          "acc": 0.78,
+          "pass_rate": 0.76,
+          "pruned": 0,
+          "added": 44,
+          "prompt_tokens_mean": 442.1
+        },
+        {
+          "round": 10,
+          "memory_before": 449,
+          "acc": 0.86,
+          "pass_rate": 0.86,
+          "pruned": 0,
+          "added": 47,
+          "prompt_tokens_mean": 458.2
+        },
+        {
+          "round": 11,
+          "memory_before": 496,
+          "acc": 0.84,
+          "pass_rate": 0.84,
+          "pruned": 0,
+          "added": 47,
+          "prompt_tokens_mean": 425.4
+        }
+      ],
+      "acc": 0.8117,
+      "acc_second_half": 0.8133,
+      "acc_second_half_by_kind": {
+        "extract": 1.0,
+        "convert": 0.62,
+        "toolcall": 0.82
+      },
+      "memory_final": 543,
+      "memory_sources": {
+        "verified": 477,
+        "critique": 66
+      },
+      "memory_wrong": 0,
+      "used_wrong_example_rate": 0.0,
+      "solve_s_median": 0.884,
+      "corrected": 66,
+      "correction_tried": 123
+    },
+    {
+      "cond": "critique_prune",
+      "seed": 0,
+      "rounds": [
+        {
+          "round": 0,
+          "memory_before": 0,
+          "acc": 0.74,
+          "pass_rate": 0.7,
+          "pruned": 0,
+          "added": 41,
+          "prompt_tokens_mean": 135.0
+        },
+        {
+          "round": 1,
+          "memory_before": 41,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 3,
+          "added": 46,
+          "prompt_tokens_mean": 457.1
+        },
+        {
+          "round": 2,
+          "memory_before": 84,
+          "acc": 0.94,
+          "pass_rate": 0.86,
+          "pruned": 0,
+          "added": 47,
+          "prompt_tokens_mean": 432.3
+        },
+        {
+          "round": 3,
+          "memory_before": 131,
+          "acc": 0.78,
+          "pass_rate": 0.76,
+          "pruned": 2,
+          "added": 46,
+          "prompt_tokens_mean": 436.8
+        },
+        {
+          "round": 4,
+          "memory_before": 175,
+          "acc": 0.84,
+          "pass_rate": 0.82,
+          "pruned": 4,
+          "added": 44,
+          "prompt_tokens_mean": 445.1
+        },
+        {
+          "round": 5,
+          "memory_before": 215,
+          "acc": 0.88,
+          "pass_rate": 0.88,
+          "pruned": 4,
+          "added": 47,
+          "prompt_tokens_mean": 448.6
+        },
+        {
+          "round": 6,
+          "memory_before": 258,
+          "acc": 0.78,
+          "pass_rate": 0.78,
+          "pruned": 6,
+          "added": 41,
+          "prompt_tokens_mean": 444.9
+        },
+        {
+          "round": 7,
+          "memory_before": 293,
+          "acc": 0.8,
+          "pass_rate": 0.78,
+          "pruned": 5,
+          "added": 46,
+          "prompt_tokens_mean": 441.9
+        },
+        {
+          "round": 8,
+          "memory_before": 334,
+          "acc": 0.76,
+          "pass_rate": 0.74,
+          "pruned": 5,
+          "added": 47,
+          "prompt_tokens_mean": 442.2
+        },
+        {
+          "round": 9,
+          "memory_before": 376,
+          "acc": 0.76,
+          "pass_rate": 0.74,
+          "pruned": 10,
+          "added": 43,
+          "prompt_tokens_mean": 442.3
+        },
+        {
+          "round": 10,
+          "memory_before": 409,
+          "acc": 0.86,
+          "pass_rate": 0.86,
+          "pruned": 2,
+          "added": 47,
+          "prompt_tokens_mean": 451.4
+        },
+        {
+          "round": 11,
+          "memory_before": 454,
+          "acc": 0.86,
+          "pass_rate": 0.84,
+          "pruned": 4,
+          "added": 47,
+          "prompt_tokens_mean": 425.7
+        }
+      ],
+      "acc": 0.8167,
+      "acc_second_half": 0.8033,
+      "acc_second_half_by_kind": {
+        "extract": 1.0,
+        "convert": 0.59,
+        "toolcall": 0.82
+      },
+      "memory_final": 497,
+      "memory_sources": {
+        "verified": 450,
+        "critique": 47
+      },
+      "memory_wrong": 0,
+      "used_wrong_example_rate": 0.0,
+      "solve_s_median": 0.891,
+      "corrected": 64,
+      "correction_tried": 122
+    },
+    {
+      "cond": "none",
+      "seed": 1,
+      "rounds": [
+        {
+          "round": 0,
+          "memory_before": 0,
+          "acc": 0.82,
+          "pass_rate": 0.82,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 134.4
+        },
+        {
+          "round": 1,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 137.4
+        },
+        {
+          "round": 2,
+          "memory_before": 0,
+          "acc": 0.72,
+          "pass_rate": 0.68,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 134.4
+        },
+        {
+          "round": 3,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 133.8
+        },
+        {
+          "round": 4,
+          "memory_before": 0,
+          "acc": 0.76,
+          "pass_rate": 0.76,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 134.2
+        },
+        {
+          "round": 5,
+          "memory_before": 0,
+          "acc": 0.78,
+          "pass_rate": 0.76,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 136.3
+        },
+        {
+          "round": 6,
+          "memory_before": 0,
+          "acc": 0.7,
+          "pass_rate": 0.7,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 134.3
+        },
+        {
+          "round": 7,
+          "memory_before": 0,
+          "acc": 0.7,
+          "pass_rate": 0.7,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 136.5
+        },
+        {
+          "round": 8,
+          "memory_before": 0,
+          "acc": 0.78,
+          "pass_rate": 0.74,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 134.3
+        },
+        {
+          "round": 9,
+          "memory_before": 0,
+          "acc": 0.78,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 135.8
+        },
+        {
+          "round": 10,
+          "memory_before": 0,
+          "acc": 0.7,
+          "pass_rate": 0.7,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 137.7
+        },
+        {
+          "round": 11,
+          "memory_before": 0,
+          "acc": 0.64,
+          "pass_rate": 0.64,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 136.1
+        }
+      ],
+      "acc": 0.7483,
+      "acc_second_half": 0.7167,
+      "acc_second_half_by_kind": {
+        "extract": 1.0,
+        "convert": 0.57,
+        "toolcall": 0.58
+      },
+      "memory_final": 0,
+      "memory_sources": {
+        "verified": 0,
+        "critique": 0
+      },
+      "memory_wrong": 0,
+      "used_wrong_example_rate": 0.0,
+      "solve_s_median": 0.771,
+      "corrected": 0,
+      "correction_tried": 0
+    },
+    {
+      "cond": "static",
+      "seed": 1,
+      "rounds": [
+        {
+          "round": 0,
+          "memory_before": 0,
+          "acc": 0.82,
+          "pass_rate": 0.82,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 230.3
+        },
+        {
+          "round": 1,
+          "memory_before": 0,
+          "acc": 0.74,
+          "pass_rate": 0.74,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 233.4
+        },
+        {
+          "round": 2,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.76,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 228.5
+        },
+        {
+          "round": 3,
+          "memory_before": 0,
+          "acc": 0.78,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 229.7
+        },
+        {
+          "round": 4,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 230.2
+        },
+        {
+          "round": 5,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 230.4
+        },
+        {
+          "round": 6,
+          "memory_before": 0,
+          "acc": 0.78,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 230.2
+        },
+        {
+          "round": 7,
+          "memory_before": 0,
+          "acc": 0.78,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 232.5
+        },
+        {
+          "round": 8,
+          "memory_before": 0,
+          "acc": 0.74,
+          "pass_rate": 0.7,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 228.4
+        },
+        {
+          "round": 9,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 231.7
+        },
+        {
+          "round": 10,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 233.7
+        },
+        {
+          "round": 11,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 230.2
+        }
+      ],
+      "acc": 0.7867,
+      "acc_second_half": 0.7833,
+      "acc_second_half_by_kind": {
+        "extract": 1.0,
+        "convert": 0.56,
+        "toolcall": 0.79
+      },
+      "memory_final": 0,
+      "memory_sources": {
+        "verified": 0,
+        "critique": 0
+      },
+      "memory_wrong": 0,
+      "used_wrong_example_rate": 0.0,
+      "solve_s_median": 0.894,
+      "corrected": 0,
+      "correction_tried": 0
+    },
+    {
+      "cond": "verified",
+      "seed": 1,
+      "rounds": [
+        {
+          "round": 0,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 40,
+          "prompt_tokens_mean": 134.4
+        },
+        {
+          "round": 1,
+          "memory_before": 40,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 40,
+          "prompt_tokens_mean": 421.2
+        },
+        {
+          "round": 2,
+          "memory_before": 80,
+          "acc": 0.88,
+          "pass_rate": 0.88,
+          "pruned": 0,
+          "added": 44,
+          "prompt_tokens_mean": 409.0
+        },
+        {
+          "round": 3,
+          "memory_before": 124,
+          "acc": 0.88,
+          "pass_rate": 0.88,
+          "pruned": 0,
+          "added": 44,
+          "prompt_tokens_mean": 412.0
+        },
+        {
+          "round": 4,
+          "memory_before": 168,
+          "acc": 0.74,
+          "pass_rate": 0.74,
+          "pruned": 0,
+          "added": 37,
+          "prompt_tokens_mean": 407.6
+        },
+        {
+          "round": 5,
+          "memory_before": 205,
+          "acc": 0.84,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 40,
+          "prompt_tokens_mean": 418.4
+        },
+        {
+          "round": 6,
+          "memory_before": 245,
+          "acc": 0.84,
+          "pass_rate": 0.84,
+          "pruned": 0,
+          "added": 42,
+          "prompt_tokens_mean": 412.2
+        },
+        {
+          "round": 7,
+          "memory_before": 287,
+          "acc": 0.82,
+          "pass_rate": 0.82,
+          "pruned": 0,
+          "added": 41,
+          "prompt_tokens_mean": 419.2
+        },
+        {
+          "round": 8,
+          "memory_before": 328,
+          "acc": 0.74,
+          "pass_rate": 0.74,
+          "pruned": 0,
+          "added": 37,
+          "prompt_tokens_mean": 407.6
+        },
+        {
+          "round": 9,
+          "memory_before": 365,
+          "acc": 0.76,
+          "pass_rate": 0.74,
+          "pruned": 0,
+          "added": 37,
+          "prompt_tokens_mean": 421.6
+        },
+        {
+          "round": 10,
+          "memory_before": 402,
+          "acc": 0.84,
+          "pass_rate": 0.84,
+          "pruned": 0,
+          "added": 42,
+          "prompt_tokens_mean": 425.4
+        },
+        {
+          "round": 11,
+          "memory_before": 444,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 40,
+          "prompt_tokens_mean": 417.4
+        }
+      ],
+      "acc": 0.8117,
+      "acc_second_half": 0.8,
+      "acc_second_half_by_kind": {
+        "extract": 1.0,
+        "convert": 0.61,
+        "toolcall": 0.79
+      },
+      "memory_final": 484,
+      "memory_sources": {
+        "verified": 484,
+        "critique": 0
+      },
+      "memory_wrong": 0,
+      "used_wrong_example_rate": 0.0,
+      "solve_s_median": 0.909,
+      "corrected": 0,
+      "correction_tried": 0
+    },
+    {
+      "cond": "critique",
+      "seed": 1,
+      "rounds": [
+        {
+          "round": 0,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 46,
+          "prompt_tokens_mean": 134.4
+        },
+        {
+          "round": 1,
+          "memory_before": 46,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 43,
+          "prompt_tokens_mean": 449.4
+        },
+        {
+          "round": 2,
+          "memory_before": 89,
+          "acc": 0.86,
+          "pass_rate": 0.86,
+          "pruned": 0,
+          "added": 46,
+          "prompt_tokens_mean": 421.8
+        },
+        {
+          "round": 3,
+          "memory_before": 135,
+          "acc": 0.84,
+          "pass_rate": 0.84,
+          "pruned": 0,
+          "added": 47,
+          "prompt_tokens_mean": 427.7
+        },
+        {
+          "round": 4,
+          "memory_before": 182,
+          "acc": 0.78,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 43,
+          "prompt_tokens_mean": 425.3
+        },
+        {
+          "round": 5,
+          "memory_before": 225,
+          "acc": 0.86,
+          "pass_rate": 0.84,
+          "pruned": 0,
+          "added": 46,
+          "prompt_tokens_mean": 435.5
+        },
+        {
+          "round": 6,
+          "memory_before": 271,
+          "acc": 0.84,
+          "pass_rate": 0.84,
+          "pruned": 0,
+          "added": 44,
+          "prompt_tokens_mean": 434.7
+        },
+        {
+          "round": 7,
+          "memory_before": 315,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 43,
+          "prompt_tokens_mean": 434.9
+        },
+        {
+          "round": 8,
+          "memory_before": 358,
+          "acc": 0.72,
+          "pass_rate": 0.72,
+          "pruned": 0,
+          "added": 41,
+          "prompt_tokens_mean": 431.0
+        },
+        {
+          "round": 9,
+          "memory_before": 399,
+          "acc": 0.78,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 45,
+          "prompt_tokens_mean": 443.8
+        },
+        {
+          "round": 10,
+          "memory_before": 444,
+          "acc": 0.82,
+          "pass_rate": 0.82,
+          "pruned": 0,
+          "added": 43,
+          "prompt_tokens_mean": 439.2
+        },
+        {
+          "round": 11,
+          "memory_before": 487,
+          "acc": 0.86,
+          "pass_rate": 0.86,
+          "pruned": 0,
+          "added": 48,
+          "prompt_tokens_mean": 434.0
+        }
+      ],
+      "acc": 0.8133,
+      "acc_second_half": 0.8033,
+      "acc_second_half_by_kind": {
+        "extract": 1.0,
+        "convert": 0.62,
+        "toolcall": 0.79
+      },
+      "memory_final": 535,
+      "memory_sources": {
+        "verified": 487,
+        "critique": 48
+      },
+      "memory_wrong": 0,
+      "used_wrong_example_rate": 0.0,
+      "solve_s_median": 0.907,
+      "corrected": 48,
+      "correction_tried": 113
+    },
+    {
+      "cond": "critique_prune",
+      "seed": 1,
+      "rounds": [
+        {
+          "round": 0,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 46,
+          "prompt_tokens_mean": 134.4
+        },
+        {
+          "round": 1,
+          "memory_before": 46,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 4,
+          "added": 43,
+          "prompt_tokens_mean": 449.4
+        },
+        {
+          "round": 2,
+          "memory_before": 85,
+          "acc": 0.86,
+          "pass_rate": 0.86,
+          "pruned": 3,
+          "added": 46,
+          "prompt_tokens_mean": 422.1
+        },
+        {
+          "round": 3,
+          "memory_before": 128,
+          "acc": 0.86,
+          "pass_rate": 0.86,
+          "pruned": 5,
+          "added": 48,
+          "prompt_tokens_mean": 428.3
+        },
+        {
+          "round": 4,
+          "memory_before": 171,
+          "acc": 0.82,
+          "pass_rate": 0.82,
+          "pruned": 1,
+          "added": 44,
+          "prompt_tokens_mean": 424.5
+        },
+        {
+          "round": 5,
+          "memory_before": 214,
+          "acc": 0.84,
+          "pass_rate": 0.82,
+          "pruned": 3,
+          "added": 45,
+          "prompt_tokens_mean": 437.6
+        },
+        {
+          "round": 6,
+          "memory_before": 256,
+          "acc": 0.82,
+          "pass_rate": 0.82,
+          "pruned": 1,
+          "added": 44,
+          "prompt_tokens_mean": 430.8
+        },
+        {
+          "round": 7,
+          "memory_before": 299,
+          "acc": 0.78,
+          "pass_rate": 0.78,
+          "pruned": 5,
+          "added": 44,
+          "prompt_tokens_mean": 431.9
+        },
+        {
+          "round": 8,
+          "memory_before": 338,
+          "acc": 0.74,
+          "pass_rate": 0.74,
+          "pruned": 2,
+          "added": 41,
+          "prompt_tokens_mean": 427.1
+        },
+        {
+          "round": 9,
+          "memory_before": 377,
+          "acc": 0.76,
+          "pass_rate": 0.76,
+          "pruned": 7,
+          "added": 46,
+          "prompt_tokens_mean": 441.8
+        },
+        {
+          "round": 10,
+          "memory_before": 416,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 6,
+          "added": 42,
+          "prompt_tokens_mean": 439.4
+        },
+        {
+          "round": 11,
+          "memory_before": 452,
+          "acc": 0.84,
+          "pass_rate": 0.84,
+          "pruned": 5,
+          "added": 47,
+          "prompt_tokens_mean": 443.2
+        }
+      ],
+      "acc": 0.81,
+      "acc_second_half": 0.79,
+      "acc_second_half_by_kind": {
+        "extract": 1.0,
+        "convert": 0.58,
+        "toolcall": 0.79
+      },
+      "memory_final": 494,
+      "memory_sources": {
+        "verified": 461,
+        "critique": 33
+      },
+      "memory_wrong": 0,
+      "used_wrong_example_rate": 0.0,
+      "solve_s_median": 0.907,
+      "corrected": 51,
+      "correction_tried": 115
+    },
+    {
+      "cond": "none",
+      "seed": 2,
+      "rounds": [
+        {
+          "round": 0,
+          "memory_before": 0,
+          "acc": 0.78,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 134.2
+        },
+        {
+          "round": 1,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 136.1
+        },
+        {
+          "round": 2,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.76,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 134.6
+        },
+        {
+          "round": 3,
+          "memory_before": 0,
+          "acc": 0.76,
+          "pass_rate": 0.76,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 134.4
+        },
+        {
+          "round": 4,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 138.0
+        },
+        {
+          "round": 5,
+          "memory_before": 0,
+          "acc": 0.82,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 135.8
+        },
+        {
+          "round": 6,
+          "memory_before": 0,
+          "acc": 0.76,
+          "pass_rate": 0.76,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 134.8
+        },
+        {
+          "round": 7,
+          "memory_before": 0,
+          "acc": 0.68,
+          "pass_rate": 0.66,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 138.1
+        },
+        {
+          "round": 8,
+          "memory_before": 0,
+          "acc": 0.74,
+          "pass_rate": 0.74,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 134.9
+        },
+        {
+          "round": 9,
+          "memory_before": 0,
+          "acc": 0.82,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 133.8
+        },
+        {
+          "round": 10,
+          "memory_before": 0,
+          "acc": 0.68,
+          "pass_rate": 0.64,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 136.1
+        },
+        {
+          "round": 11,
+          "memory_before": 0,
+          "acc": 0.82,
+          "pass_rate": 0.82,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 135.5
+        }
+      ],
+      "acc": 0.7717,
+      "acc_second_half": 0.75,
+      "acc_second_half_by_kind": {
+        "extract": 1.0,
+        "convert": 0.49,
+        "toolcall": 0.76
+      },
+      "memory_final": 0,
+      "memory_sources": {
+        "verified": 0,
+        "critique": 0
+      },
+      "memory_wrong": 0,
+      "used_wrong_example_rate": 0.0,
+      "solve_s_median": 0.778,
+      "corrected": 0,
+      "correction_tried": 0
+    },
+    {
+      "cond": "static",
+      "seed": 2,
+      "rounds": [
+        {
+          "round": 0,
+          "memory_before": 0,
+          "acc": 0.84,
+          "pass_rate": 0.84,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 230.1
+        },
+        {
+          "round": 1,
+          "memory_before": 0,
+          "acc": 0.82,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 232.1
+        },
+        {
+          "round": 2,
+          "memory_before": 0,
+          "acc": 0.84,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 228.7
+        },
+        {
+          "round": 3,
+          "memory_before": 0,
+          "acc": 0.72,
+          "pass_rate": 0.72,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 230.3
+        },
+        {
+          "round": 4,
+          "memory_before": 0,
+          "acc": 0.82,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 234.1
+        },
+        {
+          "round": 5,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 229.9
+        },
+        {
+          "round": 6,
+          "memory_before": 0,
+          "acc": 0.86,
+          "pass_rate": 0.84,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 230.7
+        },
+        {
+          "round": 7,
+          "memory_before": 0,
+          "acc": 0.76,
+          "pass_rate": 0.72,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 234.1
+        },
+        {
+          "round": 8,
+          "memory_before": 0,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 229.0
+        },
+        {
+          "round": 9,
+          "memory_before": 0,
+          "acc": 0.78,
+          "pass_rate": 0.76,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 229.7
+        },
+        {
+          "round": 10,
+          "memory_before": 0,
+          "acc": 0.72,
+          "pass_rate": 0.68,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 232.1
+        },
+        {
+          "round": 11,
+          "memory_before": 0,
+          "acc": 0.84,
+          "pass_rate": 0.84,
+          "pruned": 0,
+          "added": 0,
+          "prompt_tokens_mean": 229.6
+        }
+      ],
+      "acc": 0.8,
+      "acc_second_half": 0.7933,
+      "acc_second_half_by_kind": {
+        "extract": 1.0,
+        "convert": 0.48,
+        "toolcall": 0.9
+      },
+      "memory_final": 0,
+      "memory_sources": {
+        "verified": 0,
+        "critique": 0
+      },
+      "memory_wrong": 0,
+      "used_wrong_example_rate": 0.0,
+      "solve_s_median": 0.872,
+      "corrected": 0,
+      "correction_tried": 0
+    },
+    {
+      "cond": "verified",
+      "seed": 2,
+      "rounds": [
+        {
+          "round": 0,
+          "memory_before": 0,
+          "acc": 0.78,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 39,
+          "prompt_tokens_mean": 134.2
+        },
+        {
+          "round": 1,
+          "memory_before": 39,
+          "acc": 0.8,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 39,
+          "prompt_tokens_mean": 412.0
+        },
+        {
+          "round": 2,
+          "memory_before": 78,
+          "acc": 0.84,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 39,
+          "prompt_tokens_mean": 407.7
+        },
+        {
+          "round": 3,
+          "memory_before": 117,
+          "acc": 0.78,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 39,
+          "prompt_tokens_mean": 414.3
+        },
+        {
+          "round": 4,
+          "memory_before": 156,
+          "acc": 0.82,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 40,
+          "prompt_tokens_mean": 427.3
+        },
+        {
+          "round": 5,
+          "memory_before": 196,
+          "acc": 0.8,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 39,
+          "prompt_tokens_mean": 415.7
+        },
+        {
+          "round": 6,
+          "memory_before": 235,
+          "acc": 0.9,
+          "pass_rate": 0.9,
+          "pruned": 0,
+          "added": 45,
+          "prompt_tokens_mean": 415.7
+        },
+        {
+          "round": 7,
+          "memory_before": 280,
+          "acc": 0.82,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 40,
+          "prompt_tokens_mean": 427.1
+        },
+        {
+          "round": 8,
+          "memory_before": 320,
+          "acc": 0.78,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 39,
+          "prompt_tokens_mean": 409.6
+        },
+        {
+          "round": 9,
+          "memory_before": 359,
+          "acc": 0.72,
+          "pass_rate": 0.72,
+          "pruned": 0,
+          "added": 36,
+          "prompt_tokens_mean": 410.0
+        },
+        {
+          "round": 10,
+          "memory_before": 395,
+          "acc": 0.76,
+          "pass_rate": 0.74,
+          "pruned": 0,
+          "added": 37,
+          "prompt_tokens_mean": 417.5
+        },
+        {
+          "round": 11,
+          "memory_before": 432,
+          "acc": 0.86,
+          "pass_rate": 0.86,
+          "pruned": 0,
+          "added": 43,
+          "prompt_tokens_mean": 413.1
+        }
+      ],
+      "acc": 0.805,
+      "acc_second_half": 0.8067,
+      "acc_second_half_by_kind": {
+        "extract": 1.0,
+        "convert": 0.52,
+        "toolcall": 0.9
+      },
+      "memory_final": 475,
+      "memory_sources": {
+        "verified": 475,
+        "critique": 0
+      },
+      "memory_wrong": 0,
+      "used_wrong_example_rate": 0.0,
+      "solve_s_median": 0.837,
+      "corrected": 0,
+      "correction_tried": 0
+    },
+    {
+      "cond": "critique",
+      "seed": 2,
+      "rounds": [
+        {
+          "round": 0,
+          "memory_before": 0,
+          "acc": 0.78,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 44,
+          "prompt_tokens_mean": 134.2
+        },
+        {
+          "round": 1,
+          "memory_before": 44,
+          "acc": 0.86,
+          "pass_rate": 0.84,
+          "pruned": 0,
+          "added": 48,
+          "prompt_tokens_mean": 437.4
+        },
+        {
+          "round": 2,
+          "memory_before": 92,
+          "acc": 0.84,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 47,
+          "prompt_tokens_mean": 429.9
+        },
+        {
+          "round": 3,
+          "memory_before": 139,
+          "acc": 0.78,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 43,
+          "prompt_tokens_mean": 445.4
+        },
+        {
+          "round": 4,
+          "memory_before": 182,
+          "acc": 0.82,
+          "pass_rate": 0.82,
+          "pruned": 0,
+          "added": 45,
+          "prompt_tokens_mean": 465.2
+        },
+        {
+          "round": 5,
+          "memory_before": 227,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 48,
+          "prompt_tokens_mean": 443.6
+        },
+        {
+          "round": 6,
+          "memory_before": 275,
+          "acc": 0.9,
+          "pass_rate": 0.9,
+          "pruned": 0,
+          "added": 49,
+          "prompt_tokens_mean": 443.5
+        },
+        {
+          "round": 7,
+          "memory_before": 324,
+          "acc": 0.84,
+          "pass_rate": 0.8,
+          "pruned": 0,
+          "added": 45,
+          "prompt_tokens_mean": 448.8
+        },
+        {
+          "round": 8,
+          "memory_before": 369,
+          "acc": 0.74,
+          "pass_rate": 0.74,
+          "pruned": 0,
+          "added": 48,
+          "prompt_tokens_mean": 432.4
+        },
+        {
+          "round": 9,
+          "memory_before": 417,
+          "acc": 0.84,
+          "pass_rate": 0.84,
+          "pruned": 0,
+          "added": 44,
+          "prompt_tokens_mean": 434.5
+        },
+        {
+          "round": 10,
+          "memory_before": 461,
+          "acc": 0.74,
+          "pass_rate": 0.74,
+          "pruned": 0,
+          "added": 41,
+          "prompt_tokens_mean": 436.9
+        },
+        {
+          "round": 11,
+          "memory_before": 502,
+          "acc": 0.86,
+          "pass_rate": 0.86,
+          "pruned": 0,
+          "added": 48,
+          "prompt_tokens_mean": 426.0
+        }
+      ],
+      "acc": 0.8167,
+      "acc_second_half": 0.82,
+      "acc_second_half_by_kind": {
+        "extract": 1.0,
+        "convert": 0.56,
+        "toolcall": 0.9
+      },
+      "memory_final": 550,
+      "memory_sources": {
+        "verified": 485,
+        "critique": 65
+      },
+      "memory_wrong": 0,
+      "used_wrong_example_rate": 0.0,
+      "solve_s_median": 0.898,
+      "corrected": 65,
+      "correction_tried": 115
+    },
+    {
+      "cond": "critique_prune",
+      "seed": 2,
+      "rounds": [
+        {
+          "round": 0,
+          "memory_before": 0,
+          "acc": 0.78,
+          "pass_rate": 0.78,
+          "pruned": 0,
+          "added": 44,
+          "prompt_tokens_mean": 134.2
+        },
+        {
+          "round": 1,
+          "memory_before": 44,
+          "acc": 0.86,
+          "pass_rate": 0.84,
+          "pruned": 2,
+          "added": 48,
+          "prompt_tokens_mean": 436.1
+        },
+        {
+          "round": 2,
+          "memory_before": 90,
+          "acc": 0.86,
+          "pass_rate": 0.82,
+          "pruned": 1,
+          "added": 47,
+          "prompt_tokens_mean": 434.9
+        },
+        {
+          "round": 3,
+          "memory_before": 136,
+          "acc": 0.78,
+          "pass_rate": 0.78,
+          "pruned": 3,
+          "added": 43,
+          "prompt_tokens_mean": 446.5
+        },
+        {
+          "round": 4,
+          "memory_before": 176,
+          "acc": 0.82,
+          "pass_rate": 0.82,
+          "pruned": 5,
+          "added": 45,
+          "prompt_tokens_mean": 466.0
+        },
+        {
+          "round": 5,
+          "memory_before": 216,
+          "acc": 0.8,
+          "pass_rate": 0.8,
+          "pruned": 6,
+          "added": 46,
+          "prompt_tokens_mean": 434.5
+        },
+        {
+          "round": 6,
+          "memory_before": 256,
+          "acc": 0.92,
+          "pass_rate": 0.92,
+          "pruned": 1,
+          "added": 49,
+          "prompt_tokens_mean": 437.6
+        },
+        {
+          "round": 7,
+          "memory_before": 304,
+          "acc": 0.84,
+          "pass_rate": 0.8,
+          "pruned": 4,
+          "added": 45,
+          "prompt_tokens_mean": 444.1
+        },
+        {
+          "round": 8,
+          "memory_before": 345,
+          "acc": 0.76,
+          "pass_rate": 0.76,
+          "pruned": 7,
+          "added": 47,
+          "prompt_tokens_mean": 431.2
+        },
+        {
+          "round": 9,
+          "memory_before": 385,
+          "acc": 0.86,
+          "pass_rate": 0.86,
+          "pruned": 5,
+          "added": 46,
+          "prompt_tokens_mean": 438.8
+        },
+        {
+          "round": 10,
+          "memory_before": 426,
+          "acc": 0.72,
+          "pass_rate": 0.7,
+          "pruned": 5,
+          "added": 40,
+          "prompt_tokens_mean": 439.1
+        },
+        {
+          "round": 11,
+          "memory_before": 461,
+          "acc": 0.88,
+          "pass_rate": 0.88,
+          "pruned": 4,
+          "added": 47,
+          "prompt_tokens_mean": 429.6
+        }
+      ],
+      "acc": 0.8233,
+      "acc_second_half": 0.83,
+      "acc_second_half_by_kind": {
+        "extract": 1.0,
+        "convert": 0.59,
+        "toolcall": 0.9
+      },
+      "memory_final": 504,
+      "memory_sources": {
+        "verified": 462,
+        "critique": 42
+      },
+      "memory_wrong": 0,
+      "used_wrong_example_rate": 0.0,
+      "solve_s_median": 0.894,
+      "corrected": 59,
+      "correction_tried": 112
+    }
+  ],
+  "job": "mem16",
+  "job_wall_s": 91.2
+}

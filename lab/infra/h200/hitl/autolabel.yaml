@@ -1,0 +1,75 @@
+# 12장 자동 라벨 — vision-candidates(labeling 그룹) → Teacher → 자동 라벨 또는 Label Studio 검수 → vision-labeled
+#   11장 label-sink 를 대신한다(같은 소비 그룹이라 backpressure 가 그대로 이 워커의 처리 속도를 본다)
+#   annotator 는 사람 검수자를 흉내 내는 봇이다(SECONDS_PER_TASK 가정값, 답은 gt)
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: vision-labeled
+  namespace: data
+  labels:
+    strimzi.io/cluster: bus
+spec:
+  partitions: 2
+  replicas: 1
+  config:
+    retention.ms: 2592000000
+    message.timestamp.type: LogAppendTime
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: autolabel
+  namespace: hitl
+  labels: { app: autolabel }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: autolabel }
+  template:
+    metadata:
+      labels: { app: autolabel }
+    spec:
+      enableServiceLinks: false
+      nodeSelector: { cl-al-ops/role: central }
+      terminationGracePeriodSeconds: 5
+      containers:
+        - name: autolabel
+          image: cl-al-ops/autolabel:0.1.0
+          imagePullPolicy: Never
+          env:
+            - { name: TAU, value: "0.9" }
+            - { name: LS_TOKEN, valueFrom: { secretKeyRef: { name: label-studio-admin, key: token } } }
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { memory: 1Gi }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: annotator
+  namespace: hitl
+  labels: { app: annotator }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: annotator }
+  template:
+    metadata:
+      labels: { app: annotator }
+    spec:
+      enableServiceLinks: false
+      nodeSelector: { cl-al-ops/role: central }
+      terminationGracePeriodSeconds: 5
+      containers:
+        - name: annotator
+          image: cl-al-ops/autolabel:0.1.0
+          imagePullPolicy: Never
+          command: [python, -u, annotator.py]
+          env:
+            - { name: SECONDS_PER_TASK, value: "5" }
+            - { name: LS_TOKEN, valueFrom: { secretKeyRef: { name: label-studio-admin, key: token } } }
+          resources:
+            requests: { cpu: 20m, memory: 64Mi }
+            limits: { memory: 256Mi }

@@ -1,0 +1,15 @@
+{
+  "ref": "models/qwen3.5-4b:q4_k_m@sha256:78745ab65ab3d4893ed4b2cd0d630b70d00a56931ad316df157b27b96ac7bc77",
+  "digest": "sha256:78745ab65ab3d4893ed4b2cd0d630b70d00a56931ad316df157b27b96ac7bc77",
+  "layers": [
+    {
+      "mediaType": "application/vnd.cl-al-ops.gguf",
+      "size": 2783447008
+    },
+    {
+      "mediaType": "application/vnd.cl-al-ops.model.card.v1+json",
+      "size": 189
+    }
+  ],
+  "sign_s": 0.48
+}

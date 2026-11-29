@@ -1,0 +1,32 @@
+# 엣지 동작 확인용 파드 — 사이트마다 하나씩 띄우고 몇 초마다 한 줄씩 찍는다
+apiVersion: v1
+kind: Pod
+metadata:
+  name: edge-smoke-site-a
+  namespace: default
+spec:
+  nodeSelector:
+    cl-al-ops/site: site-a
+  tolerations:
+    - key: node-role.kubernetes.io/edge
+      operator: Exists
+  containers:
+    - name: tick
+      image: busybox:1.37
+      command: ["sh", "-c", "while true; do echo tick $(date -u +%H:%M:%S); sleep 5; done"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: edge-smoke-site-b
+  namespace: default
+spec:
+  nodeSelector:
+    cl-al-ops/site: site-b
+  tolerations:
+    - key: node-role.kubernetes.io/edge
+      operator: Exists
+  containers:
+    - name: tick
+      image: busybox:1.37
+      command: ["sh", "-c", "while true; do echo tick $(date -u +%H:%M:%S); sleep 5; done"]

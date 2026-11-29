@@ -1,0 +1,13 @@
+# 엣지 로컬 Mac 에서 도는 실행 스크립트(lab/code/chNN 의 e2e·출고 스크립트)용
+#   uv venv lab/.venv && uv pip install -r lab/requirements-mac.txt
+# 클러스터 안 Job·앱이 쓰는 패키지(torch, confluent-kafka, river, evidently 등)는 각 Dockerfile 에 고정돼 있다
+mlflow-skinny==3.18.0
+onnx==1.23.2
+onnxruntime==1.32.0
+numpy==2.5.5
+boto3==1.44.12
+paho-mqtt==2.2.0
+tritonclient[http]==2.74.0
+requests==2.34.2
+pyyaml==6.0.4
+prometheus-client==0.26.0

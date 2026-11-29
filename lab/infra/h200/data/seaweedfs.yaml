@@ -1,0 +1,72 @@
+# 중앙 객체 저장소 — SeaweedFS 4.55 단일 서버(master+volume+filer+S3)
+#   기획안은 MinIO 였으나 MinIO 커뮤니티판은 2025-10-15 릴리스 뒤로 배포가 없고 Docker Hub 이미지도 내려갔다
+#   S3 호환 API(8333)만 쓰므로 boto3·mc·oras 같은 S3 클라이언트는 그대로 쓴다
+#   접근 키는 install-data.sh 가 만들어 Secret s3-credentials 에만 둔다(파일에 남기지 않는다)
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: seaweedfs-data
+  namespace: data
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 200Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: seaweedfs
+  namespace: data
+  labels: { app: seaweedfs }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: seaweedfs }
+  template:
+    metadata:
+      labels: { app: seaweedfs }
+    spec:
+      nodeSelector:
+        cl-al-ops/role: central
+      containers:
+        - name: weed
+          image: chrislusf/seaweedfs:4.55
+          args:
+            - server
+            - -dir=/data
+            - -master.volumeSizeLimitMB=1024
+            - -volume.max=100
+            - -s3
+            - -s3.port=8333
+            - -s3.config=/etc/seaweedfs/s3.json
+          ports:
+            - { name: s3, containerPort: 8333 }
+            - { name: master, containerPort: 9333 }
+            - { name: filer, containerPort: 8888 }
+          readinessProbe:
+            tcpSocket: { port: 8333 }
+            periodSeconds: 5
+          volumeMounts:
+            - { name: data, mountPath: /data }
+            - { name: s3-config, mountPath: /etc/seaweedfs, readOnly: true }
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: seaweedfs-data }
+        - name: s3-config
+          secret:
+            secretName: s3-credentials
+            items:
+              - { key: s3.json, path: s3.json }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: s3
+  namespace: data
+spec:
+  selector: { app: seaweedfs }
+  ports:
+    - { name: s3, port: 8333, targetPort: 8333 }

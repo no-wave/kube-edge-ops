@@ -1,0 +1,80 @@
+# 중앙 vLLM judge — 4장 환경 검증용(Qwen3-8B, GPU 1장)
+#   judge 모델의 최종 크기는 15장에서 정한다. 여기서는 GPU 서빙 경로와 처리량만 확인한다
+#   모델 가중치는 local-path PVC 에 받아 두어 파드를 다시 띄울 때 재다운로드하지 않는다
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: train-eval
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: hf-cache
+  namespace: train-eval
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 100Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-judge
+  namespace: train-eval
+  labels: { app: vllm-judge }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: vllm-judge }
+  template:
+    metadata:
+      labels: { app: vllm-judge }
+    spec:
+      runtimeClassName: nvidia
+      nodeSelector:
+        cl-al-ops/role: gpu
+      tolerations:
+        - { key: nvidia.com/gpu, operator: Exists, effect: NoSchedule }
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.32.0
+          args:
+            - --model=Qwen/Qwen3-8B
+            - --served-model-name=judge
+            - --max-model-len=8192
+            - --gpu-memory-utilization=0.85
+            - --port=8000
+          env:
+            - name: HF_HOME
+              value: /models
+          ports:
+            - containerPort: 8000
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+          readinessProbe:
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 5
+            failureThreshold: 360
+          volumeMounts:
+            - { name: hf-cache, mountPath: /models }
+            - { name: dshm, mountPath: /dev/shm }
+      volumes:
+        - name: hf-cache
+          persistentVolumeClaim: { claimName: hf-cache }
+        - name: dshm
+          emptyDir: { medium: Memory, sizeLimit: 16Gi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-judge
+  namespace: train-eval
+spec:
+  selector: { app: vllm-judge }
+  ports:
+    - port: 8000
+      targetPort: 8000

@@ -1,0 +1,73 @@
+# 중앙 Kafka — Strimzi 1.3.1(API kafka.strimzi.io/v1), KRaft 단일 노드(controller+broker)
+#   Strimzi 1.3.1 이 지원하는 Kafka 최신이 4.3.2 라서 4.3.2 로 고정한다
+#   실습 클러스터라 복제 계수는 모두 1 이다. 운영에서는 노드 풀을 3 이상으로 늘리고 복제 계수 3, min.insync 2 로 둔다
+#   엣지 노드에 taint 가 없으므로 server-0(cl-al-ops/role=central)에 고정한다
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaNodePool
+metadata:
+  name: dual
+  namespace: data
+  labels:
+    strimzi.io/cluster: bus
+spec:
+  replicas: 1
+  roles: [controller, broker]
+  storage:
+    type: persistent-claim
+    size: 50Gi
+    class: local-path
+    deleteClaim: false
+  template:
+    pod:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - { key: cl-al-ops/role, operator: In, values: [central] }
+---
+apiVersion: kafka.strimzi.io/v1
+kind: Kafka
+metadata:
+  name: bus
+  namespace: data
+spec:
+  kafka:
+    version: 4.3.2
+    listeners:
+      - name: plain
+        port: 9092
+        type: internal
+        tls: false
+    config:
+      offsets.topic.replication.factor: 1
+      transaction.state.log.replication.factor: 1
+      transaction.state.log.min.isr: 1
+      default.replication.factor: 1
+      min.insync.replicas: 1
+  entityOperator:
+    topicOperator: {}
+    template:
+      pod:
+        affinity:
+          nodeAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              nodeSelectorTerms:
+                - matchExpressions:
+                    - { key: cl-al-ops/role, operator: In, values: [central] }
+---
+# 엣지 센서 원시 메시지. 키는 사이트 이름이라 사이트마다 파티션 하나에 순서대로 쌓인다
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: sensor-raw
+  namespace: data
+  labels:
+    strimzi.io/cluster: bus
+spec:
+  partitions: 2
+  replicas: 1
+  config:
+    retention.ms: 604800000
+    # 브로커가 로그에 붙인 시각을 레코드 시각으로 쓴다. 5장 실측의 "Kafka 적재 시각"이 이것이다
+    message.timestamp.type: LogAppendTime

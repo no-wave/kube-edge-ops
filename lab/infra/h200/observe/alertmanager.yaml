@@ -1,0 +1,71 @@
+# Alertmanager v0.35.0 — 재학습 트리거가 될 알림(severity=retrain)만 Argo Events 웹훅으로 넘긴다
+#   site·run 별로 묶고(group_by), 같은 묶음은 1시간 안에 다시 보내지 않는다(repeat_interval).
+#   드리프트가 이어지는 동안 재학습 요청이 쏟아지지 않게 하는 첫 관문이다
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: alertmanager
+  namespace: observe
+data:
+  alertmanager.yml: |
+    route:
+      receiver: "null"
+      group_by: [alertname, site, run]
+      group_wait: 5s
+      group_interval: 1m
+      repeat_interval: 1h
+      routes:
+        - matchers: [severity="retrain"]
+          receiver: argo-events
+    receivers:
+      - name: "null"
+      - name: argo-events
+        webhook_configs:
+          - url: http://drift-eventsource-svc.control.svc:12000/alerts
+            send_resolved: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: alertmanager
+  namespace: observe
+  labels: { app: alertmanager }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: alertmanager }
+  template:
+    metadata:
+      labels: { app: alertmanager }
+    spec:
+      nodeSelector:
+        cl-al-ops/role: central
+      containers:
+        - name: alertmanager
+          image: quay.io/prometheus/alertmanager:v0.35.0
+          args:
+            - --config.file=/etc/alertmanager/alertmanager.yml
+            - --storage.path=/alertmanager
+          ports:
+            - { name: http, containerPort: 9093 }
+          readinessProbe:
+            httpGet: { path: /-/ready, port: 9093 }
+            periodSeconds: 5
+          volumeMounts:
+            - { name: config, mountPath: /etc/alertmanager }
+            - { name: data, mountPath: /alertmanager }
+      volumes:
+        - name: config
+          configMap: { name: alertmanager }
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: alertmanager
+  namespace: observe
+spec:
+  selector: { app: alertmanager }
+  ports:
+    - { name: http, port: 9093, targetPort: 9093 }

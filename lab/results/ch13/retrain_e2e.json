@@ -1,0 +1,711 @@
+{
+  "stages": [
+    "eurosat/labeled/c13-004700-s1.npz",
+    "eurosat/labeled/c13-004700-s2.npz",
+    "eurosat/labeled/c13-004700-s3.npz"
+  ],
+  "sweep": {
+    "tag": "c13-004700",
+    "trainjob": "cl-sweep-c13-004700",
+    "wall_s": 101.3,
+    "stages": [
+      "eurosat/labeled/c13-004700-s1.npz",
+      "eurosat/labeled/c13-004700-s2.npz",
+      "eurosat/labeled/c13-004700-s3.npz"
+    ],
+    "order": [
+      "clean",
+      "noise",
+      "blur",
+      "brightness"
+    ],
+    "stage_rows": [
+      340,
+      340,
+      340
+    ],
+    "stage_label_accuracy": [
+      1.0,
+      0.9971,
+      0.9971
+    ],
+    "methods": {
+      "finetune": [
+        {
+          "seed": 0,
+          "R": [
+            {
+              "clean": 0.8959,
+              "noise": 0.4766,
+              "blur": 0.5719,
+              "brightness": 0.6012
+            },
+            {
+              "clean": 0.7237,
+              "noise": 0.751,
+              "blur": 0.4324,
+              "brightness": 0.4972
+            },
+            {
+              "clean": 0.8178,
+              "noise": 0.5517,
+              "blur": 0.8114,
+              "brightness": 0.5624
+            },
+            {
+              "clean": 0.7622,
+              "noise": 0.4681,
+              "blur": 0.5645,
+              "brightness": 0.8142
+            }
+          ],
+          "train_s": [
+            2.45,
+            0.27,
+            0.25,
+            0.24
+          ],
+          "bwt": -0.2212,
+          "final": {
+            "clean": 0.7622,
+            "noise": 0.4681,
+            "blur": 0.5645,
+            "brightness": 0.8142
+          },
+          "final_mean": 0.6522
+        },
+        {
+          "seed": 1,
+          "R": [
+            {
+              "clean": 0.8837,
+              "noise": 0.5244,
+              "blur": 0.5893,
+              "brightness": 0.5916
+            },
+            {
+              "clean": 0.7433,
+              "noise": 0.7496,
+              "blur": 0.4931,
+              "brightness": 0.5119
+            },
+            {
+              "clean": 0.8148,
+              "noise": 0.5496,
+              "blur": 0.7924,
+              "brightness": 0.5733
+            },
+            {
+              "clean": 0.7296,
+              "noise": 0.5047,
+              "blur": 0.5689,
+              "brightness": 0.789
+            }
+          ],
+          "train_s": [
+            2.09,
+            0.25,
+            0.26,
+            0.26
+          ],
+          "bwt": -0.2075,
+          "final": {
+            "clean": 0.7296,
+            "noise": 0.5047,
+            "blur": 0.5689,
+            "brightness": 0.789
+          },
+          "final_mean": 0.6481
+        },
+        {
+          "seed": 2,
+          "R": [
+            {
+              "clean": 0.8926,
+              "noise": 0.4501,
+              "blur": 0.5305,
+              "brightness": 0.6182
+            },
+            {
+              "clean": 0.7259,
+              "noise": 0.742,
+              "blur": 0.478,
+              "brightness": 0.4955
+            },
+            {
+              "clean": 0.8081,
+              "noise": 0.5106,
+              "blur": 0.7984,
+              "brightness": 0.5232
+            },
+            {
+              "clean": 0.7537,
+              "noise": 0.4623,
+              "blur": 0.5293,
+              "brightness": 0.8173
+            }
+          ],
+          "train_s": [
+            2.1,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "bwt": -0.2292,
+          "final": {
+            "clean": 0.7537,
+            "noise": 0.4623,
+            "blur": 0.5293,
+            "brightness": 0.8173
+          },
+          "final_mean": 0.6406
+        }
+      ],
+      "replay": [
+        {
+          "seed": 0,
+          "R": [
+            {
+              "clean": 0.8959,
+              "noise": 0.4766,
+              "blur": 0.5719,
+              "brightness": 0.6012
+            },
+            {
+              "clean": 0.8893,
+              "noise": 0.7751,
+              "blur": 0.6314,
+              "brightness": 0.5895
+            },
+            {
+              "clean": 0.8819,
+              "noise": 0.7696,
+              "blur": 0.8272,
+              "brightness": 0.6094
+            },
+            {
+              "clean": 0.8937,
+              "noise": 0.7313,
+              "blur": 0.7981,
+              "brightness": 0.8469
+            }
+          ],
+          "train_s": [
+            2.13,
+            0.37,
+            0.39,
+            0.38
+          ],
+          "bwt": -0.025,
+          "final": {
+            "clean": 0.8937,
+            "noise": 0.7313,
+            "blur": 0.7981,
+            "brightness": 0.8469
+          },
+          "final_mean": 0.8175
+        },
+        {
+          "seed": 1,
+          "R": [
+            {
+              "clean": 0.8837,
+              "noise": 0.5244,
+              "blur": 0.5893,
+              "brightness": 0.5916
+            },
+            {
+              "clean": 0.8863,
+              "noise": 0.7733,
+              "blur": 0.6524,
+              "brightness": 0.5967
+            },
+            {
+              "clean": 0.8763,
+              "noise": 0.7632,
+              "blur": 0.8097,
+              "brightness": 0.6133
+            },
+            {
+              "clean": 0.8822,
+              "noise": 0.7187,
+              "blur": 0.7708,
+              "brightness": 0.829
+            }
+          ],
+          "train_s": [
+            2.09,
+            0.38,
+            0.37,
+            0.37
+          ],
+          "bwt": -0.0317,
+          "final": {
+            "clean": 0.8822,
+            "noise": 0.7187,
+            "blur": 0.7708,
+            "brightness": 0.829
+          },
+          "final_mean": 0.8002
+        },
+        {
+          "seed": 2,
+          "R": [
+            {
+              "clean": 0.8926,
+              "noise": 0.4501,
+              "blur": 0.5305,
+              "brightness": 0.6182
+            },
+            {
+              "clean": 0.8778,
+              "noise": 0.7841,
+              "blur": 0.6399,
+              "brightness": 0.6062
+            },
+            {
+              "clean": 0.8922,
+              "noise": 0.7733,
+              "blur": 0.828,
+              "brightness": 0.5945
+            },
+            {
+              "clean": 0.883,
+              "noise": 0.7246,
+              "blur": 0.7856,
+              "brightness": 0.8409
+            }
+          ],
+          "train_s": [
+            2.1,
+            0.38,
+            0.39,
+            0.38
+          ],
+          "bwt": -0.0372,
+          "final": {
+            "clean": 0.883,
+            "noise": 0.7246,
+            "blur": 0.7856,
+            "brightness": 0.8409
+          },
+          "final_mean": 0.8085
+        }
+      ],
+      "joint": [
+        {
+          "seed": 0,
+          "R": [
+            {
+              "clean": 0.8959,
+              "noise": 0.4766,
+              "blur": 0.5719,
+              "brightness": 0.6012
+            },
+            {
+              "clean": 0.8956,
+              "noise": 0.8137,
+              "blur": 0.6859,
+              "brightness": 0.6257
+            },
+            {
+              "clean": 0.9059,
+              "noise": 0.8316,
+              "blur": 0.8503,
+              "brightness": 0.644
+            },
+            {
+              "clean": 0.9244,
+              "noise": 0.8333,
+              "blur": 0.8698,
+              "brightness": 0.853
+            }
+          ],
+          "train_s": [
+            2.13,
+            2.88,
+            3.58,
+            4.27
+          ],
+          "bwt": 0.0225,
+          "final": {
+            "clean": 0.9244,
+            "noise": 0.8333,
+            "blur": 0.8698,
+            "brightness": 0.853
+          },
+          "final_mean": 0.8701
+        },
+        {
+          "seed": 1,
+          "R": [
+            {
+              "clean": 0.8837,
+              "noise": 0.5244,
+              "blur": 0.5893,
+              "brightness": 0.5916
+            },
+            {
+              "clean": 0.9074,
+              "noise": 0.8214,
+              "blur": 0.6942,
+              "brightness": 0.614
+            },
+            {
+              "clean": 0.9056,
+              "noise": 0.841,
+              "blur": 0.8603,
+              "brightness": 0.6311
+            },
+            {
+              "clean": 0.9267,
+              "noise": 0.8337,
+              "blur": 0.8775,
+              "brightness": 0.8517
+            }
+          ],
+          "train_s": [
+            2.09,
+            2.82,
+            3.56,
+            4.24
+          ],
+          "bwt": 0.0242,
+          "final": {
+            "clean": 0.9267,
+            "noise": 0.8337,
+            "blur": 0.8775,
+            "brightness": 0.8517
+          },
+          "final_mean": 0.8724
+        },
+        {
+          "seed": 2,
+          "R": [
+            {
+              "clean": 0.8926,
+              "noise": 0.4501,
+              "blur": 0.5305,
+              "brightness": 0.6182
+            },
+            {
+              "clean": 0.9044,
+              "noise": 0.8272,
+              "blur": 0.6977,
+              "brightness": 0.5972
+            },
+            {
+              "clean": 0.9004,
+              "noise": 0.828,
+              "blur": 0.8604,
+              "brightness": 0.6329
+            },
+            {
+              "clean": 0.9293,
+              "noise": 0.8436,
+              "blur": 0.878,
+              "brightness": 0.8571
+            }
+          ],
+          "train_s": [
+            2.1,
+            2.86,
+            3.59,
+            4.25
+          ],
+          "bwt": 0.0236,
+          "final": {
+            "clean": 0.9293,
+            "noise": 0.8436,
+            "blur": 0.878,
+            "brightness": 0.8571
+          },
+          "final_mean": 0.877
+        }
+      ]
+    },
+    "summary": {
+      "finetune": {
+        "bwt": {
+          "mean": -0.2193,
+          "std": 0.009
+        },
+        "final": {
+          "clean": 0.7485,
+          "noise": 0.4784,
+          "blur": 0.5542,
+          "brightness": 0.8068
+        },
+        "final_mean": 0.647,
+        "train_s_total": 0.76
+      },
+      "replay": {
+        "bwt": {
+          "mean": -0.0313,
+          "std": 0.005
+        },
+        "final": {
+          "clean": 0.8863,
+          "noise": 0.7249,
+          "blur": 0.7848,
+          "brightness": 0.8389
+        },
+        "final_mean": 0.8087,
+        "train_s_total": 1.14
+      },
+      "joint": {
+        "bwt": {
+          "mean": 0.0234,
+          "std": 0.0007
+        },
+        "final": {
+          "clean": 0.9268,
+          "noise": 0.8369,
+          "blur": 0.8751,
+          "brightness": 0.8539
+        },
+        "final_mean": 0.8732,
+        "train_s_total": 10.68
+      }
+    }
+  },
+  "workflows": [
+    {
+      "workflow": "vr-c13-004700-p1",
+      "params": {
+        "tag": "c13-004700-p1",
+        "init": "v0",
+        "new": "eurosat/labeled/c13-004700-s1.npz",
+        "buffer": "",
+        "method": "replay"
+      },
+      "phase": "Succeeded",
+      "wall_s": 54.0,
+      "steps": {
+        "gate": {
+          "phase": "Succeeded",
+          "s": 4.0
+        },
+        "pr": {
+          "phase": "Succeeded",
+          "s": 4.0
+        },
+        "train": {
+          "phase": "Succeeded",
+          "s": 24.0
+        }
+      },
+      "skipped": [],
+      "train": {
+        "tag": "c13-004700-p1",
+        "trainjob": "cl-c13-004700-p1",
+        "wall_s": 20.0,
+        "t_ns": 1795709373234336194
+      },
+      "gate": {
+        "tag": "c13-004700-p1",
+        "method": "replay",
+        "new_kind": "noise",
+        "delta": {
+          "clean": 0.0022,
+          "noise": 0.2908,
+          "blur": 0.0743,
+          "brightness": -0.0085
+        },
+        "after": {
+          "clean": 0.8981,
+          "noise": 0.7674,
+          "blur": 0.6462,
+          "brightness": 0.5927
+        },
+        "eps": 0.01,
+        "min_gain": 0.02,
+        "forgot": [],
+        "passed": true,
+        "t_ns": 1795709386507739377
+      },
+      "pr": {
+        "tag": "c13-004700-p1",
+        "number": 1,
+        "branch": "retrain/c13-004700-p1",
+        "t_ns": 1795709396801002435
+      }
+    },
+    {
+      "workflow": "vr-c13-004700-p2",
+      "params": {
+        "tag": "c13-004700-p2",
+        "init": "eurosat/models/cl-c13-004700-p1/model.pt",
+        "new": "eurosat/labeled/c13-004700-s2.npz",
+        "buffer": "eurosat/labeled/c13-004700-s1.npz",
+        "method": "replay"
+      },
+      "phase": "Succeeded",
+      "wall_s": 53.0,
+      "steps": {
+        "train": {
+          "phase": "Succeeded",
+          "s": 23.0
+        },
+        "gate": {
+          "phase": "Succeeded",
+          "s": 4.0
+        },
+        "pr": {
+          "phase": "Succeeded",
+          "s": 4.0
+        }
+      },
+      "skipped": [],
+      "train": {
+        "tag": "c13-004700-p2",
+        "trainjob": "cl-c13-004700-p2",
+        "wall_s": 20.0,
+        "t_ns": 1795709434563753452
+      },
+      "gate": {
+        "tag": "c13-004700-p2",
+        "method": "replay",
+        "new_kind": "blur",
+        "delta": {
+          "clean": -0.0077,
+          "noise": -0.001,
+          "blur": 0.1865,
+          "brightness": 0.0273
+        },
+        "after": {
+          "clean": 0.8904,
+          "noise": 0.7664,
+          "blur": 0.8327,
+          "brightness": 0.62
+        },
+        "eps": 0.01,
+        "min_gain": 0.02,
+        "forgot": [],
+        "passed": true,
+        "t_ns": 1795709447786751748
+      },
+      "pr": {
+        "tag": "c13-004700-p2",
+        "number": 2,
+        "branch": "retrain/c13-004700-p2",
+        "t_ns": 1795709458159071825
+      }
+    },
+    {
+      "workflow": "vr-c13-004700-p2f",
+      "params": {
+        "tag": "c13-004700-p2f",
+        "init": "eurosat/models/cl-c13-004700-p1/model.pt",
+        "new": "eurosat/labeled/c13-004700-s2.npz",
+        "buffer": "",
+        "method": "finetune"
+      },
+      "phase": "Succeeded",
+      "wall_s": 44.0,
+      "steps": {
+        "gate": {
+          "phase": "Succeeded",
+          "s": 4.0
+        },
+        "train": {
+          "phase": "Succeeded",
+          "s": 24.0
+        }
+      },
+      "skipped": [
+        "pr"
+      ],
+      "train": {
+        "tag": "c13-004700-p2f",
+        "trainjob": "cl-c13-004700-p2f",
+        "wall_s": 20.0,
+        "t_ns": 1795709495821518201
+      },
+      "gate": {
+        "tag": "c13-004700-p2f",
+        "method": "finetune",
+        "new_kind": "blur",
+        "delta": {
+          "clean": -0.0866,
+          "noise": -0.1938,
+          "blur": 0.178,
+          "brightness": -0.0354
+        },
+        "after": {
+          "clean": 0.8115,
+          "noise": 0.5736,
+          "blur": 0.8242,
+          "brightness": 0.5573
+        },
+        "eps": 0.01,
+        "min_gain": 0.02,
+        "forgot": [
+          "clean",
+          "noise",
+          "brightness"
+        ],
+        "passed": false,
+        "t_ns": 1795709509206175400
+      },
+      "pr": null
+    },
+    {
+      "workflow": "vr-c13-004700-p3",
+      "params": {
+        "tag": "c13-004700-p3",
+        "init": "eurosat/models/cl-c13-004700-p2/model.pt",
+        "new": "eurosat/labeled/c13-004700-s3.npz",
+        "buffer": "eurosat/labeled/c13-004700-s1.npz eurosat/labeled/c13-004700-s2.npz",
+        "method": "replay"
+      },
+      "phase": "Succeeded",
+      "wall_s": 45.0,
+      "steps": {
+        "train": {
+          "phase": "Succeeded",
+          "s": 25.0
+        },
+        "gate": {
+          "phase": "Succeeded",
+          "s": 4.0
+        }
+      },
+      "skipped": [
+        "pr"
+      ],
+      "train": {
+        "tag": "c13-004700-p3",
+        "trainjob": "cl-c13-004700-p3",
+        "wall_s": 20.0,
+        "t_ns": 1795709548240670386
+      },
+      "gate": {
+        "tag": "c13-004700-p3",
+        "method": "replay",
+        "new_kind": "brightness",
+        "delta": {
+          "clean": -0.0089,
+          "noise": -0.0433,
+          "blur": -0.0408,
+          "brightness": 0.2215
+        },
+        "after": {
+          "clean": 0.8815,
+          "noise": 0.7231,
+          "blur": 0.7919,
+          "brightness": 0.8415
+        },
+        "eps": 0.01,
+        "min_gain": 0.02,
+        "forgot": [
+          "noise",
+          "blur"
+        ],
+        "passed": false,
+        "t_ns": 1795709561485904918
+      },
+      "pr": null
+    }
+  ]
+}

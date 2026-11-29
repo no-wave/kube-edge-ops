@@ -1,0 +1,79 @@
+{
+  "tag": "c13-004700",
+  "quota": {
+    "window_s": 10,
+    "per_window": 10,
+    "strategy": "hybrid",
+    "pool_factor": 4,
+    "memory": 200
+  },
+  "frames": 1600,
+  "stages": [
+    {
+      "stage": "s1",
+      "kind": "noise",
+      "start": 0,
+      "prefix": "c13-004700-s1",
+      "auto": 272,
+      "human": 68,
+      "loop_s": 387.8,
+      "materialize": {
+        "prefix": "c13-004700-s1",
+        "key": "eurosat/labeled/c13-004700-s1.npz",
+        "rows": 340,
+        "scanned": 853,
+        "bytes": 3569746,
+        "sources": {
+          "teacher": 272,
+          "human": 68
+        },
+        "label_accuracy": 1.0,
+        "seconds": 0.18
+      }
+    },
+    {
+      "stage": "s2",
+      "kind": "blur",
+      "start": 1600,
+      "prefix": "c13-004700-s2",
+      "auto": 277,
+      "human": 63,
+      "loop_s": 367.0,
+      "materialize": {
+        "prefix": "c13-004700-s2",
+        "key": "eurosat/labeled/c13-004700-s2.npz",
+        "rows": 340,
+        "scanned": 1193,
+        "bytes": 2800023,
+        "sources": {
+          "human": 63,
+          "teacher": 277
+        },
+        "label_accuracy": 0.9971,
+        "seconds": 0.13
+      }
+    },
+    {
+      "stage": "s3",
+      "kind": "brightness",
+      "start": 3200,
+      "prefix": "c13-004700-s3",
+      "auto": 255,
+      "human": 85,
+      "loop_s": 458.0,
+      "materialize": {
+        "prefix": "c13-004700-s3",
+        "key": "eurosat/labeled/c13-004700-s3.npz",
+        "rows": 340,
+        "scanned": 1533,
+        "bytes": 2760335,
+        "sources": {
+          "teacher": 255,
+          "human": 85
+        },
+        "label_accuracy": 0.9971,
+        "seconds": 0.19
+      }
+    }
+  ]
+}

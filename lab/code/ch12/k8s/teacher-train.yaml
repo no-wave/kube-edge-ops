@@ -1,0 +1,24 @@
+# 12장 Teacher 학습 Job — 코드는 ConfigMap ch12-code(train_teacher.py + 11장 corrupt.py)
+#   kubectl -n train-eval create configmap ch12-code --from-file=lab/code/ch12/train_teacher.py --from-file=lab/code/ch11/corrupt.py
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: teacher-t1
+  namespace: train-eval
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      restartPolicy: Never
+      runtimeClassName: nvidia
+      tolerations: [{ key: nvidia.com/gpu, operator: Exists, effect: NoSchedule }]
+      containers:
+        - name: train
+          image: pytorch/pytorch:2.15.0-cuda13.4-cudnn9-runtime
+          imagePullPolicy: IfNotPresent
+          command: [sh, -c, "pip -q install --target /tmp/py boto3==1.44.2 onnx==1.23.2 && PYTHONPATH=/tmp/py python -u /code/train_teacher.py --tag t1 --publish"]
+          envFrom: [{ secretRef: { name: s3-credentials } }]
+          resources: { limits: { nvidia.com/gpu: 1, memory: 32Gi }, requests: { cpu: "4", memory: 8Gi } }
+          volumeMounts: [{ name: code, mountPath: /code }]
+      volumes: [{ name: code, configMap: { name: ch12-code } }]

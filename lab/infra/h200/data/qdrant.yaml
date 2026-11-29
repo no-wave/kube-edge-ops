@@ -1,0 +1,51 @@
+# 중앙 벡터 저장소 — Qdrant v1.20.2 단일 노드
+#   5부 동적 few-shot 메모리와 4부 임베딩 다양성 선별이 쓴다. 여기서는 띄우고 넣기·찾기만 확인한다
+#   클러스터 안에서만 열고(ClusterIP) API 키는 두지 않는다. 운영에서는 QDRANT__SERVICE__API_KEY 를 둔다
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: qdrant
+  namespace: data
+  labels: { app: qdrant }
+spec:
+  serviceName: qdrant
+  replicas: 1
+  selector:
+    matchLabels: { app: qdrant }
+  template:
+    metadata:
+      labels: { app: qdrant }
+    spec:
+      nodeSelector:
+        cl-al-ops/role: central
+      containers:
+        - name: qdrant
+          image: qdrant/qdrant:v1.20.2
+          ports:
+            - { name: http, containerPort: 6333 }
+            - { name: grpc, containerPort: 6334 }
+          readinessProbe:
+            httpGet: { path: /readyz, port: 6333 }
+            periodSeconds: 5
+          volumeMounts:
+            - { name: storage, mountPath: /qdrant/storage }
+  volumeClaimTemplates:
+    - metadata:
+        name: storage
+      spec:
+        accessModes: [ReadWriteOnce]
+        storageClassName: local-path
+        resources:
+          requests:
+            storage: 20Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qdrant
+  namespace: data
+spec:
+  selector: { app: qdrant }
+  ports:
+    - { name: http, port: 6333, targetPort: 6333 }
+    - { name: grpc, port: 6334, targetPort: 6334 }

@@ -1,0 +1,73 @@
+# 클러스터 안 Git 서버 — Gitea 28.4.0(rootless, SQLite)
+#   Argo CD 가 읽는 fleet 저장소와, 13장의 GitOps PR 자동 생성이 쓴다. 외부 GitHub 에는 올리지 않는다
+#   관리자 계정 book 의 비밀번호는 install-control.sh 가 만들어 Secret gitea-admin 에만 둔다
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: gitea-data
+  namespace: control
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gitea
+  namespace: control
+  labels: { app: gitea }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: gitea }
+  template:
+    metadata:
+      labels: { app: gitea }
+    spec:
+      securityContext:
+        fsGroup: 1000
+      initContainers:
+        # rootless 이미지는 /etc/gitea 에 app.ini 를 쓴다. 쓰기 가능한 디렉터리를 준비한다
+        - name: prepare
+          image: gitea/gitea:28.4.0-rootless
+          command: [sh, -c, "mkdir -p /var/lib/gitea/conf"]
+          volumeMounts:
+            - { name: data, mountPath: /var/lib/gitea }
+      containers:
+        - name: gitea
+          image: gitea/gitea:28.4.0-rootless
+          env:
+            - { name: GITEA_APP_INI, value: /var/lib/gitea/conf/app.ini }
+            - { name: GITEA__database__DB_TYPE, value: sqlite3 }
+            - { name: GITEA__database__PATH, value: /var/lib/gitea/data/gitea.db }
+            - { name: GITEA__security__INSTALL_LOCK, value: "true" }
+            - { name: GITEA__server__HTTP_PORT, value: "3000" }
+            - { name: GITEA__server__ROOT_URL, value: "http://gitea.control.svc:3000/" }
+            - { name: GITEA__server__DISABLE_SSH, value: "true" }
+            - { name: GITEA__service__DISABLE_REGISTRATION, value: "true" }
+            - { name: GITEA__repository__DEFAULT_BRANCH, value: main }
+            - { name: GITEA__webhook__ALLOWED_HOST_LIST, value: "10.43.0.0/16" }   # 서비스 CIDR. 호스트 이름 패턴(*.svc)으로는 서비스 IP 가 허용되지 않았다
+          ports:
+            - { name: http, containerPort: 3000 }
+          readinessProbe:
+            httpGet: { path: /api/healthz, port: 3000 }
+            periodSeconds: 5
+          volumeMounts:
+            - { name: data, mountPath: /var/lib/gitea }
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: gitea-data }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gitea
+  namespace: control
+spec:
+  selector: { app: gitea }
+  ports:
+    - { name: http, port: 3000, targetPort: 3000 }

@@ -1,0 +1,28 @@
+# Argo CD v3.6.3 — 공식 install.yaml 을 control 네임스페이스로 옮겨 설치한다
+#   ClusterRoleBinding 의 subjects 네임스페이스는 kustomize 가 바꾸지 않아 패치로 바꾼다
+#   argocd-server 는 port-forward 로만 쓰므로 TLS 를 끈다(server.insecure)
+#   timeout.reconciliation 을 30s 로 줄여 6장 출고 지연 실측의 폴링 주기를 짧게 한다(기본 120s). Gitea 웹훅도 건다
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: control
+resources:
+  - https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.3/manifests/install.yaml
+patches:
+  - target: { kind: ConfigMap, name: argocd-cmd-params-cm }
+    patch: |
+      - op: add
+        path: /data
+        value:
+          server.insecure: "true"
+  - target: { kind: ConfigMap, name: argocd-cm }
+    patch: |
+      - op: add
+        path: /data
+        value:
+          timeout.reconciliation: 30s
+  # 공식 매니페스트의 ClusterRoleBinding subjects 는 argocd 네임스페이스로 박혀 있어 control 로 바꾼다
+  - target: { kind: ClusterRoleBinding }
+    patch: |
+      - op: replace
+        path: /subjects/0/namespace
+        value: control

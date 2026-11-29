@@ -1,0 +1,80 @@
+{
+  "measured_at": "2026-11-26T09:30:38+00:00",
+  "path": "엣지 Prometheus Agent(scrape 5s, batch_send_deadline 1s) → SSH 터널 19090 → serverlb → NodePort 30909 → 중앙 Prometheus",
+  "clock_offsets_vs_mac": {
+    "site-a": {
+      "offset_ms": -0.978,
+      "rtt_ms": 0.552
+    },
+    "site-b": {
+      "offset_ms": -0.981,
+      "rtt_ms": 0.607
+    }
+  },
+  "arrival": {
+    "site-a": {
+      "samples": 24,
+      "p50_s": 0.515,
+      "p95_s": 1.091,
+      "max_s": 1.143,
+      "mean_s": 0.613
+    },
+    "site-b": {
+      "samples": 24,
+      "p50_s": 0.795,
+      "p95_s": 1.15,
+      "max_s": 1.157,
+      "mean_s": 0.71
+    }
+  },
+  "uplink": {
+    "site-a": {
+      "bytes_per_s": 2656.0,
+      "samples_per_s": 113.0,
+      "series": 575,
+      "bytes_per_sample": 23.5
+    },
+    "site-b": {
+      "bytes_per_s": 2654.7,
+      "samples_per_s": 113.0,
+      "series": 573,
+      "bytes_per_sample": 23.49
+    }
+  },
+  "outage": [
+    {
+      "trial": 0,
+      "outage_s": 60,
+      "samples_window": 22,
+      "expected_window": 24,
+      "samples_during_cut": 12,
+      "expected_during_cut": 12,
+      "gaps_over_1.5x_scrape_s": [],
+      "first_backlog_after_heal_s": 0.69,
+      "caught_up_after_heal_s": 2.69
+    },
+    {
+      "trial": 1,
+      "outage_s": 60,
+      "samples_window": 21,
+      "expected_window": 24,
+      "samples_during_cut": 12,
+      "expected_during_cut": 12,
+      "gaps_over_1.5x_scrape_s": [],
+      "first_backlog_after_heal_s": 2.7,
+      "caught_up_after_heal_s": 4.7
+    },
+    {
+      "trial": 2,
+      "outage_s": 60,
+      "samples_window": 22,
+      "expected_window": 24,
+      "samples_during_cut": 12,
+      "expected_during_cut": 12,
+      "gaps_over_1.5x_scrape_s": [],
+      "first_backlog_after_heal_s": 2.92,
+      "caught_up_after_heal_s": 4.93
+    }
+  ],
+  "note": "arrival 은 Mac 에서 0.2초 주기로 본 값이라 +0~0.2초 오차가 있다. 표본 시각은 엣지 Agent 의 스크레이프 시각이다"
+}

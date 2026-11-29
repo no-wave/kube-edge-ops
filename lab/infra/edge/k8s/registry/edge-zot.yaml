@@ -1,0 +1,78 @@
+# 엣지 레지스트리 미러 — Zot v2.1.23, 엣지 노드마다 하나(DaemonSet)
+#   중앙 Zot(host.docker.internal:15000, SSH 터널)에서 처음 요청이 올 때 받아 와(sync onDemand) hostPath 에 캐시한다
+#   망이 끊겨도 캐시에 있는 이미지·모델·메모리 스냅샷과 그 cosign 서명은 엣지에서 그대로 받는다
+#   큰 아티팩트(16장 SLM GGUF 2.78GB)는 요청 때 받으면 터널 속도로는 클라이언트 시간 초과 안에 끝나지 않는다(동기화가 매번
+#   처음부터 다시 돈다). 그런 저장소(models/qwen3.5-4b)는 주기 동기화(pollInterval)로 미리 받아 둔다
+#   127.0.0.1:5000 에만 연다. 엣지 containerd 는 /etc/containerd/certs.d/registry.cl-al-ops.local/hosts.toml 로 여기를 본다
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: edge-zot
+  namespace: edge
+data:
+  config.json: |
+    {
+      "distSpecVersion": "1.1.1",
+      "storage": { "rootDirectory": "/var/lib/registry", "gc": true, "dedupe": false },
+      "http": { "address": "127.0.0.1", "port": "5000" },
+      "log": { "level": "info" },
+      "extensions": {
+        "sync": {
+          "enable": true,
+          "registries": [
+            {
+              "urls": ["http://host.docker.internal:15000"],
+              "onDemand": true,
+              "tlsVerify": false,
+              "maxRetries": 1,
+              "retryDelay": "1s",
+              "content": [{ "prefix": "**" }]
+            },
+            {
+              "urls": ["http://host.docker.internal:15000"],
+              "onDemand": false,
+              "pollInterval": "2m",
+              "tlsVerify": false,
+              "maxRetries": 3,
+              "retryDelay": "10s",
+              "content": [{ "prefix": "models/qwen3.5-4b" }]
+            }
+          ]
+        }
+      }
+    }
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: edge-zot
+  namespace: edge
+  labels: { app: edge-zot }
+spec:
+  selector:
+    matchLabels: { app: edge-zot }
+  template:
+    metadata:
+      labels: { app: edge-zot }
+    spec:
+      hostNetwork: true
+      dnsPolicy: Default
+      nodeSelector:
+        cl-al-ops/role: edge
+      tolerations:
+        - { key: node-role.kubernetes.io/edge, operator: Exists, effect: NoSchedule }
+      containers:
+        - name: zot
+          image: ghcr.io/project-zot/zot:v2.1.23
+          args: [serve, /etc/zot/config.json]
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { memory: 512Mi }
+          volumeMounts:
+            - { name: config, mountPath: /etc/zot }
+            - { name: data, mountPath: /var/lib/registry }
+      volumes:
+        - name: config
+          configMap: { name: edge-zot }
+        - name: data
+          hostPath: { path: /var/lib/cl-al-ops/zot, type: DirectoryOrCreate }

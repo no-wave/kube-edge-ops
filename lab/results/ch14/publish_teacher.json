@@ -1,0 +1,50 @@
+{
+  "tag": "teacher",
+  "ref": "models/eurosat-student:teacher@sha256:b77f8619ce894a063fb286db399016729d61ab8cbdcc5e0e9dc61d1300b42dcb",
+  "digest": "sha256:b77f8619ce894a063fb286db399016729d61ab8cbdcc5e0e9dc61d1300b42dcb",
+  "mlflow_run_id": "01cd97ba0f70427a853b067c4fbbe3aa",
+  "mlflow_model_version": "3",
+  "bytes": {
+    "card.json": 1155,
+    "model.onnx": 20815407
+  },
+  "training": {
+    "tag": "teacher",
+    "train_rows": 13700,
+    "epochs": 40,
+    "seed": 0,
+    "params": 5205066,
+    "onnx_bytes": 20815407,
+    "accuracy": {
+      "clean": 0.9785,
+      "noise": [
+        0.9785,
+        0.9789,
+        0.9733,
+        0.9622,
+        0.953
+      ],
+      "blur": [
+        0.9804,
+        0.9811,
+        0.9796,
+        0.9774,
+        0.9707
+      ],
+      "brightness": [
+        0.9778,
+        0.9781,
+        0.977,
+        0.977,
+        0.9733
+      ]
+    },
+    "note": "12장 Teacher(대조용 shadow 후보)"
+  },
+  "seconds": {
+    "mlflow": 5.38,
+    "push": 1.01,
+    "sign": 0.35,
+    "total": 6.95
+  }
+}

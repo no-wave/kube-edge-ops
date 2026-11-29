@@ -1,0 +1,31 @@
+# 중앙 클러스터의 GPU agent 노드 이미지
+#   K3s v1.32 바이너리 + NVIDIA Container Toolkit
+#   K3s 는 PATH 에서 nvidia-container-runtime 을 찾으면 containerd 에 "nvidia" 런타임을 자동으로 넣는다
+#   드라이버 라이브러리와 장치 노드는 바깥 Docker 의 CDI(--device nvidia.com/gpu=<UUID>)가 넣어 준다
+ARG K3S_TAG=v1.32.13-k3s1
+FROM rancher/k3s:${K3S_TAG} AS k3s
+
+FROM ubuntu:24.04
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates curl gnupg \
+ && curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey \
+    | gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
+ && curl -fsSL https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list \
+    | sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#' \
+    > /etc/apt/sources.list.d/nvidia-container-toolkit.list \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends nvidia-container-toolkit \
+ && rm -rf /var/lib/apt/lists/*
+
+# rancher/k3s 의 /bin 에는 k3s 와 함께 containerd·runc·CNI(host-local 등)·iptables 래퍼(aux)가 들어 있다
+# 통째로 /opt/k3s/bin 에 두고, rancher/k3s 와 같은 순서로 aux 를 PATH 맨 앞, 나머지를 맨 뒤에 둔다
+# (busybox 도구가 Ubuntu 도구를 가리지 않게 한다)
+COPY --from=k3s /bin/ /opt/k3s/bin/
+ENV PATH=/opt/k3s/bin/aux:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/k3s/bin
+COPY entrypoint-gpu-node.sh /usr/local/bin/entrypoint-gpu-node.sh
+RUN chmod +x /usr/local/bin/entrypoint-gpu-node.sh
+
+VOLUME /var/lib/kubelet /var/lib/rancher/k3s /var/lib/cni /var/log
+ENTRYPOINT ["/usr/local/bin/entrypoint-gpu-node.sh"]
+CMD ["agent"]

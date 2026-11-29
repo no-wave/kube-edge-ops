@@ -1,0 +1,6 @@
+# 중앙 노드(k3d server-0, gpu-0) containerd 미러 — /etc/rancher/k3s/registries.yaml
+#   매니페스트의 이미지 이름은 registry.cl-al-ops.local/... 로 쓰고, 노드는 Zot 의 고정 ClusterIP 로 받는다
+mirrors:
+  registry.cl-al-ops.local:
+    endpoint:
+      - "http://10.43.0.50:5000"

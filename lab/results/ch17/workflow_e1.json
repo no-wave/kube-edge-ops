@@ -1,0 +1,49 @@
+{
+  "workflow": "experience-update-e1-kbj22",
+  "started": "2026-11-26T16:57:24Z",
+  "finished": "2026-11-26T16:58:14Z",
+  "steps": {
+    "gate": {
+      "phase": "Succeeded",
+      "started": "2026-11-26T16:57:44Z",
+      "finished": "2026-11-26T16:57:53Z"
+    },
+    "pr": {
+      "phase": "Succeeded",
+      "started": "2026-11-26T16:58:04Z",
+      "finished": "2026-11-26T16:58:06Z"
+    },
+    "rollout": {
+      "phase": "Succeeded",
+      "started": "2026-11-26T16:57:24Z",
+      "finished": "2026-11-26T16:57:42Z"
+    }
+  },
+  "gate": {
+    "version": "e1",
+    "acc": {
+      "none": 0.7667,
+      "current": 0.7667,
+      "candidate": 0.7933
+    },
+    "eps": 0.01,
+    "min_gain": 0.01,
+    "val": 150,
+    "passed": true,
+    "t_ns": 1795712273509092914
+  },
+  "pr": {
+    "version": "e1",
+    "number": 3,
+    "branch": "experience/e1",
+    "t_ns": 1795712286256362019
+  },
+  "update": {
+    "version": "e1",
+    "parent": "e0",
+    "seconds": 16.7,
+    "mixed": 13,
+    "candidates": 13,
+    "n_rules": 9
+  }
+}

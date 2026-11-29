@@ -1,0 +1,35 @@
+# Argo CD Application — 사이트마다 하나. fleet 저장소의 overlay 를 엣지 네임스페이스로 동기화한다
+#   bootstrap 으로 한 번 kubectl apply 한다(lab/code/ch06/fleet.py bootstrap)
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: edge-model-site-a
+  namespace: control
+spec:
+  project: default
+  source:
+    repoURL: http://gitea.control.svc:3000/book/fleet.git
+    targetRevision: main
+    path: apps/edge-model/overlays/site-a
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: edge
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: edge-model-site-b
+  namespace: control
+spec:
+  project: default
+  source:
+    repoURL: http://gitea.control.svc:3000/book/fleet.git
+    targetRevision: main
+    path: apps/edge-model/overlays/site-b
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: edge
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }

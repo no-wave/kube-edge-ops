@@ -1,0 +1,112 @@
+{
+  "label": "mac docker --cpus 2, intra_op 2",
+  "model": {
+    "name": "student",
+    "versions": [
+      "1"
+    ],
+    "platform": "onnxruntime_onnx",
+    "inputs": [
+      {
+        "name": "image",
+        "datatype": "FP32",
+        "shape": [
+          -1,
+          64,
+          64,
+          3
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "logits",
+        "datatype": "FP32",
+        "shape": [
+          -1,
+          10
+        ]
+      },
+      {
+        "name": "embedding",
+        "datatype": "FP32",
+        "shape": [
+          -1,
+          64
+        ]
+      }
+    ]
+  },
+  "test_rows": 2700,
+  "accuracy_clean": 0.8959,
+  "batches": {
+    "1": {
+      "requests": 1024,
+      "images": 1024,
+      "p50_ms": 4.47,
+      "p99_ms": 17.9,
+      "ms_per_image": 4.466,
+      "images_per_s": 187.3
+    },
+    "8": {
+      "requests": 128,
+      "images": 1024,
+      "p50_ms": 8.27,
+      "p99_ms": 11.16,
+      "ms_per_image": 1.034,
+      "images_per_s": 931.5
+    },
+    "32": {
+      "requests": 32,
+      "images": 1024,
+      "p50_ms": 26.51,
+      "p99_ms": 57.02,
+      "ms_per_image": 0.828,
+      "images_per_s": 1109.9
+    },
+    "64": {
+      "requests": 16,
+      "images": 1024,
+      "p50_ms": 49.42,
+      "p99_ms": 60.24,
+      "ms_per_image": 0.772,
+      "images_per_s": 1263.7
+    }
+  },
+  "server_stats": {
+    "success": {
+      "count": 1255,
+      "ns": 6458204803
+    },
+    "fail": {
+      "count": 0,
+      "ns": 0
+    },
+    "queue": {
+      "count": 1255,
+      "ns": 2915957741
+    },
+    "compute_input": {
+      "count": 1255,
+      "ns": 24705942
+    },
+    "compute_infer": {
+      "count": 1255,
+      "ns": 3446875163
+    },
+    "compute_output": {
+      "count": 1255,
+      "ns": 23116631
+    },
+    "cache_hit": {
+      "count": 0,
+      "ns": 0
+    },
+    "cache_miss": {
+      "count": 0,
+      "ns": 0
+    }
+  },
+  "client_host": "arm64",
+  "t_ns": 1795703442981716000
+}

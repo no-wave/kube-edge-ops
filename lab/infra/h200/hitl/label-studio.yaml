@@ -1,0 +1,63 @@
+# 12장 사람 검수 — Label Studio 1.23.2 이미지(/api/version 은 1.23.0 으로 답한다. sqlite, local-path PVC, server-0)
+#   관리자 계정·API 토큰은 Secret hitl/label-studio-admin 에만 둔다(install-hitl.sh 가 무작위로 만든다)
+#   외부에 열지 않는다. 브라우저로 보려면 Mac 에서 kubectl -n hitl port-forward svc/label-studio 18080:8080
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: label-studio-data
+  namespace: hitl
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local-path
+  resources: { requests: { storage: 5Gi } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: label-studio
+  namespace: hitl
+  labels: { app: label-studio }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: label-studio }
+  template:
+    metadata:
+      labels: { app: label-studio }
+    spec:
+      enableServiceLinks: false
+      nodeSelector: { cl-al-ops/role: central }
+      securityContext: { fsGroup: 1001 }
+      containers:
+        - name: ls
+          image: heartexlabs/label-studio:1.23.2
+          env:
+            - { name: LABEL_STUDIO_DISABLE_SIGNUP_WITHOUT_LINK, value: "true" }
+            - { name: LABEL_STUDIO_USERNAME, valueFrom: { secretKeyRef: { name: label-studio-admin, key: username } } }
+            - { name: LABEL_STUDIO_PASSWORD, valueFrom: { secretKeyRef: { name: label-studio-admin, key: password } } }
+            - { name: LABEL_STUDIO_USER_TOKEN, valueFrom: { secretKeyRef: { name: label-studio-admin, key: token } } }
+            - { name: DATA_UPLOAD_MAX_MEMORY_SIZE, value: "104857600" }
+            # 워커·검수 봇이 "Authorization: Token" 으로 부른다. 1.23 은 조직을 만들 때만 이 값을 본다(이미 만든 뒤면 PVC 를 지우고 다시 띄운다)
+            - { name: LABEL_STUDIO_ENABLE_LEGACY_API_TOKEN, value: "true" }
+          ports: [{ containerPort: 8080 }]
+          readinessProbe:
+            httpGet: { path: /health, port: 8080 }
+            periodSeconds: 5
+            failureThreshold: 60
+          resources:
+            requests: { cpu: 200m, memory: 512Mi }
+            limits: { memory: 2Gi }
+          volumeMounts: [{ name: data, mountPath: /label-studio/data }]
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: label-studio-data }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: label-studio
+  namespace: hitl
+spec:
+  selector: { app: label-studio }
+  ports: [{ port: 8080, targetPort: 8080 }]

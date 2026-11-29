@@ -1,0 +1,53 @@
+# NVIDIA device plugin v0.20.2 — 중앙 클러스터 cl-al-ops 의 GPU 노드용
+#   GPU agent 노드는 privileged 컨테이너라 안에서 8장이 모두 보인다.
+#   NVIDIA_VISIBLE_DEVICES 에 책용 4장 UUID 만 넣어 플러그인이 그 4장만 알리게 한다.
+#   upstream deployments/static/nvidia-device-plugin.yml 을 바탕으로 runtimeClassName·nodeSelector·env 를 더했다
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: nvidia-device-plugin-daemonset
+  namespace: kube-system
+spec:
+  selector:
+    matchLabels:
+      name: nvidia-device-plugin-ds
+  updateStrategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        name: nvidia-device-plugin-ds
+    spec:
+      runtimeClassName: nvidia
+      nodeSelector:
+        cl-al-ops/role: gpu
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      priorityClassName: system-node-critical
+      containers:
+        - name: nvidia-device-plugin-ctr
+          image: nvcr.io/nvidia/k8s-device-plugin:v0.20.2
+          env:
+            - name: FAIL_ON_INIT_ERROR
+              value: "true"
+            - name: DEVICE_ID_STRATEGY
+              value: uuid
+            - name: DEVICE_LIST_STRATEGY
+              value: envvar
+            - name: NVIDIA_VISIBLE_DEVICES
+              value: "${GPU_UUIDS}"   # up-central.sh 가 gpus.env 값으로 바꿔 적용한다
+            - name: NVIDIA_DRIVER_CAPABILITIES
+              value: compute,utility
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: device-plugin
+              mountPath: /var/lib/kubelet/device-plugins
+      volumes:
+        - name: device-plugin
+          hostPath:
+            path: /var/lib/kubelet/device-plugins

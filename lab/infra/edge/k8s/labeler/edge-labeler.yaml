@@ -1,0 +1,35 @@
+# 9장 엣지 라벨 조인(labeler) — 늦게 오는 라벨(local/labels/#)을 엣지에 보관한 원시 구간과 묶어
+#   라벨 붙은 표본만 labeled/<센서> 로 낸다. 브리지가 중앙 edge/<site>/labeled/# 로 넘긴다
+#   RETAIN_S 가 실제 보관 기간이고(9장 실측에서 정비 기록 라벨이 최대 305초를 요구해 120 → 300 초로 늘렸다), RETAIN_GRID 는 보관 기간별 조인 성공률을 함께 세는 격자다
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: edge-labeler
+  namespace: edge
+  labels: { app: edge-labeler }
+spec:
+  selector:
+    matchLabels: { app: edge-labeler }
+  template:
+    metadata:
+      labels: { app: edge-labeler }
+    spec:
+      hostNetwork: true
+      dnsPolicy: Default
+      nodeSelector:
+        cl-al-ops/role: edge
+      tolerations:
+        - { key: node-role.kubernetes.io/edge, operator: Exists, effect: NoSchedule }
+      securityContext: { runAsUser: 65534, runAsGroup: 65534 }
+      containers:
+        - name: labeler
+          image: registry.cl-al-ops.local/apps/labeler:0.1.0@sha256:23855889a291a53b4b985e088b9c2b1bdc6d9c71d36b9c7a89b54e1b338aa6d9
+          env:
+            - name: NODE_NAME
+              valueFrom: { fieldRef: { fieldPath: spec.nodeName } }
+            - { name: RETAIN_S, value: "300" }
+            - { name: RETAIN_GRID, value: "30,60,120,300,600" }
+            - { name: NORMAL_KEEP, value: "0.1" }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { memory: 256Mi }
