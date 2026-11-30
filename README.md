@@ -17,6 +17,7 @@ lab/
   code/chNN/      장별 실행 코드(종단 실측, 학습·평가 Job, 출고 스크립트)
   results/chNN/   책에 실린 실측 결과 JSON
 jupyter/          장별 노트북 18개(실행 결과까지 저장)
+LICENSE           Apache License 2.0
 docs/
   SETUP.md        환경을 처음부터 세우는 순서
   INDEX.md        장별 매니페스트·코드 색인, 이미지·아티팩트 색인, 버전 고정표(책 부록 B)
@@ -105,3 +106,7 @@ oras 1.4.0, cosign 3.1.6, keadm 1.23.1 은 Mac 의 `~/.local/bin` 에 둔다. �
 이 저장소의 설정은 단일 서버·터널 안 실습을 위해 몇 가지 보안 장치를 일부러 껐다. 운영 환경에 그대로 쓰지 않는다. kubelet 인증서 검증 끔(K3s `kubelet-certificate-authority=`), Prometheus remote write 무인증, cosign 투명성 로그 끔(`--insecure-ignore-tlog`, 공개 Rekor 에 아무것도 보내지 않는다), 평문 HTTP 레지스트리가 그것이다. 자세한 것은 [docs/NOTES.md](docs/NOTES.md) 에 있다.
 
 비밀값은 저장소에 없다. S3 키, Gitea·Zot·Label Studio·Grafana 계정은 설치 스크립트가 처음 한 번 만들어 쿠버네티스 Secret 에만 넣는다. cosign 개인 키와 암호는 Mac 의 `~/.config/cl-al-ops/` 에만 둔다. 저장소의 `cosign.pub` 네 개는 책 실측 때 쓴 공개 키이고 `make-cosign-key.sh` 가 각자의 키로 바꾼다.
+
+## 라이선스
+
+이 저장소의 코드·매니페스트·노트북·문서는 [Apache License 2.0](LICENSE) 을 따른다. 책 원고는 이 저장소에 없다. 실습이 받아 쓰는 데이터셋(EuroSAT), 모델 가중치(Qwen3-8B, Qwen3.5-4B), 컨테이너 이미지(Triton, vLLM, llama.cpp 등)는 각 배포처의 라이선스를 따른다.
