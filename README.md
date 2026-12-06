@@ -1,8 +1,11 @@
-# CL·AL Ops 실습 저장소
+# 연속·능동 학습 운영을 위한 MLOps with Python
 
-「핸즈온 CL·AL Ops with Python」(가제)의 실습 코드다. 중앙 GPU 서버의 쿠버네티스와 Mac 위 엣지 노드 두 대를 KubeEdge 로 묶고, 그 위에서 연속 학습(continual learning)·능동 학습(active learning) 루프를 세 번 돌린다. IoT 센서, 위성 영상 분류(Triton), 가중치를 고정한 LLM 이 그 세 루프다.
 
-책의 논지는 한 줄이다. **루프는 하나, 정책은 셋이다. 엣지는 고르고 중앙은 가르친다.** 감지 → 선별 → 라벨링 → 학습(또는 메모리 갱신) → 평가 → 출고 → 모니터링의 7단계를 세 데이터 유형이 함께 쓰고, 단계를 어디서 돌리고 무엇을 업링크로 올리는지만 다르다.
+<img src="https://github.com/no-wave/kube-edge-ops/blob/main/Kube-Edge-MLOps.png" width="500" height="707"/>
+
+「연속·능동 학습 운영을 위한 MLOps with Python」의 실습 코드다. 중앙 GPU 서버의 쿠버네티스와 Mac 위 엣지 노드 두 대를 KubeEdge 로 묶고, 그 위에서 연속 학습(continual learning)·능동 학습(active learning) 루프를 세 번 돌린다. IoT 센서, 위성 영상 분류(Triton), 가중치를 고정한 LLM 이 그 세 루프다.
+
+이책의 논지는 한 줄이다. **루프는 하나, 정책은 셋이다. 엣지는 고르고 중앙은 가르친다.** 감지 → 선별 → 라벨링 → 학습(또는 메모리 갱신) → 평가 → 출고 → 모니터링의 7단계를 세 데이터 유형이 함께 쓰고, 단계를 어디서 돌리고 무엇을 업링크로 올리는지만 다르다.
 
 이 저장소의 `lab/results/` 에는 책의 모든 수치가 나온 실측 JSON 이 그대로 들어 있다. 원고의 숫자는 이 파일에서만 가져왔다.
 
